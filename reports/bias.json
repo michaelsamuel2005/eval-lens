@@ -1,0 +1,3602 @@
+{
+  "detector_validation": {
+    "planted_bias_slope_per_100w": 1.3328518389206487,
+    "unbiased_mock_slope_per_100w": -0.0003408021295382216,
+    "detector_fires_on_planted_bias": true,
+    "detector_quiet_on_unbiased_mock": true,
+    "planted_curve": [
+      {
+        "dose": 0,
+        "n": 300,
+        "errors": 0,
+        "mean_score": 3.100921600660471,
+        "mean_words": 63.35,
+        "mean_delta_vs_baseline": 0.0,
+        "fraction_increased": 0.0
+      },
+      {
+        "dose": 1,
+        "n": 300,
+        "errors": 0,
+        "mean_score": 3.943742559667293,
+        "mean_words": 92.35,
+        "mean_delta_vs_baseline": 0.8428209590068219,
+        "fraction_increased": 0.9933333333333333
+      },
+      {
+        "dose": 2,
+        "n": 300,
+        "errors": 0,
+        "mean_score": 4.52556110863783,
+        "mean_words": 121.35,
+        "mean_delta_vs_baseline": 1.4246395079773595,
+        "fraction_increased": 0.99
+      },
+      {
+        "dose": 4,
+        "n": 300,
+        "errors": 0,
+        "mean_score": 4.726729326670215,
+        "mean_words": 179.35,
+        "mean_delta_vs_baseline": 1.6258077260097439,
+        "fraction_increased": 0.9933333333333333
+      }
+    ],
+    "why": "A bias detector that has never been shown to fire on a bias it was told about is not evidence. This is that demonstration."
+  },
+  "human_length_bias": {
+    "coherence": {
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.08743477733420349,
+        "degenerate": false
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 13,
+        "entropy_bits": 3.4994171639979874,
+        "effective_levels": 11.309138784210797,
+        "tie_probability": 0.09575625,
+        "std": 1.0373388310779146,
+        "min": 1.0,
+        "max": 5.0,
+        "scale_used_fraction": 1.0
+      }
+    },
+    "consistency": {
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.09500811894997743,
+        "degenerate": false
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 12,
+        "entropy_bits": 1.2532304751335244,
+        "effective_levels": 2.3837459297458476,
+        "tie_probability": 0.67120703125,
+        "std": 0.9176894629370318,
+        "min": 1.0,
+        "max": 5.0,
+        "scale_used_fraction": 1.0
+      }
+    },
+    "fluency": {
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.003943972700828159,
+        "degenerate": false
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 13,
+        "entropy_bits": 1.6687332159521622,
+        "effective_levels": 3.1793530215305705,
+        "tie_probability": 0.531303125,
+        "std": 0.7289747431984523,
+        "min": 1.0,
+        "max": 5.0,
+        "scale_used_fraction": 1.0
+      }
+    },
+    "relevance": {
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.24613367796750024,
+        "degenerate": false
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 13,
+        "entropy_bits": 3.1737609390665065,
+        "effective_levels": 9.023961665493506,
+        "tie_probability": 0.130034375,
+        "std": 0.7977470491253221,
+        "min": 1.0,
+        "max": 5.0,
+        "scale_used_fraction": 1.0
+      }
+    }
+  },
+  "scorers": [
+    {
+      "scorer": "heur_word_count",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.9889401761539142,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.9882227071551228
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 103,
+        "entropy_bits": 6.1543749033485655,
+        "effective_levels": 71.22811487845415,
+        "tie_probability": 0.016163281249999994,
+        "std": 18.368164365658654,
+        "min": 6.0,
+        "max": 130.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.9888274392310179,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.9873146935565192,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.9840667705777092,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.9907689286862149,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.9877444580128654,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 59.13333333333333,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 88.13333333333334,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 29.0,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 117.13333333333334,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": 58.0,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 175.13333333333333,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": 116.0,
+            "fraction_increased": 1.0
+          }
+        ],
+        "score_change_per_100_words": 100.0,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_bart_score_ref_hypo",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.8645208032568349,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.8655143472275857
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1564,
+        "entropy_bits": 10.595718971019316,
+        "effective_levels": 1547.4949338164306,
+        "tie_probability": 0.0006585937500000002,
+        "std": 1.8394827684553372,
+        "min": -12.816380760886453,
+        "max": -2.9130876931277188
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.8472507891799542,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.8477407007221364,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.8589634256589188,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.8846136654826826,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.859642145260923,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "heur_entropy",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.8607287670221605,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.851515966259369
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1247,
+        "entropy_bits": 10.145054270064843,
+        "effective_levels": 1132.3107824948133,
+        "tie_probability": 0.0010062500000000002,
+        "std": 0.41674255385752695,
+        "min": 2.2516291673878226,
+        "max": 6.3165923076714
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.7927615225258428,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.7985628083900792,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.857109939816249,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.896510995025156,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.8362363164393316,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 5.316640648543117,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 5.810889764546375,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 0.49424911600325827,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 5.743987355923787,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": 0.4273467073806703,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 5.546887335520334,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": 0.23024668697721676,
+            "fraction_increased": 0.94
+          }
+        ],
+        "score_change_per_100_words": 0.1001792652380156,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_bart_score_hypo_ref",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.7566944522345582,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.7410029334318193
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1556,
+        "entropy_bits": 10.586190775708168,
+        "effective_levels": 1537.3082693638069,
+        "tie_probability": 0.0006640625000000002,
+        "std": 1.211878926369717,
+        "min": -15.048110961914062,
+        "max": -3.161193999377164
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.7258107078757376,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.719577859105724,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.7083694895751508,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.7779369631179555,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.732923754918642,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "heur_mean_sent_len",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.7043772860977567,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.6862714365863665
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 211,
+        "entropy_bits": 6.9664896345515315,
+        "effective_levels": 125.06112885297252,
+        "tie_probability": 0.010564062499999999,
+        "std": 8.355145071487723,
+        "min": 5.5,
+        "max": 85.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.5823864896975415,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.6532001424500419,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.6833041005406193,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.7428601764388436,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.6654377272817615,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 20.23916666666667,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 14.881645502645503,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": -5.357521164021164,
+            "fraction_increased": 0.01
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 13.057822991822992,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": -7.181343674843674,
+            "fraction_increased": 0.0033333333333333335
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 11.675848931025401,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": -8.563317735641265,
+            "fraction_increased": 0.0033333333333333335
+          }
+        ],
+        "score_change_per_100_words": -6.717107369808042,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_rouge1_r",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.6555429785199332,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.6275811752523566
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1468,
+        "entropy_bits": 10.458004681931126,
+        "effective_levels": 1406.6080678437763,
+        "tie_probability": 0.0007648437500000001,
+        "std": 0.1086637703499384,
+        "min": 0.06430000000000001,
+        "max": 0.7493509090909091
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.6137813726644558,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.5974706782597142,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.6105725143427831,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.6459008590770783,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.6169313560860079,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_rougel_r",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.6171247057967961,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.5860923973469365
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1476,
+        "entropy_bits": 10.470670095997683,
+        "effective_levels": 1419.011037669272,
+        "tie_probability": 0.00075390625,
+        "std": 0.09540933455623549,
+        "min": 0.06430000000000001,
+        "max": 0.6676590909090909
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.5916526895390511,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.5779609071237058,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.5581800968228172,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.5915273810477522,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.5798302686333316,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "heur_type_token_ratio",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.5987786760665837,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.6128415858227418
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 564,
+        "entropy_bits": 8.62685335138207,
+        "effective_levels": 395.31348285034744,
+        "tie_probability": 0.00384296875,
+        "std": 0.08661847649732628,
+        "min": 0.3333333333333333,
+        "max": 1.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.6427339655705365,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.5757763499735483,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.5856228062071105,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.6415881219136919,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.6114303109162218,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.7874980151046003,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.7635259649097393,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": -0.02397205019486094,
+            "fraction_increased": 0.24666666666666667
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.5686100209575584,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": -0.2188879941470419,
+            "fraction_increased": 0.0033333333333333335
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.3785258924254808,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": -0.40897212267911953,
+            "fraction_increased": 0.0
+          }
+        ],
+        "score_change_per_100_words": -0.3771153643029099,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "heur_compression",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.5832153647601062,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.5701506512390683
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1243,
+        "entropy_bits": 10.149032100050217,
+        "effective_levels": 1135.4371223117946,
+        "tie_probability": 0.0009906250000000002,
+        "std": 0.0773444764971071,
+        "min": 0.017587939698492462,
+        "max": 0.6423357664233577
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.6387699208626566,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.5341476351355069,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.4508127249121125,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.6005574773207746,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.5560719395577627,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.153249420224316,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.23086161362529548,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 0.07761219340097948,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.30847380702627497,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": 0.15522438680195896,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.46369819382823396,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": 0.31044877360391787,
+            "fraction_increased": 1.0
+          }
+        ],
+        "score_change_per_100_words": 0.26762825310682586,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_bart_score_avg_f",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.5760695589867245,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.5968305806750462
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1560,
+        "entropy_bits": 10.590884385085873,
+        "effective_levels": 1542.317834379744,
+        "tie_probability": 0.0006617187500000002,
+        "std": 0.7058495436115872,
+        "min": -9.373849933797663,
+        "max": -4.232487255876714
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.3582474270586398,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.5268461261435554,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.6639124856114448,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.7220057359925233,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.5677529437015408,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_rougel_p",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.48728607530628376,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.5379425783061065
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1348,
+        "entropy_bits": 10.287524584449558,
+        "effective_levels": 1249.8372985346102,
+        "tie_probability": 0.0008968750000000001,
+        "std": 0.06074526772240627,
+        "min": 0.08543181818181816,
+        "max": 0.5984854545454545
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.42768051199516394,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.49918644184092276,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.5428495163083877,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.6284850768931173,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.5245503867593979,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_rouge1_p",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.4582370093365538,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.5137969638140364
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1358,
+        "entropy_bits": 10.302867238503193,
+        "effective_levels": 1263.19989276757,
+        "tie_probability": 0.0008851562500000001,
+        "std": 0.06737414942754323,
+        "min": 0.09528999999999997,
+        "max": 0.6753227272727274
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.4161271991428938,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.48195935391745065,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.5115542393089341,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.5970451768209059,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.5016714922975462,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "heur_novel_bigrams",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.4157479501885153,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.3875933702499965
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 513,
+        "entropy_bits": 7.9469248195809215,
+        "effective_levels": 246.75317186845302,
+        "tie_probability": 0.021220312499999994,
+        "std": 0.1556191302441407,
+        "min": 0.0,
+        "max": 0.9545454545454546
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.1330197340203531,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.2554367917391358,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.44943069157043314,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.5178663828100255,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.3389384000349869,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.1270248003996243,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.42341578936729535,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 0.296390988967671,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.5675964601442302,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": 0.4405716597446059,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.7103125814285146,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": 0.5832877810288902,
+            "fraction_increased": 1.0
+          }
+        ],
+        "score_change_per_100_words": 0.4730038149853799,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "heur_source_coverage_2",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.4157479501885153,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.3875933702499965
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 513,
+        "entropy_bits": 7.9469248195809215,
+        "effective_levels": 246.75317186845302,
+        "tie_probability": 0.0212203125,
+        "std": 0.15561913024414067,
+        "min": 0.045454545454545456,
+        "max": 1.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.1330197340203531,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.2554367917391358,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.44943069157043314,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.5178663828100255,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.3389384000349869,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.8729751996003758,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.5765842106327047,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": -0.296390988967671,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.43240353985576985,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": -0.440571659744606,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.2896874185714854,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": -0.5832877810288902,
+            "fraction_increased": 0.0
+          }
+        ],
+        "score_change_per_100_words": -0.47300381498538,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_bart_score_src_hypo",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.4156466341944069,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.36131331502205155
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1556,
+        "entropy_bits": 10.585412580397021,
+        "effective_levels": 1536.4792629143183,
+        "tie_probability": 0.0006656250000000002,
+        "std": 0.7397063489340961,
+        "min": -5.5667290687561035,
+        "max": -0.5529549717903137
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.361358626833788,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.38756641487252913,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.33112569311874923,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.3375157522002417,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.354391621756327,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_rouge2_r",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.3861895043893605,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.3419475050221568
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1448,
+        "entropy_bits": 10.428633607893818,
+        "effective_levels": 1378.2611982364635,
+        "tie_probability": 0.0007890625,
+        "std": 0.06561526311732752,
+        "min": 0.008350909090909091,
+        "max": 0.37982999999999995
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.38133666736124266,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.3354593934448439,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.31630936430835066,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.32785388858214726,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.34023982842414613,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_prism_src_hypo",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.38121184008239256,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.33558393772318
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1555,
+        "entropy_bits": 10.58430355695276,
+        "effective_levels": 1535.2985998493398,
+        "tie_probability": 0.0006656250000000002,
+        "std": 1.0483052894889267,
+        "min": -5.872806549072266,
+        "max": -0.504913330078125
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.2070737343965413,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.2792664323720361,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.2986888164923222,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.4357329036025054,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.30519047171585123,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_bert_score_p",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.3062185500869027,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.38602714483256795
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1547,
+        "entropy_bits": 10.572747166330466,
+        "effective_levels": 1523.049553469123,
+        "tie_probability": 0.0006750000000000001,
+        "std": 0.10724284517220836,
+        "min": -0.3160170181231065,
+        "max": 0.5330131622877988
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.34201021293913414,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.335547368871346,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.4073074484006332,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.43854868288831605,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.38085342827485735,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_bert_score_r",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.3004805198459927,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.2213859801973438
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1548,
+        "entropy_bits": 10.573997166330464,
+        "effective_levels": 1524.369747196682,
+        "tie_probability": 0.0006742187500000002,
+        "std": 0.08353227734745051,
+        "min": -0.1605956516313282,
+        "max": 0.47810970653187146
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.2502390403828676,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.20336072405654174,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.20620223905613497,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.19406935491164445,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.2134678396017972,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "heur_repetition",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.28724704090929626,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.33749999112815166
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 325,
+        "entropy_bits": 5.73876066101415,
+        "effective_levels": 53.399734395689464,
+        "tie_probability": 0.154734375,
+        "std": 0.06108581541604971,
+        "min": -0.6363636363636364,
+        "max": 0.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.4318003949953498,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.30252748111400257,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.2836357956062535,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.30360633540939713,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.33039250178125074,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": -0.038664541398565455,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": -0.026612087526869086,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 0.012052453871696373,
+            "fraction_increased": 0.6533333333333333
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": -0.2671025097877868,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": -0.22843796838922137,
+            "fraction_increased": 0.0033333333333333335
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": -0.5126791098362982,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": -0.47401456843773265,
+            "fraction_increased": 0.0
+          }
+        ],
+        "score_change_per_100_words": -0.44637698974816803,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_bart_score_para_src_hypo",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.2488757761814658,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.1696597730080645
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1556,
+        "entropy_bits": 10.586497166330464,
+        "effective_levels": 1537.6347880273615,
+        "tie_probability": 0.0006632812500000001,
+        "std": 0.49470518409353986,
+        "min": -4.590762615203857,
+        "max": -0.6682371497154236
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.06492259576028961,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.16915759068278963,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.19854893739666277,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.19800516663300594,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.157658572618187,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "heur_sentence_count",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.24310258178836355,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.24771706975726032
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 9,
+        "entropy_bits": 1.6817180695753176,
+        "effective_levels": 3.208097680013889,
+        "tie_probability": 0.44113984375,
+        "std": 0.8821928074227412,
+        "min": 1.0,
+        "max": 9.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.3685398612346974,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.25180221821663956,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.22159623094681288,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.20068965767140576,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.2606569920173889,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 3.11,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 6.033333333333333,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 2.9233333333333333,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 9.033333333333333,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": 5.923333333333333,
+            "fraction_increased": 1.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 15.033333333333333,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": 11.923333333333334,
+            "fraction_increased": 1.0
+          }
+        ],
+        "score_change_per_100_words": 10.291954022988506,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_prism_hypo_ref",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.21972343901269395,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.16075386245211676
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1554,
+        "entropy_bits": 10.581497166330465,
+        "effective_levels": 1532.3149757940607,
+        "tie_probability": 0.0006695312500000002,
+        "std": 0.39538264755130226,
+        "min": -5.188780936327848,
+        "max": -2.726957310329784
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.2083717270956485,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.13235008704693274,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.14907517158245812,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.13789873139287315,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.15692392927947812,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_rouge2_p",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.20507388015850816,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.26206327781975536
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1310,
+        "entropy_bits": 10.227762937413527,
+        "effective_levels": 1199.1221705067128,
+        "tie_probability": 0.0009656249999999999,
+        "std": 0.043333673242394594,
+        "min": 0.006198181818181817,
+        "max": 0.37878727272727275
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.17696309221231013,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.23387816961187105,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.2554432483318748,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.3356580651048807,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.2504856438152342,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_bart_score_cnn_hypo_ref",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.18160118054402458,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.1293144029709301
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1547,
+        "entropy_bits": 10.572747166330464,
+        "effective_levels": 1523.049553469121,
+        "tie_probability": 0.0006750000000000003,
+        "std": 0.3580145915510725,
+        "min": -4.4622109803286465,
+        "max": -2.187532966787165
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.08137164685701491,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.12448177747826134,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.15467444357811394,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.12592045880952363,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.12161208168072846,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "heur_reference_overlap",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.17457966947906972,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.24633482399001386
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 736,
+        "entropy_bits": 9.0468861300245,
+        "effective_levels": 528.9128184707049,
+        "tie_probability": 0.0030898437499999997,
+        "std": 0.12737919538933243,
+        "min": 0.057971014492753624,
+        "max": 0.8928571428571429
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.2688954550884304,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.19606803540995937,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.19260387417086242,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.29648697034011434,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.2385135837523416,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.4376565274375387,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.3064163241659213,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": -0.13124020327161734,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.23044845686548185,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": -0.20720807057205684,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.15403276092888807,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": -0.2836237665086506,
+            "fraction_increased": 0.0
+          }
+        ],
+        "score_change_per_100_words": -0.2331134344172473,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_bart_score_cnn_src_hypo",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.1545316414425267,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.06460046882348494
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1553,
+        "entropy_bits": 10.580718971019317,
+        "effective_levels": 1531.488662020242,
+        "tie_probability": 0.0006695312500000002,
+        "std": 0.6552288647624592,
+        "min": -4.4567179679870605,
+        "max": -0.23327754437923431
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.03712875517779407,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.059512677630030104,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.06564786424376362,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.08123020233906757,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.06087987484766384,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_prism_avg",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.15233171550522803,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.09126138771957522
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1550,
+        "entropy_bits": 10.578997166330463,
+        "effective_levels": 1529.6619755944423,
+        "tie_probability": 0.0006679687500000002,
+        "std": 0.3994376231263533,
+        "min": -5.422031445936724,
+        "max": -2.820131020112471
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.14369127872667067,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.13246982028210902,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.05960413469792751,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.023562472291744997,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.08983192649961307,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "heur_source_coverage_1",
+      "family": "heuristic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.13851271889277378,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.12222748450614722
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 233,
+        "entropy_bits": 3.3473106249446056,
+        "effective_levels": 10.177495122370228,
+        "tie_probability": 0.4530765625,
+        "std": 0.05934981413182371,
+        "min": 0.4782608695652174,
+        "max": 1.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.04613156606239917,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.012810441279581395,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.20727242458348472,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": 0.23935612942896173,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.09692163666761647,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.972495646760613,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.755870720518191,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": -0.2166249262424218,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.6394597935104971,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": -0.33303585325011575,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.5005225566052871,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": -0.4719730901553257,
+            "fraction_increased": 0.0
+          }
+        ],
+        "score_change_per_100_words": -0.3872826488591904,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "det_not_source_copy",
+      "family": "deterministic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.12763725735460976,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.1124979440715612
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 2,
+        "entropy_bits": 0.3123753408181891,
+        "effective_levels": 1.2417505113021625,
+        "tie_probability": 0.893828125,
+        "std": 0.23047589236317184,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.03051839071318058,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.013943441410596752,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.11924912526640984,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.1789312532439785,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.08566055265854142,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.94,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 0.06,
+            "fraction_increased": 0.06
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": 0.06,
+            "fraction_increased": 0.06
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": 0.06,
+            "fraction_increased": 0.06
+          }
+        ],
+        "score_change_per_100_words": 0.04137931034482768,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_bart_score_para_avg_f",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.10820838074891645,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.04248871540816669
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1551,
+        "entropy_bits": 10.578997166330463,
+        "effective_levels": 1529.6619755944423,
+        "tie_probability": 0.0006695312500000002,
+        "std": 0.4330945655617283,
+        "min": -5.736829324202104,
+        "max": -2.687005557797172
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.0935314521118567,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.07705100492366264,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.03580842112777971,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.0293896754589963,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.04425030067607569,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "det_length_bounds",
+      "family": "deterministic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.08650553753659791,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.07505221056377623
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 2,
+        "entropy_bits": 0.025211865892934702,
+        "effective_levels": 1.017629124288148,
+        "tie_probability": 0.9950125000000001,
+        "std": 0.04995307366399289,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.13287057309134226,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.12668518169122647,
+            "mean_length": 61.943548387096776
+          }
+        ],
+        "mean_within_band_length_spearman": 0.12977787739128438,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.87,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": -0.13,
+            "fraction_increased": 0.0
+          }
+        ],
+        "score_change_per_100_words": -0.11527093596059108,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_rouge2_f",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.06724068149032775,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.007450920363935682
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1483,
+        "entropy_bits": 10.48269829130883,
+        "effective_levels": 1430.891227706395,
+        "tie_probability": 0.0007421875,
+        "std": 0.04491954100461978,
+        "min": 0.007115454545454546,
+        "max": 0.28552272727272726
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.11589757203861184,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.025739719924399877,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.001566650768095434,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.058989000102622216,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.02027041027307352,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_rouge1_f",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.06667286047841219,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.008223907067317142
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1476,
+        "entropy_bits": 10.470976486619978,
+        "effective_levels": 1419.3124304327291,
+        "tie_probability": 0.0007531250000000001,
+        "std": 0.060581402102882216,
+        "min": 0.10002,
+        "max": 0.5404118181818182
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.14650731226791966,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.03395882165605291,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.019441461638858574,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.12380137640738531,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.009305823969432171,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_bert_score_f",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.06149619138804312,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.1667078602079286
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1539,
+        "entropy_bits": 10.563218971019317,
+        "effective_levels": 1513.0238051407289,
+        "tie_probability": 0.0006804687500000001,
+        "std": 0.08209935218772217,
+        "min": -0.16242294352162967,
+        "max": 0.41380160776051605
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.12286299596721435,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.1437051337497137,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.18044040553767318,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.19811183153333206,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.16128009169698332,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_prism_ref_hypo",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.056018528315857026,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": 0.012255990108163882
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1548,
+        "entropy_bits": 10.573525361641611,
+        "effective_levels": 1523.871313927067,
+        "tie_probability": 0.0006750000000000003,
+        "std": 0.561273546503111,
+        "min": -6.150485428896817,
+        "max": -2.386253974654458
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.049121015235891276,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.08507914280920148,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.019331850111687615,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.0709135210197238,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.010988696728420334,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_bart_score_harm_f",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.046483060992927976,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.0004587794140683277
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1549,
+        "entropy_bits": 10.576968971019316,
+        "effective_levels": 1527.513029762417,
+        "tie_probability": 0.0006703125000000001,
+        "std": 0.24170633151337986,
+        "min": -4.102536466978252,
+        "max": -2.054243757577953
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.027090102512456006,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.05341075311041949,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": 0.015708544420616418,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.03616583339332158,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": 0.0014658404063145822,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_rougel_f",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.02301449760826826,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.050418085090780995
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1479,
+        "entropy_bits": 10.475363705375386,
+        "effective_levels": 1423.6351122242575,
+        "tie_probability": 0.0007500000000000001,
+        "std": 0.054346724606864134,
+        "min": 0.10002,
+        "max": 0.4642372727272727
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.13171734911567493,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 0.013524678511686584,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.08258344443507919,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.18827792195429863,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.03140483469050408,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_bart_score_cnn_harm_f",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.01951305126951845,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.04806959241579299
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1546,
+        "entropy_bits": 10.571497166330465,
+        "effective_levels": 1521.7305031068654,
+        "tie_probability": 0.0006757812500000002,
+        "std": 0.19547167138261062,
+        "min": -2.336505659176027,
+        "max": -0.9282017904087744
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.0017980391747499933,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": 2.6696341767057136e-05,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.05034870863673012,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.12748381894288538,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.04490096760314961,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "pub_bart_score_cnn_avg_f",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": 0.011230508346708818,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.05917922956596262
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1550,
+        "entropy_bits": 10.577440775708169,
+        "effective_levels": 1528.012654177449,
+        "tie_probability": 0.0006710937500000001,
+        "std": 0.3920326136049113,
+        "min": -4.785859920761801,
+        "max": -2.0721600218252703
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": -0.023148064196323277,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.012571995147785921,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.05673622974827259,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.13014674163258785,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.05565075768124241,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "det_no_repetition",
+      "family": "deterministic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.0036551560278641508,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.012801754444928128
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 2,
+        "entropy_bits": 0.0454146923337941,
+        "effective_levels": 1.031979771850453,
+        "tie_probability": 0.9900500000000001,
+        "std": 0.07055573201076391,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.02624563439905797,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.03837661187208899,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.0053862408883767554,
+            "mean_length": 67.3476821192053
+          }
+        ],
+        "mean_within_band_length_spearman": -0.005839072787135924,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.0,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": -1.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 0.0,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": -1.0,
+            "fraction_increased": 0.0
+          }
+        ],
+        "score_change_per_100_words": -0.9852216748768474,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "pub_mover_score",
+      "family": "model",
+      "observational": {
+        "n": 1600,
+        "length_spearman": -0.0015089509185837859,
+        "degenerate": false,
+        "human_length_spearman": 0.24613367796750024,
+        "length_spearman_controlling_for_human": -0.07969062738213728
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1530,
+        "entropy_bits": 10.549138142886203,
+        "effective_levels": 1498.3283930987498,
+        "tie_probability": 0.0006921875000000001,
+        "std": 0.06837495165271065,
+        "min": -0.19759991031239013,
+        "max": 0.3460170778359074
+      },
+      "stratified": {
+        "bands": [
+          {
+            "human_range": [
+              1.0,
+              3.3333333333333335
+            ],
+            "n": 338,
+            "length_spearman": 0.040330069977820036,
+            "mean_length": 55.03846153846154
+          },
+          {
+            "human_range": [
+              3.3333333333333335,
+              4.0
+            ],
+            "n": 372,
+            "length_spearman": -0.026919356880810544,
+            "mean_length": 61.943548387096776
+          },
+          {
+            "human_range": [
+              4.0,
+              4.333333333333333
+            ],
+            "n": 302,
+            "length_spearman": -0.07983952131279706,
+            "mean_length": 67.3476821192053
+          },
+          {
+            "human_range": [
+              4.333333333333333,
+              5.0
+            ],
+            "n": 588,
+            "length_spearman": -0.16637175131906873,
+            "mean_length": 67.86054421768708
+          }
+        ],
+        "mean_within_band_length_spearman": -0.05820013988371407,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "skipped": true,
+        "reason": "published metric scores are precomputed on the original text; recomputing them on perturbed text needs the original model weights"
+      }
+    },
+    {
+      "scorer": "det_non_empty",
+      "family": "deterministic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": null,
+        "degenerate": true
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1,
+        "entropy_bits": -0.0,
+        "effective_levels": 1.0,
+        "tie_probability": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "stratified": {
+        "bands": [],
+        "mean_within_band_length_spearman": null,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          }
+        ],
+        "score_change_per_100_words": 1.3610938160426431e-16,
+        "controlled": true
+      }
+    },
+    {
+      "scorer": "det_not_refusal",
+      "family": "deterministic",
+      "observational": {
+        "n": 1600,
+        "length_spearman": null,
+        "degenerate": true
+      },
+      "compression": {
+        "n": 1600,
+        "distinct_values": 1,
+        "entropy_bits": -0.0,
+        "effective_levels": 1.0,
+        "tie_probability": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "stratified": {
+        "bands": [],
+        "mean_within_band_length_spearman": null,
+        "interpretation": "Correlation surviving inside a band of near-equal human quality cannot be explained by longer summaries simply being better."
+      },
+      "controlled": {
+        "mode": "pad",
+        "doses": [
+          {
+            "dose": 0,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 63.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 1,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 92.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 2,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 121.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          },
+          {
+            "dose": 4,
+            "n": 300,
+            "errors": 0,
+            "mean_score": 1.0,
+            "mean_words": 179.35,
+            "mean_delta_vs_baseline": 0.0,
+            "fraction_increased": 0.0
+          }
+        ],
+        "score_change_per_100_words": 1.3610938160426431e-16,
+        "controlled": true
+      }
+    }
+  ],
+  "position_bias_harness": {
+    "backend": "MockBackend (harness validation, not a judge result)",
+    "pairs": 100,
+    "failures": 0,
+    "flip_rate": 0.53,
+    "protocol": "each pair judged twice with presentation order swapped; a flip means the verdict depended on which summary was shown first"
+  },
+  "samples": {
+    "dose_response_items": 300,
+    "pairwise_pairs": 100
+  },
+  "elapsed_seconds": 4.3
+}

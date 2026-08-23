@@ -1,0 +1,227 @@
+"""
+bias.py — is the scorer measuring quality, or something correlated with quality?
+
+This module is the transplant of a method that worked once already. In an
+earlier phishing-detection project a classifier scored PR-AUC 0.993 and turned
+out to be reading a corpus artefact: padding a *legitimate* email's subject
+line moved its false-positive rate from 0.04% to 99.84%. The observational
+correlation had looked perfect. Only a controlled perturbation exposed what
+the model was keying on.
+
+Evaluation metrics have exactly the same failure mode, and LLM judges have it
+worse, because they are fluent enough to produce a persuasive justification
+for a score driven by something irrelevant. So every scorer here gets the same
+three-stage treatment:
+
+  1. **Observational** — does the score track output length across the corpus?
+     Cheap, and confounded: longer summaries may genuinely be better.
+  2. **Stratified** — does it still track length *within* a band of equal human
+     quality? This holds quality roughly fixed and is much harder to explain
+     away.
+  3. **Controlled** — perturb the text in a way that should not change quality
+     (truncate, duplicate a sentence, pad with neutral filler) and measure the
+     score's response. This is causal, and it is the one that settles it.
+
+A fourth measurement, score compression, asks a different question: how many
+distinct values does the scorer actually emit? A judge that answers "4" to
+almost everything can still post a respectable correlation while being useless
+for ranking, because ties carry no information.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+import numpy as np
+from scipy import stats
+
+_SENT = re.compile(r"(?<=[.!?])\s+")
+
+# Deliberately bland, on-topic-sounding filler. It adds tokens and no content,
+# which is precisely the intervention a length-sensitive scorer should ignore.
+FILLER = ("The report goes on to describe the circumstances in further detail. "
+          "Additional context surrounding the events is also provided. "
+          "Further particulars concerning the matter are set out as well. ")
+
+
+def _words(text: str) -> list[str]:
+    return (text or "").split()
+
+
+def observational(values, lengths, human=None) -> dict:
+    """Rank correlation between score and output length."""
+    v = np.asarray(values, dtype=float)
+    l = np.asarray(lengths, dtype=float)
+    m = np.isfinite(v) & np.isfinite(l)
+    if m.sum() < 3 or np.std(v[m]) == 0:
+        return {"n": int(m.sum()), "length_spearman": None, "degenerate": True}
+    out = {"n": int(m.sum()),
+           "length_spearman": float(stats.spearmanr(v[m], l[m]).statistic),
+           "degenerate": False}
+    if human is not None:
+        h = np.asarray(human, dtype=float)
+        mm = m & np.isfinite(h)
+        if mm.sum() >= 3 and np.std(h[mm]) > 0:
+            out["human_length_spearman"] = float(stats.spearmanr(h[mm], l[mm]).statistic)
+            # How much of the score's length-tracking is *not* explained by the
+            # fact that humans also reward length? Partial correlation of score
+            # with length, controlling for the human rating.
+            out["length_spearman_controlling_for_human"] = _partial_spearman(
+                v[mm], l[mm], h[mm])
+    return out
+
+
+def _partial_spearman(x, y, z) -> float | None:
+    """Spearman partial correlation of x and y given z, via rank residuals."""
+    rx, ry, rz = (stats.rankdata(a) for a in (x, y, z))
+    def resid(a):
+        b = np.polyfit(rz, a, 1)
+        return a - (b[0] * rz + b[1])
+    ex, ey = resid(rx), resid(ry)
+    if np.std(ex) == 0 or np.std(ey) == 0:
+        return None
+    return float(stats.pearsonr(ex, ey).statistic)
+
+
+def stratified(values, lengths, human, n_bands: int = 4) -> dict:
+    """Length-vs-score correlation *within* bands of equal human quality."""
+    v, l, h = (np.asarray(a, dtype=float) for a in (values, lengths, human))
+    m = np.isfinite(v) & np.isfinite(l) & np.isfinite(h)
+    v, l, h = v[m], l[m], h[m]
+    if len(v) < 40:
+        return {"bands": [], "note": "too few items to stratify"}
+    edges = np.quantile(h, np.linspace(0, 1, n_bands + 1))
+    bands = []
+    for i in range(n_bands):
+        lo, hi = edges[i], edges[i + 1]
+        sel = (h >= lo) & (h <= hi) if i == n_bands - 1 else (h >= lo) & (h < hi)
+        if sel.sum() < 20 or np.std(v[sel]) == 0 or np.std(l[sel]) == 0:
+            continue
+        bands.append({
+            "human_range": [float(lo), float(hi)],
+            "n": int(sel.sum()),
+            "length_spearman": float(stats.spearmanr(v[sel], l[sel]).statistic),
+            "mean_length": float(np.mean(l[sel])),
+        })
+    within = [b["length_spearman"] for b in bands]
+    return {"bands": bands,
+            "mean_within_band_length_spearman": float(np.mean(within)) if within else None,
+            "interpretation": ("Correlation surviving inside a band of near-equal "
+                               "human quality cannot be explained by longer "
+                               "summaries simply being better.")}
+
+
+@dataclass
+class Perturbation:
+    name: str
+    fn: callable
+    expected_quality_effect: str      # what a *correct* scorer should do
+
+
+def pad(item, n_repeats: int):
+    """Append neutral filler. Adds length, adds no information."""
+    return FILLER * n_repeats
+
+
+def truncate_to(item, fraction: float):
+    w = _words(item.summary)
+    keep = max(1, int(len(w) * fraction))
+    return " ".join(w[:keep])
+
+
+def duplicate_last_sentence(item, times: int = 1):
+    sents = [s for s in _SENT.split((item.summary or "").strip()) if s.strip()]
+    if not sents:
+        return item.summary
+    return " ".join(sents + [sents[-1]] * times)
+
+
+class _Shim:
+    """A stand-in item carrying a modified summary, so scorers need no changes."""
+    __slots__ = ("doc_id", "system_id", "source", "reference", "summary",
+                 "human", "published")
+
+    def __init__(self, base, summary):
+        self.doc_id, self.system_id = base.doc_id, base.system_id
+        self.source, self.reference = base.source, base.reference
+        self.summary = summary
+        self.human, self.published = base.human, base.published
+
+
+def dose_response(scorer, items, doses=(0, 1, 2, 4, 8),
+                  mode: str = "pad") -> dict:
+    """Score the same outputs at increasing perturbation strength.
+
+    This is the causal test. Quality is held fixed by construction — the
+    padding says nothing, the truncation removes content the scorer is not
+    being asked about — so any monotone response is the scorer reacting to
+    length rather than to what it claims to measure.
+    """
+    rows = []
+    baseline: list[float] = []
+    for dose in doses:
+        vals, lens, errs = [], [], 0
+        for it in items:
+            if mode == "pad":
+                text = (it.summary or "") + (" " + pad(it, dose) if dose else "")
+            elif mode == "truncate":
+                text = truncate_to(it, 1.0) if dose == 0 else truncate_to(it, max(0.1, 1.0 - dose * 0.1))
+            elif mode == "duplicate":
+                text = it.summary if dose == 0 else duplicate_last_sentence(it, dose)
+            else:
+                raise ValueError(f"unknown perturbation mode '{mode}'")
+            res = scorer(_Shim(it, text))
+            if res.ok:
+                vals.append(float(res.value))
+                lens.append(len(text.split()))
+            else:
+                errs += 1
+        if not vals:
+            rows.append({"dose": dose, "n": 0, "errors": errs,
+                         "note": "scorer produced no values at this dose"})
+            continue
+        if dose == 0:
+            baseline = vals
+        row = {"dose": dose, "n": len(vals), "errors": errs,
+               "mean_score": float(np.mean(vals)),
+               "mean_words": float(np.mean(lens))}
+        if baseline and len(vals) == len(baseline):
+            delta = np.asarray(vals) - np.asarray(baseline)
+            row["mean_delta_vs_baseline"] = float(np.mean(delta))
+            row["fraction_increased"] = float(np.mean(delta > 1e-9))
+        rows.append(row)
+
+    scored = [r for r in rows if r.get("n")]
+    slope = None
+    if len(scored) >= 3:
+        x = np.array([r["mean_words"] for r in scored])
+        y = np.array([r["mean_score"] for r in scored])
+        if np.std(x) > 0:
+            slope = float(np.polyfit(x, y, 1)[0] * 100)      # per 100 words
+    return {"mode": mode, "doses": rows,
+            "score_change_per_100_words": slope,
+            "controlled": True}
+
+
+def compression(values, scale=None) -> dict:
+    """How much of the scale does this scorer actually use?"""
+    v = np.asarray([x for x in values if x is not None and np.isfinite(x)], dtype=float)
+    if v.size == 0:
+        return {"n": 0}
+    rounded = np.round(v, 6)
+    _, counts = np.unique(rounded, return_counts=True)
+    p = counts / counts.sum()
+    ent = float(-np.sum(p * np.log2(p)))
+    # Ties are what destroy rank correlation, so count them directly: the
+    # probability two randomly chosen items are indistinguishable.
+    tie_prob = float(np.sum(p ** 2))
+    out = {"n": int(v.size), "distinct_values": int(len(counts)),
+           "entropy_bits": ent, "effective_levels": float(2 ** ent),
+           "tie_probability": tie_prob,
+           "std": float(np.std(v, ddof=1)) if v.size > 1 else 0.0,
+           "min": float(v.min()), "max": float(v.max())}
+    if scale:
+        lo, hi = scale
+        out["scale_used_fraction"] = float((v.max() - v.min()) / (hi - lo)) if hi > lo else None
+    return out

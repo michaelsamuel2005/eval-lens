@@ -1,0 +1,16 @@
+# Core — the platform, the studies that need no model weights, and the tests.
+# `pip install -r requirements.txt && pytest -q` must pass with only these,
+# on CPU, with no network and no Hugging Face access.
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+
+# Test and lint
+pytest>=8.0
+
+# --- optional extras, deliberately NOT required -----------------------------
+# Attaching a real judge backend needs one of these. They are listed here as
+# documentation and installed explicitly, so that a CI job can prove the core
+# suite does not secretly depend on them.
+#
+#   pip install -r requirements-judge.txt

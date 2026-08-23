@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+reports/telemetry_*.jsonl
+reports/.cache_*.json
+.deepeval/
+.deepeval_telemetry.txt
+# The two source releases are large and belong to their authors. Fetch them
+# with `python -m evallens.data.fetch` rather than vendoring 21 MB of someone
+# else's research artifact into this history.
+data/raw/*.pkl
+data/raw/*.json

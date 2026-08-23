@@ -1,0 +1,14 @@
+# Everything needed to attach a real model. None of it is required to run the
+# platform, the correlation study, the bias study or the test suite.
+torch>=2.2
+transformers>=4.44
+accelerate>=0.33
+
+# OpenAI-compatible endpoints (hosted models, vLLM's server, Ollama)
+openai>=1.40
+
+# The framework cross-check in evallens/scorers/judge_deepeval.py
+deepeval>=3.0
+
+# Optional: high-throughput local inference for large judge runs
+# vllm>=0.6

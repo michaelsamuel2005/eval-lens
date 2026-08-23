@@ -1,0 +1,63 @@
+name: eval-lens
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  # The core job installs ONLY the core dependencies and asserts the optional
+  # ones are absent. An evaluation platform whose unit tests silently need
+  # torch is a platform nobody runs locally, and the fastest way for that to
+  # creep back in is for CI to have torch installed for some other reason.
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.11' }
+      - run: pip install -r requirements.txt
+      - name: Assert the judge extras really are absent
+        run: |
+          python - <<'PY'
+          for m in ("torch", "transformers", "deepeval", "openai"):
+              try:
+                  __import__(m)
+              except ImportError:
+                  continue
+              raise SystemExit(f"{m} must not be installed in the core job")
+          PY
+      - run: python -m pytest tests -q
+
+  # Eval-as-code: regenerate the reports from scratch and fail if any published
+  # number has moved. This is the gate that stops the README and the code
+  # disagreeing — the numbers in the README are read from these files.
+  reproduce-and-check-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.11' }
+      - run: pip install -r requirements.txt
+      - name: Regenerate the bias study
+        run: python -m evallens.studies.run_bias
+      - name: Regenerate the correlation study
+        run: python -m evallens.studies.run_correlation
+      - name: Fail if any published number has drifted
+        run: python -m pytest tests -q -k "drifted or ceiling"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/*.json
+
+  # With the extras installed, the DeepEval cross-check and the real-backend
+  # code paths must still import and run.
+  with-judge-extras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.11' }
+      - run: pip install -r requirements.txt -r requirements-judge.txt
+      - env:
+          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+        run: python -m pytest tests -q
+      - name: Judge CLI wiring, mock backend, no weights downloaded
+        run: python -m evallens.studies.run_judge --backend mock --limit 3 --bias-sample 0
