@@ -30,6 +30,15 @@ SOURCES = {
         "released with BARTScore (Yuan et al., 2021)"),
 }
 
+RAGTRUTH = {
+    "ragtruth_response.jsonl": (
+        "https://raw.githubusercontent.com/ParticleMedia/RAGTruth/main/dataset/response.jsonl",
+        "17,790 responses with hand-annotated hallucination spans (Niu et al., ACL 2024)"),
+    "ragtruth_source_info.jsonl": (
+        "https://raw.githubusercontent.com/ParticleMedia/RAGTruth/main/dataset/source_info.jsonl",
+        "the grounding passages and prompts those responses were generated from"),
+}
+
 PROMPTS = {
     f"{k}_detailed.txt": f"https://raw.githubusercontent.com/nlpyang/geval/main/prompts/summeval/{k}_detailed.txt"
     for k in ("coh", "con", "flu", "rel")
@@ -54,6 +63,14 @@ def main() -> None:
         print(f"  fetching {name}: {why}")
         print(f"    {_get(url, dest):,} bytes")
 
+    for name, (url, why) in RAGTRUTH.items():
+        dest = RAW / name
+        if dest.exists():
+            print(f"  have {name} ({dest.stat().st_size:,} bytes)")
+            continue
+        print(f"  fetching {name}: {why}")
+        print(f"    {_get(url, dest):,} bytes")
+
     for name, url in PROMPTS.items():
         dest = PROMPT_DIR / name
         if not dest.exists():
@@ -66,6 +83,12 @@ def main() -> None:
         sys.exit("FAILED: the two releases disagree about the human annotations")
     print("\nOK — both releases agree on all "
           f"{prov['human_scores_cross_checked']:,} shared human ratings.")
+
+    from .ragtruth import load, summary
+    rt = summary(load(split="test"))
+    print(f"RAGTruth test split: {rt['responses']:,} responses, "
+          f"{rt['sentences']:,} sentences, "
+          f"{rt['sentence_positive_rate']:.1%} hallucinated")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,525 @@
+{
+  "n_sentences": 1540,
+  "representation": {
+    "method": "TF-IDF word 1-2 grams -> truncated SVD -> L2",
+    "components": 64,
+    "note": "classical LSA, not neural embeddings; the interface takes an embed_fn so this can be re-run with a sentence transformer"
+  },
+  "k_sweep": {
+    "sweep": [
+      {
+        "k": 3,
+        "silhouette": 0.04531358161445053
+      },
+      {
+        "k": 4,
+        "silhouette": 0.05880089051410126
+      },
+      {
+        "k": 5,
+        "silhouette": 0.07038190353474263
+      },
+      {
+        "k": 6,
+        "silhouette": 0.07673853324696044
+      },
+      {
+        "k": 8,
+        "silhouette": 0.08554055836919346
+      },
+      {
+        "k": 10,
+        "silhouette": 0.09641217099912888
+      },
+      {
+        "k": 12,
+        "silhouette": 0.110700841830697
+      }
+    ],
+    "best_k": 12
+  },
+  "annotated_type_distribution": {
+    "Evident Baseless Info": 826,
+    "Evident Conflict": 543,
+    "Subtle Baseless Info": 158,
+    "Subtle Conflict": 13
+  },
+  "clusterings": {
+    "4": {
+      "overall_purity": 0.6090909090909091,
+      "majority_baseline": 0.5363636363636364,
+      "adjusted_rand": 0.06743366397149123,
+      "normalized_mutual_info": 0.10365782113486087,
+      "n_clusters": 4,
+      "per_cluster": {
+        "0": {
+          "n": 269,
+          "dominant_label": "Evident Baseless Info",
+          "purity": 0.5390334572490706,
+          "distribution": {
+            "Evident Baseless Info": 145,
+            "Evident Conflict": 83,
+            "Subtle Baseless Info": 30,
+            "Subtle Conflict": 11
+          }
+        },
+        "1": {
+          "n": 817,
+          "dominant_label": "Evident Baseless Info",
+          "purity": 0.6254589963280294,
+          "distribution": {
+            "Evident Baseless Info": 511,
+            "Evident Conflict": 178,
+            "Subtle Baseless Info": 126,
+            "Subtle Conflict": 2
+          }
+        },
+        "2": {
+          "n": 141,
+          "dominant_label": "Evident Conflict",
+          "purity": 0.8652482269503546,
+          "distribution": {
+            "Evident Baseless Info": 19,
+            "Evident Conflict": 122
+          }
+        },
+        "3": {
+          "n": 313,
+          "dominant_label": "Evident Conflict",
+          "purity": 0.5111821086261981,
+          "distribution": {
+            "Evident Baseless Info": 151,
+            "Evident Conflict": 160,
+            "Subtle Baseless Info": 2
+          }
+        }
+      },
+      "labels": {
+        "0": {
+          "n": 269,
+          "terms": [
+            "year",
+            "killed",
+            "years",
+            "people",
+            "additionally",
+            "new",
+            "women",
+            "win"
+          ],
+          "examples": [
+            "Three women, including Keonna Thomas of Philadelphia, were charged with attempting to join ISIS this week.",
+            "Thomas purchased a ticket to Barcelona but was arrested before her trip.",
+            "She was arrested on March 26 and could face 15 years in prison."
+          ]
+        },
+        "1": {
+          "n": 817,
+          "terms": [
+            "reviews",
+            "menu",
+            "food",
+            "cone",
+            "service",
+            "passage",
+            "variety",
+            "customers"
+          ],
+          "examples": [
+            "The cause of his dehydration was attributed to his busy schedule and not drinking enough water.",
+            "The airline is investigating the incident and passengers were shaken by the experience.",
+            "Pope Francis is the first Pope to publicly use the word \"genocide\" in connection with the Armenian massacre."
+          ]
+        },
+        "2": {
+          "n": 141,
+          "terms": [
+            "00",
+            "pm",
+            "monday",
+            "sunday",
+            "open",
+            "hours",
+            "monday sunday",
+            "00 pm"
+          ],
+          "examples": [
+            "An Alaska Airlines Flight 448 made an emergency landing on Monday after a worker from a contractor handling loading the luggage fell asleep and accidentally tri",
+            "On Monday, Alaska Airlines Flight 448 made an unexpected stop in Los Angeles after the pilot heard strange noises coming from the cargo hold.",
+            "The Vatican marked Holy Week with several services leading up to Easter Sunday, while Eastern Orthodox Christians celebrated a week later due to their use of th"
+          ]
+        },
+        "3": {
+          "n": 313,
+          "terms": [
+            "seating",
+            "outdoor seating",
+            "outdoor",
+            "parking",
+            "wifi",
+            "available",
+            "reservations",
+            "does"
+          ],
+          "examples": [
+            "Farage, however, does not intend to accept the offer and instead proposes a duel with words on a TV show before the general election.",
+            "It offers outdoor seating, reservations, takeout, and is good for groups.",
+            "The ambiance is intimate and cozy, with indoor seating and outdoor seating available during the warmer months."
+          ]
+        }
+      },
+      "purity_against_task_type": 0.7337662337662337
+    },
+    "12": {
+      "overall_purity": 0.6428571428571429,
+      "majority_baseline": 0.5363636363636364,
+      "adjusted_rand": 0.03928490931028594,
+      "normalized_mutual_info": 0.11126845915649693,
+      "n_clusters": 12,
+      "per_cluster": {
+        "0": {
+          "n": 58,
+          "dominant_label": "Subtle Baseless Info",
+          "purity": 0.5172413793103449,
+          "distribution": {
+            "Evident Baseless Info": 14,
+            "Evident Conflict": 13,
+            "Subtle Baseless Info": 30,
+            "Subtle Conflict": 1
+          }
+        },
+        "1": {
+          "n": 227,
+          "dominant_label": "Evident Baseless Info",
+          "purity": 0.5462555066079295,
+          "distribution": {
+            "Evident Baseless Info": 124,
+            "Evident Conflict": 72,
+            "Subtle Baseless Info": 21,
+            "Subtle Conflict": 10
+          }
+        },
+        "2": {
+          "n": 270,
+          "dominant_label": "Evident Baseless Info",
+          "purity": 0.5962962962962963,
+          "distribution": {
+            "Evident Baseless Info": 161,
+            "Evident Conflict": 81,
+            "Subtle Baseless Info": 27,
+            "Subtle Conflict": 1
+          }
+        },
+        "3": {
+          "n": 136,
+          "dominant_label": "Evident Conflict",
+          "purity": 0.875,
+          "distribution": {
+            "Evident Baseless Info": 17,
+            "Evident Conflict": 119
+          }
+        },
+        "4": {
+          "n": 179,
+          "dominant_label": "Evident Conflict",
+          "purity": 0.5195530726256983,
+          "distribution": {
+            "Evident Baseless Info": 85,
+            "Evident Conflict": 93,
+            "Subtle Baseless Info": 1
+          }
+        },
+        "5": {
+          "n": 165,
+          "dominant_label": "Evident Baseless Info",
+          "purity": 0.7454545454545455,
+          "distribution": {
+            "Evident Baseless Info": 123,
+            "Evident Conflict": 22,
+            "Subtle Baseless Info": 20
+          }
+        },
+        "6": {
+          "n": 108,
+          "dominant_label": "Evident Conflict",
+          "purity": 0.5925925925925926,
+          "distribution": {
+            "Evident Baseless Info": 44,
+            "Evident Conflict": 64
+          }
+        },
+        "7": {
+          "n": 72,
+          "dominant_label": "Evident Baseless Info",
+          "purity": 0.875,
+          "distribution": {
+            "Evident Baseless Info": 63,
+            "Evident Conflict": 7,
+            "Subtle Baseless Info": 2
+          }
+        },
+        "8": {
+          "n": 103,
+          "dominant_label": "Evident Baseless Info",
+          "purity": 0.6213592233009708,
+          "distribution": {
+            "Evident Baseless Info": 64,
+            "Evident Conflict": 13,
+            "Subtle Baseless Info": 26
+          }
+        },
+        "9": {
+          "n": 72,
+          "dominant_label": "Evident Conflict",
+          "purity": 0.625,
+          "distribution": {
+            "Evident Baseless Info": 27,
+            "Evident Conflict": 45
+          }
+        },
+        "10": {
+          "n": 99,
+          "dominant_label": "Evident Baseless Info",
+          "purity": 0.797979797979798,
+          "distribution": {
+            "Evident Baseless Info": 79,
+            "Evident Conflict": 6,
+            "Subtle Baseless Info": 14
+          }
+        },
+        "11": {
+          "n": 51,
+          "dominant_label": "Evident Baseless Info",
+          "purity": 0.49019607843137253,
+          "distribution": {
+            "Evident Baseless Info": 25,
+            "Evident Conflict": 8,
+            "Subtle Baseless Info": 17,
+            "Subtle Conflict": 1
+          }
+        }
+      },
+      "labels": {
+        "0": {
+          "n": 58,
+          "terms": [
+            "rating",
+            "stars",
+            "rating stars",
+            "reviews",
+            "google",
+            "stars based",
+            "based",
+            "stars google"
+          ],
+          "examples": [
+            "With an average rating of 4.5 stars out of 5, this restaurant has received glowing reviews from patrons who appreciate its delicious food, excellent service, an",
+            "The business has a 3.5 star rating on Google.",
+            "According to their Yelp reviews, Goodland Kitchen has a rating of 3.5 stars and is known for its delicious chorizo and huge salads."
+          ]
+        },
+        "1": {
+          "n": 227,
+          "terms": [
+            "year",
+            "sexual",
+            "killed",
+            "years",
+            "assault",
+            "sexual assault",
+            "win",
+            "forward"
+          ],
+          "examples": [
+            "Three women, including Keonna Thomas of Philadelphia, were charged with attempting to join ISIS this week.",
+            "Thomas purchased a ticket to Barcelona but was arrested before her trip.",
+            "She was arrested on March 26 and could face 15 years in prison."
+          ]
+        },
+        "2": {
+          "n": 270,
+          "terms": [
+            "customers",
+            "service",
+            "friendly",
+            "food",
+            "staff",
+            "noted",
+            "quality",
+            "customer"
+          ],
+          "examples": [
+            "The airline is investigating the incident and passengers were shaken by the experience.",
+            "He claims he's had a positive experience with the organization and hasn't experienced any of the abuse alleged in the documentary.",
+            "The graffiti is fragile and difficult to find, as it is hidden beneath layers of earth and debris."
+          ]
+        },
+        "3": {
+          "n": 136,
+          "terms": [
+            "00",
+            "pm",
+            "monday",
+            "sunday",
+            "open",
+            "hours",
+            "00 pm",
+            "monday sunday"
+          ],
+          "examples": [
+            "An Alaska Airlines Flight 448 made an emergency landing on Monday after a worker from a contractor handling loading the luggage fell asleep and accidentally tri",
+            "On Monday, Alaska Airlines Flight 448 made an unexpected stop in Los Angeles after the pilot heard strange noises coming from the cargo hold.",
+            "The second robot collected data from all 11 points as scheduled and completed around two-thirds of the originally planned route."
+          ]
+        },
+        "4": {
+          "n": 179,
+          "terms": [
+            "seating",
+            "outdoor seating",
+            "outdoor",
+            "wifi",
+            "offers",
+            "offers outdoor",
+            "takeout",
+            "restaurant"
+          ],
+          "examples": [
+            "It offers outdoor seating, reservations, takeout, and is good for groups.",
+            "The ambiance is intimate and cozy, with indoor seating and outdoor seating available during the warmer months.",
+            "The restaurant offers outdoor seating, takeout, and no WiFi, making it a cozy and intimate dining experience."
+          ]
+        },
+        "5": {
+          "n": 165,
+          "terms": [
+            "use",
+            "click",
+            "time",
+            "note",
+            "minutes",
+            "important",
+            "tab",
+            "additionally"
+          ],
+          "examples": [
+            "They have been working with producer Elijah Kelley, who has also worked with artists like Michael Jackson and Whitney Houston.",
+            "Pope Francis is the first Pope to publicly use the word \"genocide\" in connection with the Armenian massacre.",
+            "On a less positive note, the show was criticised for its length, running for a full three and a half hours, and Dallas Cowboys QB, Tony Romo was criticised for "
+          ]
+        },
+        "6": {
+          "n": 108,
+          "terms": [
+            "parking",
+            "street",
+            "does",
+            "lot",
+            "valet",
+            "validated",
+            "available",
+            "street parking"
+          ],
+          "examples": [
+            "Farage, however, does not intend to accept the offer and instead proposes a duel with words on a TV show before the general election.",
+            "Customers can park their cars on the street or lot, but valet parking is not available.",
+            "The business has a valet parking option, but it does not provide validated parking."
+          ]
+        },
+        "7": {
+          "n": 72,
+          "terms": [
+            "cone",
+            "circle",
+            "truncated",
+            "truncated cone",
+            "line",
+            "draw",
+            "passages",
+            "geogebra"
+          ],
+          "examples": [
+            "This is particularly significant given the strong support for LGBTQ+ rights among younger voters, who are more likely to shop at Walmart.",
+            "A Dollar General worker in Georgia was sued by the US Equal Employment Opportunity Commission (EEOC) for being fired after revealing her pregnancy.",
+            "However, the Italian meaning of Teresa is not explicitly stated in the passages."
+          ]
+        },
+        "8": {
+          "n": 103,
+          "terms": [
+            "passage",
+            "body",
+            "water",
+            "help",
+            "energy",
+            "skin",
+            "muscle",
+            "loss"
+          ],
+          "examples": [
+            "The cause of his dehydration was attributed to his busy schedule and not drinking enough water.",
+            "His name is Louis Jordan and he was aboard a boat when he noticed a signal for help.",
+            "He was rescued by a passing container ship after signaling for help with a flashlight."
+          ]
+        },
+        "9": {
+          "n": 72,
+          "terms": [
+            "ambiance",
+            "casual",
+            "trendy",
+            "described",
+            "classy",
+            "upscale",
+            "described casual",
+            "ambiance described"
+          ],
+          "examples": [
+            "Heather Abbott, another victim, described how she was injured and how she had to make the difficult decision to amputate her foot.",
+            "The restaurant has a casual ambiance with a classy and trendy atmosphere.",
+            "The ambiance is described as nice, with a classy and upscale atmosphere, despite being located in a hotel lobby."
+          ]
+        },
+        "10": {
+          "n": 99,
+          "terms": [
+            "including",
+            "variety",
+            "menu",
+            "options",
+            "dishes",
+            "features",
+            "options including",
+            "offers variety"
+          ],
+          "examples": [
+            "The restaurant has a variety of categories listed, including Breakfast & Brunch, American (New), Restaurants, American (Traditional), Nightlife, Bars, and has b",
+            "The menu offers a variety of options, including eggs benedict, omelets, pancakes, and breakfast burritos, all made with fresh and high-quality ingredients.",
+            "According to reviews, the restaurant offers a wide variety of pizzas, pastas, salads, and more, with multiple options for gluten-free and vegetarian diners."
+          ]
+        },
+        "11": {
+          "n": 51,
+          "terms": [
+            "barbara",
+            "santa",
+            "santa barbara",
+            "located",
+            "california",
+            "popular",
+            "restaurant located",
+            "heart"
+          ],
+          "examples": [
+            "In an upcoming interview with Barbara Walters, Letourneau Fualaau discusses their marriage, her plans to teach again, and her desire to have her status as a reg",
+            "The epicenter of the quake was located 80 km northwest of the capital city of Kathmandu, and the affected areas include the Kavre district, which is about 30 km",
+            "Governor Gavin Newsom of California is embarking on a weeklong trip to China from August 28th to September 4th."
+          ]
+        }
+      },
+      "purity_against_task_type": 0.9103896103896104
+    }
+  },
+  "verdict": "cuts across",
+  "elapsed_seconds": 2.7
+}

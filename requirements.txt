@@ -4,6 +4,7 @@
 numpy>=1.26
 pandas>=2.0
 scipy>=1.11
+scikit-learn>=1.4
 
 # Test and lint
 pytest>=8.0

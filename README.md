@@ -1,6 +1,6 @@
 # eval-lens
 
-**An evaluation platform for LLM judges — and a validated audit of what the judges are actually measuring.**
+**An evaluation platform for LLM judges and hallucination detectors — and validated audits of what both are actually measuring.**
 
 Forty-four scorers across three families, evaluated against 1,600 expert-rated summaries, with a G-Eval judge implemented from the published prompts and a bias detector that was calibrated against a null distribution before any of its results were believed.
 
@@ -293,8 +293,191 @@ Four other tests earn their place:
 
 ---
 
+---
+
+# Project B — hallucination detection, error taxonomy, RAG
+
+A second study on the same platform, against a different corpus and a harder
+question: can cheap, model-free methods tell when a grounded generation has
+made something up? The answer is mostly no, and the useful part is *how* the
+no is shaped.
+
+**Corpus: RAGTruth** (Niu et al., ACL 2024) — 2,700 responses from
+6 models over 450 retrieval-grounded prompts, with
+hallucinated **character spans** annotated by hand and typed into four categories.
+Reduced to 20,333 sentences, **8.2% hallucinated**.
+Test split only; the train split is untouched, so nothing here is tuned on what it reports.
+
+## The finding: AUROC 0.71 buys you nothing at an operating point
+
+| Detector | Family | Sees source? | PR-AUC | vs base rate | R @ 1% FPR | R @ 5% FPR | ROC-AUC |
+|---|---|---|---|---|---|---|---|
+| `grounding_novel_bigrams` | grounding | yes | 0.1653 | 2.01× | 0.000 | 0.000 | 0.7093 |
+| `grounding_novel_content` | grounding | yes | 0.1389 | 1.69× | 0.000 | 0.087 | 0.6867 |
+| `grounding_local_overlap` | grounding | yes | 0.1363 | 1.66× | 0.000 | 0.075 | 0.6836 |
+| `crossmodel_bigram_lm` | consistency | no | 0.1328 | 1.62× | 0.024 | 0.108 | 0.6534 |
+| `crossmodel_content_disagreement` | consistency | no | 0.1256 | 1.53× | 0.000 | 0.104 | 0.6496 |
+| `crossmodel_unigram_lm` | consistency | no | 0.1168 | 1.42× | 0.006 | 0.086 | 0.6316 |
+| `grounding_ungrounded_numbers` | grounding | yes | 0.0987 | 1.20× | 0.000 | 0.000 | 0.5516 |
+| `baseline_position` | baseline | no | 0.0884 | 1.08× | 0.000 | 0.000 | 0.5568 |
+| `grounding_ungrounded_entities` | grounding | yes | 0.0867 | 1.06× | 0.000 | 0.000 | 0.5258 |
+| `baseline_length` | baseline | no | 0.0843 | 1.03× | 0.011 | 0.043 | 0.5204 |
+
+The best detector scores **ROC-AUC 0.7093**, which in this literature reads as
+respectable. At a **1% false-positive budget it catches 0% of hallucinations**, and
+at 5% it still catches 0%. PR-AUC is
+2.01× the base rate — real, but nowhere near shippable.
+
+That gap is the whole argument for the metric choice. On an 8% positive corpus,
+AUROC is dominated by the easy negatives; the operator's question is what
+happens at a threshold they can actually run, and there the same detector is
+close to useless. Reporting AUROC alone would have made this study look like a
+success.
+
+Three further results:
+
+**Consistency detectors, which never see the source, nearly match grounding
+detectors that do.** `crossmodel_bigram_lm` reaches
+0.1328 against 0.1653 for the best
+grounding detector, and it has the best R@1%FPR of any method
+(0.024). Where no source is available — the case
+SelfCheckGPT exists for — that is most of the signal for none of the access.
+
+**The baselines are not far behind, which is the sobering part.** Sentence
+position alone scores 0.0884 (1.08× base):
+models fabricate more as they go on. Two grounding detectors
+(`grounding_ungrounded_numbers`, `grounding_ungrounded_entities`) fail to beat it.
+
+**The ensemble does not rescue it.** Combining a grounding and a consistency
+detector gives 0.1494 — better than either member
+(0.1363 / 0.1256) but *worse than the best single
+detector*, because the two correlate at r = +0.443. They are not
+seeing independent things.
+
+### The detector is entity-sensitive and number-blind
+
+Controlled perturbation on 398 **clean** sentences — swap entities and
+numbers for ones the context does not contain, which manufactures a
+hallucination with known ground truth:
+
+| Intervention | Mean score | Fraction that rose |
+|---|---|---|
+| none (clean) | 0.3836 | — |
+| number swap | 0.4050 | **26%** |
+| entity swap | 0.4822 | **86%** |
+
+An invented name moves the detector 86% of the time; an altered figure moves it
+26%. Since altered figures are most of RAGTruth's "Evident Conflict"
+type, that is a named, reproducible blind spot rather than a vague weakness —
+and it is invisible in any aggregate score.
+
+## The error taxonomy recovers the task, not the failure
+
+Hallucinated sentences clustered blind (TF-IDF → SVD → k-means), then scored
+against the four categories the annotators assigned:
+
+| k | Purity | Majority baseline | ARI | NMI | Purity vs **task type** |
+|---|---|---|---|---|---|
+| 4 | 0.6091 | 0.5364 | +0.0674 | 0.1037 | 0.7338 |
+| 12 | 0.6429 | 0.5364 | +0.0393 | 0.1113 | **0.9104** |
+
+Purity of 0.64 against a majority baseline of 0.54 and ARI of
++0.039 means the clusters barely track the annotated error types. But
+they recover the **task** at 91%. The surface form of a hallucinated
+sentence carries what the model was asked to do, not how it went wrong.
+
+That is worth more than a clean positive would have been. Error taxonomies in
+ML write-ups are usually asserted and never tested; this one was gradeable
+because RAGTruth ships a reference labelling, and it mostly failed the grade.
+One genuine exception survives: a 136-sentence cluster of opening-hours and
+timetable text that is **88% "Evident Conflict"** — a real, findable failure mode
+where the model alters times. That single cluster is the honest yield.
+
+## RAG: a groundedness check on wrong context is worse than none
+
+| Retrieval regime | PR-AUC | vs base rate | R @ 5% FPR | ROC-AUC |
+|---|---|---|---|---|
+| oracle | 0.1363 | 1.66× | 0.075 | 0.6836 |
+| topk | 0.1387 | 1.69× | 0.096 | 0.6843 |
+| top1 | 0.1363 | 1.66× | 0.075 | 0.6836 |
+| topk_no_gold | 0.0792 | 0.96× | 0.000 | 0.4905 |
+| random | 0.0755 | 0.92× | 0.000 | 0.4608 |
+| empty | 0.0824 | 1.00× | 0.000 | 0.5012 |
+
+Read the `topk_no_gold` row. When the retriever confidently returns related-but-wrong
+passages, the grounding check falls to **ROC-AUC 0.4905 — below chance**,
+and below the empty-context floor. It retains **-5.8%** of its
+oracle-context signal: a *negative* number, meaning the check has become
+actively misleading rather than merely uninformative. It reports "well grounded"
+for sentences that happen to echo the wrong passage, and it does so silently.
+
+For a production RAG system that is the operationally important result: the
+groundedness monitor fails in the same direction as the retriever, so the two
+failures correlate exactly when you most need them not to.
+
+**Caveat, measured not assumed:** RAGTruth prompts embed the passage verbatim
+("Summarize the following news: …"), so retrieval by prompt is trivial here —
+recall@1 = 1.000, with 33% of prompts containing their passage. The
+retriever is not the object of study; the degradation ladder is, which is why
+retrieval is corrupted deliberately rather than left to fail on its own.
+
+## The guardrail, and its honest verdict
+
+Turning the best detector into a flag-or-abstain wrapper, thresholded at a 5%
+false-positive budget for review and 1% for withholding:
+
+| | |
+|---|---|
+| Sentences delivered untouched | 94.5% |
+| Hallucinations still reaching the user | **91.3%** |
+| Risk reduction vs no guardrail | **3.3%** |
+
+A 3% risk reduction is not a product. Shipping this would be security theatre,
+and the wrapper exists to make that quantitative rather than arguable. What it
+also gives is the shape of what *would* work: the numbers say a useful guardrail
+on this task needs either an NLI or LLM-based grounding check (the code path is
+built and stubbed, `NLIGroundingDetector`), or a much narrower target — the
+opening-hours cluster above is 88% pure and would make a good specialised rule.
+
+## What Project B adds to the platform
+
+```
+evallens/data/ragtruth.py            span -> sentence reduction, 6-model sample sets
+evallens/hallucination/
+  detectors.py                       5 grounding + 3 cross-model + NLI (pluggable) + baselines
+  taxonomy.py                        LSA -> k-means -> purity/ARI against the reference labels
+  rag.py                             TF-IDF retriever, 6 degradation regimes, abstain guardrail
+evallens/stats/detection.py          FP-budget metrics, PR-AUC lift, clustered bootstrap
+evallens/studies/run_hallucination.py  -> reports/hallucination.json   (~50 s)
+evallens/studies/run_taxonomy.py       -> reports/taxonomy.json        (~3 s)
+evallens/studies/run_rag.py            -> reports/rag.json             (~40 s)
+```
+
+Same discipline as Project A: 91 tests total, every published figure above
+pinned, and one test (`test_the_negative_result_is_not_a_scoring_bug`) that
+feeds the labels back in as a score and asserts the metrics saturate — because
+a headline built on weak numbers is only worth making if the evaluation can
+recognise a detector that works.
+
+## Project B limitations
+
+- **No neural detector was run.** SelfCheckGPT's NLI variant, and any LLM-based
+  grounding check, need weights this environment cannot fetch. The interfaces
+  exist and are tested against stubs; the numbers above are what cheap methods
+  achieve, and a neural detector would very likely beat all of them.
+- **Cross-model, not self-consistency.** RAGTruth gives six different models per
+  prompt, not six samples from one, so the consistency detectors test a related
+  but distinct hypothesis from SelfCheckGPT's.
+- **Sentence-level labels are coarser than the annotation.** One fabricated date
+  makes its whole sentence positive.
+- **One corpus.** RAGTruth is QA, summarisation and data-to-text from 2023-era
+  models. The blind spots found here are properties of these detectors on this
+  corpus.
+
 ## Data and prior work
 
+- Niu, Wu, Zhu et al. (2024). *RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models.* ACL — the Project B corpus.
+- Manakul, Liusie & Gales (2023). *SelfCheckGPT* — the consistency-detection method the cross-model variant adapts.
 - Fabbri, Kryściński, McCann, Xiong, Socher & Radev (2021). *SummEval: Re-evaluating Summarization Evaluation.* TACL — the corpus and expert annotations.
 - Liu, Iter, Xu, Wang, Xu & Zhu (2023). *G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment* — the judge protocol and the prompt templates vendored here.
 - Yuan, Neubig & Liu (2021). *BARTScore: Evaluating Generated Text as Text Generation.* NeurIPS — the published metric scores used as neural baselines.

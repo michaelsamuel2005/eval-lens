@@ -11,3 +11,4 @@ reports/.cache_*.json
 # else's research artifact into this history.
 data/raw/*.pkl
 data/raw/*.json
+data/raw/*.jsonl

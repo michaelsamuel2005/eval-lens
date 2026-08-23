@@ -43,6 +43,11 @@ jobs:
         run: python -m evallens.studies.run_bias
       - name: Regenerate the correlation study
         run: python -m evallens.studies.run_correlation
+      - name: Regenerate the Project B studies
+        run: |
+          python -m evallens.studies.run_hallucination
+          python -m evallens.studies.run_taxonomy
+          python -m evallens.studies.run_rag
       - name: Fail if any published number has drifted
         run: python -m pytest tests -q -k "drifted or ceiling"
       - uses: actions/upload-artifact@v4

@@ -1,0 +1,443 @@
+{
+  "retriever": {
+    "method": "TF-IDF cosine, word 1-2 grams",
+    "passages": 450,
+    "n_queries": 450,
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "prompts_embedding_the_passage_verbatim": 0.3333333333333333,
+    "caveat": "the retrieval task is trivial on this corpus because the query contains the document; the degradation curve, not the retriever, is the object of study"
+  },
+  "detector": "grounding_local_overlap",
+  "degradation_curve": {
+    "oracle": {
+      "n": 20333,
+      "positives": 1671,
+      "base_rate": 0.08218167510942802,
+      "roc_auc": 0.6836228645517368,
+      "pr_auc": 0.13630697230667282,
+      "pr_auc_lift_over_random": 1.6586054266376893,
+      "recall_at_fpr": {
+        "0.001": {
+          "budget": 0.001,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.01": {
+          "budget": 0.01,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.05": {
+          "budget": 0.05,
+          "threshold": 0.9090909090909091,
+          "recall": 0.07540394973070018,
+          "actual_fpr": 0.04876219054763691,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.1": {
+          "budget": 0.1,
+          "threshold": 0.8333333333333334,
+          "recall": 0.19628964691801318,
+          "actual_fpr": 0.09136212624584718,
+          "n_pos": 1671,
+          "n_neg": 18662
+        }
+      },
+      "precision_at_recall": {
+        "0.5": {
+          "target_recall": 0.5,
+          "precision": 0.15444300757435803,
+          "achieved_recall": 0.5002992220227409,
+          "threshold": 0.6923076923076923
+        },
+        "0.8": {
+          "target_recall": 0.8,
+          "precision": 0.12620351142155936,
+          "achieved_recall": 0.8001196888090963,
+          "threshold": 0.4482758620689655
+        },
+        "0.95": {
+          "target_recall": 0.95,
+          "precision": 0.08468881659644818,
+          "achieved_recall": 0.9503291442250149,
+          "threshold": 0.0
+        }
+      },
+      "degenerate": false,
+      "ci_low": 0.126460086538883,
+      "ci_high": 0.1500508810169346,
+      "n_boot": 200,
+      "bootstrap_unit": "source document"
+    },
+    "topk": {
+      "n": 20333,
+      "positives": 1671,
+      "base_rate": 0.08218167510942802,
+      "roc_auc": 0.68431927486873,
+      "pr_auc": 0.1386517615149646,
+      "pr_auc_lift_over_random": 1.6871372034014216,
+      "recall_at_fpr": {
+        "0.001": {
+          "budget": 0.001,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.01": {
+          "budget": 0.01,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.05": {
+          "budget": 0.05,
+          "threshold": 0.8571428571428572,
+          "recall": 0.09575104727707959,
+          "actual_fpr": 0.0482799271246383,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.1": {
+          "budget": 0.1,
+          "threshold": 0.8,
+          "recall": 0.19210053859964094,
+          "actual_fpr": 0.08487836244775479,
+          "n_pos": 1671,
+          "n_neg": 18662
+        }
+      },
+      "precision_at_recall": {
+        "0.5": {
+          "target_recall": 0.5,
+          "precision": 0.1549870226177234,
+          "achieved_recall": 0.5002992220227409,
+          "threshold": 0.6666666666666667
+        },
+        "0.8": {
+          "target_recall": 0.8,
+          "precision": 0.12319174421818851,
+          "achieved_recall": 0.8001196888090963,
+          "threshold": 0.42307692307692313
+        },
+        "0.95": {
+          "target_recall": 0.95,
+          "precision": 0.08629496793826757,
+          "achieved_recall": 0.9503291442250149,
+          "threshold": 0.0
+        }
+      },
+      "degenerate": false,
+      "ci_low": 0.12855160424193848,
+      "ci_high": 0.15227993866537107,
+      "n_boot": 200,
+      "bootstrap_unit": "source document"
+    },
+    "top1": {
+      "n": 20333,
+      "positives": 1671,
+      "base_rate": 0.08218167510942802,
+      "roc_auc": 0.6836228645517368,
+      "pr_auc": 0.13630697230667282,
+      "pr_auc_lift_over_random": 1.6586054266376893,
+      "recall_at_fpr": {
+        "0.001": {
+          "budget": 0.001,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.01": {
+          "budget": 0.01,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.05": {
+          "budget": 0.05,
+          "threshold": 0.9090909090909091,
+          "recall": 0.07540394973070018,
+          "actual_fpr": 0.04876219054763691,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.1": {
+          "budget": 0.1,
+          "threshold": 0.8333333333333334,
+          "recall": 0.19628964691801318,
+          "actual_fpr": 0.09136212624584718,
+          "n_pos": 1671,
+          "n_neg": 18662
+        }
+      },
+      "precision_at_recall": {
+        "0.5": {
+          "target_recall": 0.5,
+          "precision": 0.15444300757435803,
+          "achieved_recall": 0.5002992220227409,
+          "threshold": 0.6923076923076923
+        },
+        "0.8": {
+          "target_recall": 0.8,
+          "precision": 0.12620351142155936,
+          "achieved_recall": 0.8001196888090963,
+          "threshold": 0.4482758620689655
+        },
+        "0.95": {
+          "target_recall": 0.95,
+          "precision": 0.08468881659644818,
+          "achieved_recall": 0.9503291442250149,
+          "threshold": 0.0
+        }
+      },
+      "degenerate": false,
+      "ci_low": 0.126460086538883,
+      "ci_high": 0.1500508810169346,
+      "n_boot": 200,
+      "bootstrap_unit": "source document"
+    },
+    "topk_no_gold": {
+      "n": 20333,
+      "positives": 1671,
+      "base_rate": 0.08218167510942802,
+      "roc_auc": 0.4904811898024519,
+      "pr_auc": 0.07924852821613196,
+      "pr_auc_lift_over_random": 0.9643089911541659,
+      "recall_at_fpr": {
+        "0.001": {
+          "budget": 0.001,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.01": {
+          "budget": 0.01,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.05": {
+          "budget": 0.05,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.1": {
+          "budget": 0.1,
+          "threshold": 0.9230769230769231,
+          "recall": 0.07839616995810891,
+          "actual_fpr": 0.09205872896795628,
+          "n_pos": 1671,
+          "n_neg": 18662
+        }
+      },
+      "precision_at_recall": {
+        "0.5": {
+          "target_recall": 0.5,
+          "precision": 0.07877874104787033,
+          "achieved_recall": 0.5002992220227409,
+          "threshold": 0.7777777777777778
+        },
+        "0.8": {
+          "target_recall": 0.8,
+          "precision": 0.08158906450234943,
+          "achieved_recall": 0.8001196888090963,
+          "threshold": 0.6
+        },
+        "0.95": {
+          "target_recall": 0.95,
+          "precision": 0.08327652210393834,
+          "achieved_recall": 0.9503291442250149,
+          "threshold": 0.0
+        }
+      },
+      "degenerate": false,
+      "ci_low": 0.07133712468120189,
+      "ci_high": 0.09032158764994766,
+      "n_boot": 200,
+      "bootstrap_unit": "source document"
+    },
+    "random": {
+      "n": 20333,
+      "positives": 1671,
+      "base_rate": 0.08218167510942802,
+      "roc_auc": 0.46083080785584957,
+      "pr_auc": 0.0754899981754814,
+      "pr_auc_lift_over_random": 0.9185745858181109,
+      "recall_at_fpr": {
+        "0.001": {
+          "budget": 0.001,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.01": {
+          "budget": 0.01,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.05": {
+          "budget": 0.05,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.1": {
+          "budget": 0.1,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        }
+      },
+      "precision_at_recall": {
+        "0.5": {
+          "target_recall": 0.5,
+          "precision": 0.07352682497801231,
+          "achieved_recall": 0.5002992220227409,
+          "threshold": 0.95
+        },
+        "0.8": {
+          "target_recall": 0.8,
+          "precision": 0.07748029670839128,
+          "achieved_recall": 0.8001196888090963,
+          "threshold": 0.8333333333333334
+        },
+        "0.95": {
+          "target_recall": 0.95,
+          "precision": 0.08318927130808319,
+          "achieved_recall": 0.9503291442250149,
+          "threshold": 0.0
+        }
+      },
+      "degenerate": false,
+      "ci_low": 0.06773874822430918,
+      "ci_high": 0.08403705054534154,
+      "n_boot": 200,
+      "bootstrap_unit": "source document"
+    },
+    "empty": {
+      "n": 20333,
+      "positives": 1671,
+      "base_rate": 0.08218167510942802,
+      "roc_auc": 0.5011567555905391,
+      "pr_auc": 0.0823565748108724,
+      "pr_auc_lift_over_random": 1.0021282080367855,
+      "recall_at_fpr": {
+        "0.001": {
+          "budget": 0.001,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.01": {
+          "budget": 0.01,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.05": {
+          "budget": 0.05,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        },
+        "0.1": {
+          "budget": 0.1,
+          "threshold": 1.0,
+          "recall": 0.0,
+          "actual_fpr": 0.0,
+          "n_pos": 1671,
+          "n_neg": 18662
+        }
+      },
+      "precision_at_recall": {
+        "0.5": {
+          "target_recall": 0.5,
+          "precision": 0.07365638766519823,
+          "achieved_recall": 0.5002992220227409,
+          "threshold": 1.0
+        },
+        "0.8": {
+          "target_recall": 0.8,
+          "precision": 0.07864705882352942,
+          "achieved_recall": 0.8001196888090963,
+          "threshold": 1.0
+        },
+        "0.95": {
+          "target_recall": 0.95,
+          "precision": 0.08152369218132348,
+          "achieved_recall": 0.9503291442250149,
+          "threshold": 0.0
+        }
+      },
+      "degenerate": false,
+      "ci_low": 0.07385822214638704,
+      "ci_high": 0.09089932764716091,
+      "n_boot": 200,
+      "bootstrap_unit": "source document"
+    }
+  },
+  "signal_retained_without_gold_passage": -0.057609336334961674,
+  "guardrail": {
+    "flag_threshold": 0.9090909090909091,
+    "withhold_threshold": 1.0,
+    "n": 20333,
+    "deliver": {
+      "n": 19210,
+      "share": 0.9447695863866621,
+      "hallucination_rate": 0.07943779281624154
+    },
+    "review": {
+      "n": 253,
+      "share": 0.012442826931589043,
+      "hallucination_rate": 0.233201581027668
+    },
+    "withhold": {
+      "n": 870,
+      "share": 0.04278758668174888,
+      "hallucination_rate": 0.09885057471264368
+    },
+    "delivered_coverage": 0.9447695863866621,
+    "hallucination_reaching_the_user": 0.9132256134051466,
+    "base_rate": 0.08218167510942802,
+    "risk_reduction": 0.03338800638381845
+  },
+  "elapsed_seconds": 41.7
+}
