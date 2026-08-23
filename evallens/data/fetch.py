@@ -39,6 +39,15 @@ RAGTRUTH = {
         "the grounding passages and prompts those responses were generated from"),
 }
 
+HH_RLHF = {
+    "hh_harmless_train.jsonl.gz": (
+        "https://raw.githubusercontent.com/anthropics/hh-rlhf/master/harmless-base/train.jsonl.gz",
+        "Anthropic HH-RLHF harmless-base preference pairs (Bai et al., 2022)"),
+    "hh_harmless_test.jsonl.gz": (
+        "https://raw.githubusercontent.com/anthropics/hh-rlhf/master/harmless-base/test.jsonl.gz",
+        "the held-out split for the same"),
+}
+
 PROMPTS = {
     f"{k}_detailed.txt": f"https://raw.githubusercontent.com/nlpyang/geval/main/prompts/summeval/{k}_detailed.txt"
     for k in ("coh", "con", "flu", "rel")
@@ -63,7 +72,7 @@ def main() -> None:
         print(f"  fetching {name}: {why}")
         print(f"    {_get(url, dest):,} bytes")
 
-    for name, (url, why) in RAGTRUTH.items():
+    for name, (url, why) in {**RAGTRUTH, **HH_RLHF}.items():
         dest = RAW / name
         if dest.exists():
             print(f"  have {name} ({dest.stat().st_size:,} bytes)")
@@ -83,6 +92,11 @@ def main() -> None:
         sys.exit("FAILED: the two releases disagree about the human annotations")
     print("\nOK — both releases agree on all "
           f"{prov['human_scores_cross_checked']:,} shared human ratings.")
+
+    from ..alignment.preferences import load as load_pref, summary as sum_pref
+    hh = sum_pref(load_pref("test"))
+    print(f"HH-RLHF harmless-base test: {hh['pairs']:,} pairs, "
+          f"chosen is longer in {hh['chosen_is_longer_rate']:.1%}")
 
     from .ragtruth import load, summary
     rt = summary(load(split="test"))

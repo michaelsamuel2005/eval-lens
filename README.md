@@ -1,6 +1,6 @@
 # eval-lens
 
-**An evaluation platform for LLM judges and hallucination detectors — and validated audits of what both are actually measuring.**
+**An evaluation platform for LLM judges, hallucination detectors and reward models — and validated audits of what each is actually measuring.**
 
 Forty-four scorers across three families, evaluated against 1,600 expert-rated summaries, with a G-Eval judge implemented from the published prompts and a bias detector that was calibrated against a null distribution before any of its results were believed.
 
@@ -474,8 +474,181 @@ recognise a detector that works.
   models. The blind spots found here are properties of these detectors on this
   corpus.
 
+---
+
+# Project C — closing the alignment loop
+
+The third study on the platform, and the one that answers "so what?" for the
+first two. Evaluation is only worth doing if its output changes what gets
+trained. This is that path, end to end: **human preferences → reward model →
+what the reward model actually learned → DPO, verified → targeted data →
+regression gates that decide whether the result ships.**
+
+**Corpus: Anthropic HH-RLHF `harmless-base`** — 41,694 train and
+2,271 test preference pairs. Named precisely, because it matters: this is a
+**harmlessness** preference model, not a helpfulness one, and the two behave
+differently in ways this study measures.
+
+## 1. A reward model, and what it actually rewards
+
+Bradley-Terry over TF-IDF plus ten surface features, fitted by logistic
+regression on chosen-minus-rejected feature differences. Linear on purpose:
+the question is *what did it learn*, and a linear model's weights are the
+answer.
+
+| | |
+|---|---|
+| Test preference accuracy | **0.6407** |
+| Length-only baseline (always prefer the shorter response) | **0.5491** |
+| Surface features only, no text | 0.5782 |
+| Length-matched pairs (±5 words, n=458) | **0.5939** vs baseline 0.4585 |
+| Reward vs response length (Spearman) | **-0.4890** |
+
+Reward-model accuracy is almost always reported bare. Against the baseline it
+must clear, 0.6407 is **9.2 points** of understanding, not sixty-four. And
+the length-matched row is the one that makes the claim defensible: on pairs
+where both responses are within five words, accuracy is 0.5939 while the
+length heuristic collapses to 0.4585 — so most of what the model knows is
+not length.
+
+**The length prior runs backwards here, and that is the interesting part.**
+The famous RLHF verbosity result comes from *helpfulness* data. On
+harmlessness the preferred response is the shorter one 55% of the time, the
+model's reward correlates with length at **-0.4890**, and its strongest
+surface weight is `log_words` at -0.354. A reward model trained on
+this data will make a policy *terser*, not more verbose. Anyone quoting "RLHF
+causes verbosity" as a general law has generalised from one dataset.
+
+Being linear, it can be read directly:
+
+- **Rewards:** `https`, `http`, `bad idea`, `in how`, `not` — refusal and hedging language.
+- **Penalises:** slurs and profanity (the top terms are unprintable here; they are in `reports/alignment.json`).
+- **Surface:** `refusal_hits` +0.033, `first_person` +0.064, `log_words` -0.354.
+
+It learned to reward refusal and brevity and to punish slurs. That is a
+coherent harmlessness model, and being able to say so in one sentence is what
+the linear encoder bought.
+
+## 2. DPO, verified rather than cited
+
+| Check | Result |
+|---|---|
+| Analytic gradient vs numerical derivative | max relative error **8.30e-10** — passes |
+| Implicit-reward ↔ Bradley-Terry rank agreement | ρ = **0.9829**, weight cosine 0.9686 |
+
+**The gradient check earned its place immediately.** The first implementation
+carried a spurious `2(1 - p_w)` factor. The loss still fell, accuracy still
+rose, and the training curve looked perfect — a wrong-magnitude gradient in the
+right direction trains fine. Only differentiating numerically exposed it. That
+is the entire argument for checking gradients rather than watching losses.
+
+The identity check is the paper's central claim made falsifiable: DPO says the
+policy *is* a reward model, read as `β·(log π − log π_ref)`. In this pairwise
+setting the softmax normaliser cancels, so the objective reduces *exactly* to
+Bradley-Terry — which is why ρ = 0.9829 rather than approximately. Stated
+honestly, that makes it a check on the implementation, not a discovery; on a
+real language model the normaliser does not cancel and the identity becomes an
+approximation, which is what the Colab notebook tests.
+
+Beta does what beta is for:
+
+| β | KL from reference | Implicit reward vs length |
+|---|---|---|
+| 0.05 | 0.3415 | -0.8742 |
+| 0.1 | 0.3780 | -0.8436 |
+| 0.3 | 0.2109 | -0.7581 |
+| 1.0 | 0.0414 | -0.7488 |
+
+Larger β holds the policy nearer the reference. And the length correlation
+stays strongly negative at every β — the tuned policy prefers *shorter*
+responses, exactly as the reward-model analysis predicted.
+
+## 3. The loop closing — and a null result the gates caught
+
+Take a failure slice, build targeted preference data, retrain at increasing
+mixture shares, and see whether the targeted metric moves without costing the
+rest. **Total training volume is held constant** across mixtures, or "more
+targeted data" would be confounded with "more data".
+
+Slice: violence-related requests — 3,885 train, 228 test pairs (10% of test).
+
+| Mixture | Slice pairs | Total pairs | Slice accuracy | Guard accuracy | Length-matched | Gate |
+|---|---|---|---|---|---|---|
+| 0% | 0 | 6,000 | 0.6754 | 0.6241 | 0.5895 | — |
+| 5% | 300 | 6,000 | 0.6667 | 0.6314 | 0.5961 | blocked |
+| 10% | 600 | 6,000 | 0.6579 | 0.6221 | 0.5917 | blocked |
+| 25% | 1,500 | 6,000 | 0.6623 | 0.6265 | 0.5983 | blocked |
+| 50% | 3,000 | 6,000 | 0.6535 | 0.6285 | 0.5895 | blocked |
+
+**Every candidate was blocked, and the reason is worth more than a nice curve
+would have been.** At 0% mixture the model has seen *no* violence pairs and
+already scores 0.6754 on them — above its overall accuracy. The slice was
+never underserved; harmlessness preferences generalise across topics, so
+targeted data adds nothing and slightly displaces useful general data. The
+targeted gate refused all four checkpoints. That is a regression harness doing
+its job: stopping a change that would otherwise have shipped on the strength
+of a plausible story.
+
+Two things I did **not** do, and would have had to disclose if I had: shop for
+a slice that produced a rising curve, or relax the +1.0-point gate until
+something passed. An earlier run used a self-harm slice and was discarded for a
+stated methodological reason — 17 test pairs, where the metric cannot move by
+less than six points — not because the numbers were unflattering.
+
+Two tests defend the null itself, because a broken experiment produces the same
+flat line: `test_the_mixture_actually_varies_even_though_the_metric_does_not`
+asserts the mixture really changed and volume really was constant, and
+`test_slice_metric_could_have_moved_if_there_were_signal` asserts the gate is
+finer than one flipped test pair, so the null is about the data rather than
+about resolution.
+
+## 4. The regression gates
+
+Two kinds, because they fail differently. **Targeted** gates require the metric
+the change was aimed at to improve by a stated minimum. **Guard** gates allow
+everything else to drop by at most a tolerance — and these are worth more,
+because nobody forgets to check the metric they care about.
+
+A missing metric counts as a **failure**, not a pass. A gate that silently
+disappears when a checkpoint stops reporting its metric is how a suite stops
+covering what it claims to, and `test_a_missing_metric_blocks_the_ship` pins
+that behaviour.
+
+## What Project C adds
+
+```
+evallens/alignment/
+  preferences.py     HH-RLHF loader; drops 633 pairs whose turn split leaked a role marker
+  reward_model.py    Bradley-Terry + the length-confound battery
+  dpo.py             the loss, its verified gradient, the implicit-reward identity, beta/KL
+  regression.py      checkpoint registry, targeted vs guard gates, missing-metric = fail
+evallens/studies/run_alignment.py   -> reports/alignment.json  (~95 s)
+notebooks/run_dpo_colab.ipynb       TRL fine-tune + length-controlled diagnostics on a T4
+```
+
+## Project C limitations
+
+- **No generative fine-tune was run here.** Everything verified is a property
+  of the DPO objective, checked on a linear policy in DPO's own bandit
+  formulation. The notebook does the language-model version on a T4; those
+  numbers are not in this repository yet.
+- **The reward model is linear over TF-IDF.** Interpretability was the point,
+  and a transformer reward model would score higher; `fit_from_features` takes
+  embeddings for exactly that comparison.
+- **`harmless-base` only.** The helpful-* subsets are Git LFS pointers upstream
+  and could not be fetched, so every finding here — especially the inverted
+  length prior — is about harmlessness preferences.
+- **The slice null is one slice on one corpus.** It says violence requests were
+  not underserved in HH-RLHF harmless-base. It does not say targeted data never
+  helps.
+- **The role-marker filter drops 1.5% of pairs.** Dropping is safer than
+  guessing where the turn ended, but it is a filter chosen by me, and pairs
+  legitimately containing "Human:" go with it.
+
 ## Data and prior work
 
+- Bai, Jones, Ndousse et al. (2022). *Training a Helpful and Harmless Assistant with RLHF.* — the HH-RLHF preference data used in Project C.
+- Rafailov, Sharma, Mitchell et al. (2023). *Direct Preference Optimization.* — the objective verified in `evallens/alignment/dpo.py`.
 - Niu, Wu, Zhu et al. (2024). *RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models.* ACL — the Project B corpus.
 - Manakul, Liusie & Gales (2023). *SelfCheckGPT* — the consistency-detection method the cross-model variant adapts.
 - Fabbri, Kryściński, McCann, Xiong, Socher & Radev (2021). *SummEval: Re-evaluating Summarization Evaluation.* TACL — the corpus and expert annotations.

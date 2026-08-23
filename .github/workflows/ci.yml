@@ -48,6 +48,7 @@ jobs:
           python -m evallens.studies.run_hallucination
           python -m evallens.studies.run_taxonomy
           python -m evallens.studies.run_rag
+          python -m evallens.studies.run_alignment
       - name: Fail if any published number has drifted
         run: python -m pytest tests -q -k "drifted or ceiling"
       - uses: actions/upload-artifact@v4

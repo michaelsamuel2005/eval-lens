@@ -12,3 +12,5 @@ reports/.cache_*.json
 data/raw/*.pkl
 data/raw/*.json
 data/raw/*.jsonl
+data/raw/*.gz
+reports/checkpoints*.json

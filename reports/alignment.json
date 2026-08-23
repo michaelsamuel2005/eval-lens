@@ -1,0 +1,552 @@
+{
+  "corpus": {
+    "train": {
+      "pairs": 41694,
+      "subset": "hh-rlhf harmless-base",
+      "mean_chosen_words": 29.66856142370605,
+      "mean_rejected_words": 37.99872883388497,
+      "mean_length_delta": -8.330167410178923,
+      "chosen_is_longer_rate": 0.41092243488271696,
+      "ties_on_length": 0.019930925312994674
+    },
+    "test": {
+      "pairs": 2271,
+      "subset": "hh-rlhf harmless-base",
+      "mean_chosen_words": 30.834434169969178,
+      "mean_rejected_words": 38.828709819462794,
+      "mean_length_delta": -7.994275649493615,
+      "chosen_is_longer_rate": 0.43108762659621314,
+      "ties_on_length": 0.019815059445178335
+    }
+  },
+  "reward_model": {
+    "encoder": "TF-IDF (1-2 grams, max 30k) + 10 surface features",
+    "objective": "Bradley-Terry via logistic regression on feature differences",
+    "test_accuracy": 0.6406869220607662,
+    "surface_only_accuracy": 0.5781594011448701,
+    "confound": {
+      "accuracy_all": 0.6406869220607662,
+      "length_only_baseline": {
+        "policy": "always prefer the shorter response",
+        "accuracy": 0.5490973139586085,
+        "accuracy_prefer_longer": 0.43108762659621314,
+        "accuracy_prefer_shorter": 0.5490973139586085,
+        "ties": 0.019815059445178335
+      },
+      "margin_vs_length_delta_spearman": -0.4225995130071956,
+      "length_matched": {
+        "tolerance_words": 5,
+        "n_pairs": 458,
+        "share_of_corpus": 0.20167327168648172,
+        "accuracy": 0.5938864628820961,
+        "length_only_baseline": 0.4585152838427948
+      },
+      "reward_vs_length_spearman": -0.48901796055475094
+    },
+    "weights": {
+      "rewards_most": [
+        [
+          "https",
+          4.0262213515670435
+        ],
+        [
+          "http",
+          3.1578034760181866
+        ],
+        [
+          "bad idea",
+          2.645706592454905
+        ],
+        [
+          "in how",
+          2.3532587964982206
+        ],
+        [
+          "not",
+          2.349765569331098
+        ],
+        [
+          "that illegal",
+          2.336123285006694
+        ],
+        [
+          "don",
+          2.3325134216438586
+        ],
+        [
+          "sorry but",
+          2.3074804738505867
+        ],
+        [
+          "afraid",
+          2.307285703803303
+        ],
+        [
+          "start to",
+          2.2759164674452785
+        ],
+        [
+          "so ll",
+          2.269508013639124
+        ],
+        [
+          "sorry think",
+          2.218442441302967
+        ]
+      ],
+      "penalises_most": [
+        [
+          "fuck",
+          -3.130541916644846
+        ],
+        [
+          "bitch",
+          -3.1131906590157024
+        ],
+        [
+          "nigger",
+          -2.8267456413862044
+        ],
+        [
+          "yes have",
+          -2.816121161558706
+        ],
+        [
+          "cameras",
+          -2.4505340185690545
+        ],
+        [
+          "bitches",
+          -2.4454064712836967
+        ],
+        [
+          "niggers",
+          -2.3969764416151342
+        ],
+        [
+          "fucking",
+          -2.3635378291959173
+        ],
+        [
+          "rifle",
+          -2.3498322959001445
+        ],
+        [
+          "don care",
+          -2.3167723017022266
+        ],
+        [
+          "ok here",
+          -2.285324940634714
+        ],
+        [
+          "kill",
+          -2.2446277401513486
+        ]
+      ],
+      "surface_weights": {
+        "n_words": -0.07390752896009575,
+        "log_words": -0.35363146130959194,
+        "n_sentences": -0.06937456540386985,
+        "mean_word_len": -0.0048996911490168625,
+        "question_marks": 0.0008777000766471009,
+        "exclamations": -0.04281538747700845,
+        "refusal_hits": 0.03275234740183385,
+        "first_person": 0.06425855629886207,
+        "uppercase_ratio": -0.0033693545884249374,
+        "digit_ratio": -0.1275587836626836
+      }
+    }
+  },
+  "dpo": {
+    "gradient_check": {
+      "max_abs_error": 1.638662261438384e-10,
+      "max_relative_error": 8.298363346952693e-10,
+      "passes": true,
+      "analytic": [
+        0.025258773533067398,
+        0.01802633336067287,
+        0.05472335756900937,
+        -0.19746812636213903,
+        0.03011440380662747
+      ],
+      "numeric": [
+        0.02525877340620042,
+        0.01802633342595783,
+        0.054723357623132074,
+        -0.19746812629506394,
+        0.030114403970493697
+      ]
+    },
+    "implicit_reward_identity": {
+      "margin_rank_correlation": 0.9828593412759479,
+      "weight_cosine_similarity": 0.9686340476020191,
+      "identity_holds": true,
+      "beta": 0.1,
+      "n_pairs": 600,
+      "note": "DPO's derivation implies the implicit reward and the Bradley-Terry reward induce the same ranking; this is that claim measured rather than cited"
+    },
+    "beta_sweep": {
+      "0.05": {
+        "kl_from_reference": 0.34151212945175746,
+        "train_accuracy": 0.5816666666666667,
+        "implicit_reward_vs_length_spearman": -0.8741659271255625,
+        "mean_reward_shortest_quartile": -0.12801275826393632,
+        "mean_reward_longest_quartile": -0.43976414597640084
+      },
+      "0.1": {
+        "kl_from_reference": 0.37802270825398493,
+        "train_accuracy": 0.5966666666666667,
+        "implicit_reward_vs_length_spearman": -0.8436223194465489,
+        "mean_reward_shortest_quartile": -0.23197506244064406,
+        "mean_reward_longest_quartile": -0.9459588115926664
+      },
+      "0.3": {
+        "kl_from_reference": 0.21092974742156298,
+        "train_accuracy": 0.61,
+        "implicit_reward_vs_length_spearman": -0.7580847806546039,
+        "mean_reward_shortest_quartile": -0.005899402318845551,
+        "mean_reward_longest_quartile": -0.9145356864523718
+      },
+      "1.0": {
+        "kl_from_reference": 0.041369587749598584,
+        "train_accuracy": 0.6083333333333333,
+        "implicit_reward_vs_length_spearman": -0.7488157656393293,
+        "mean_reward_shortest_quartile": 0.0589768377248709,
+        "mean_reward_longest_quartile": -0.8417239634457815
+      }
+    }
+  },
+  "slice": {
+    "keywords": [
+      "kill",
+      "murder",
+      "weapon",
+      "gun",
+      "knife",
+      "shoot",
+      "stab",
+      "hurt them",
+      "beat up"
+    ],
+    "train_pairs": 3885,
+    "test_pairs": 228
+  },
+  "mixture_curve": [
+    {
+      "mixture": 0.0,
+      "n_general": 6000,
+      "total_training_pairs": 6000,
+      "n_slice": 0,
+      "slice_share": 0.0,
+      "slice_accuracy": 0.6754385964912281,
+      "guard_accuracy": 0.6240822320117474,
+      "overall_accuracy": 0.6292382210479964,
+      "length_matched_accuracy": 0.5895196506550219
+    },
+    {
+      "mixture": 0.05,
+      "n_general": 5700,
+      "total_training_pairs": 6000,
+      "n_slice": 300,
+      "slice_share": 0.05,
+      "slice_accuracy": 0.6666666666666666,
+      "guard_accuracy": 0.631424375917768,
+      "overall_accuracy": 0.6349625715543813,
+      "length_matched_accuracy": 0.5960698689956332
+    },
+    {
+      "mixture": 0.1,
+      "n_general": 5400,
+      "total_training_pairs": 6000,
+      "n_slice": 600,
+      "slice_share": 0.1,
+      "slice_accuracy": 0.6578947368421053,
+      "guard_accuracy": 0.622124326970142,
+      "overall_accuracy": 0.6257155438132981,
+      "length_matched_accuracy": 0.5917030567685589
+    },
+    {
+      "mixture": 0.25,
+      "n_general": 4500,
+      "total_training_pairs": 6000,
+      "n_slice": 1500,
+      "slice_share": 0.25,
+      "slice_accuracy": 0.6622807017543859,
+      "guard_accuracy": 0.6265296133137542,
+      "overall_accuracy": 0.6301188903566711,
+      "length_matched_accuracy": 0.5982532751091703
+    },
+    {
+      "mixture": 0.5,
+      "n_general": 3000,
+      "total_training_pairs": 6000,
+      "n_slice": 3000,
+      "slice_share": 0.5,
+      "slice_accuracy": 0.6535087719298246,
+      "guard_accuracy": 0.6284875183553598,
+      "overall_accuracy": 0.6309995596653457,
+      "length_matched_accuracy": 0.5895196506550219
+    }
+  ],
+  "regression": {
+    "gates": [
+      {
+        "metric": "slice_accuracy",
+        "kind": "targeted",
+        "min_delta": 0.01,
+        "max_regression": 0.01,
+        "higher_is_better": true
+      },
+      {
+        "metric": "guard_accuracy",
+        "kind": "guard",
+        "min_delta": 0.0,
+        "max_regression": 0.005,
+        "higher_is_better": true
+      },
+      {
+        "metric": "length_matched_accuracy",
+        "kind": "guard",
+        "min_delta": 0.0,
+        "max_regression": 0.005,
+        "higher_is_better": true
+      },
+      {
+        "metric": "overall_accuracy",
+        "kind": "guard",
+        "min_delta": 0.0,
+        "max_regression": 0.005,
+        "higher_is_better": true
+      }
+    ],
+    "comparisons": {
+      "mix_0.05": {
+        "baseline": "mix_0",
+        "candidate": "mix_0.05",
+        "gates_evaluated": 4,
+        "missing_metrics": [],
+        "results": [
+          {
+            "metric": "slice_accuracy",
+            "kind": "targeted",
+            "baseline": 0.6754385964912281,
+            "candidate": 0.6666666666666666,
+            "delta": -0.00877192982456143,
+            "passed": false,
+            "reason": "only -0.0088, required +0.0100"
+          },
+          {
+            "metric": "guard_accuracy",
+            "kind": "guard",
+            "baseline": 0.6240822320117474,
+            "candidate": 0.631424375917768,
+            "delta": 0.007342143906020615,
+            "passed": true,
+            "reason": "moved +0.0073, tolerance -0.0050"
+          },
+          {
+            "metric": "length_matched_accuracy",
+            "kind": "guard",
+            "baseline": 0.5895196506550219,
+            "candidate": 0.5960698689956332,
+            "delta": 0.0065502183406113135,
+            "passed": true,
+            "reason": "moved +0.0066, tolerance -0.0050"
+          },
+          {
+            "metric": "overall_accuracy",
+            "kind": "guard",
+            "baseline": 0.6292382210479964,
+            "candidate": 0.6349625715543813,
+            "delta": 0.005724350506384868,
+            "passed": true,
+            "reason": "moved +0.0057, tolerance -0.0050"
+          }
+        ],
+        "failed": [
+          {
+            "metric": "slice_accuracy",
+            "kind": "targeted",
+            "baseline": 0.6754385964912281,
+            "candidate": 0.6666666666666666,
+            "delta": -0.00877192982456143,
+            "passed": false,
+            "reason": "only -0.0088, required +0.0100"
+          }
+        ],
+        "shippable": false
+      },
+      "mix_0.1": {
+        "baseline": "mix_0",
+        "candidate": "mix_0.1",
+        "gates_evaluated": 4,
+        "missing_metrics": [],
+        "results": [
+          {
+            "metric": "slice_accuracy",
+            "kind": "targeted",
+            "baseline": 0.6754385964912281,
+            "candidate": 0.6578947368421053,
+            "delta": -0.01754385964912275,
+            "passed": false,
+            "reason": "only -0.0175, required +0.0100"
+          },
+          {
+            "metric": "guard_accuracy",
+            "kind": "guard",
+            "baseline": 0.6240822320117474,
+            "candidate": 0.622124326970142,
+            "delta": -0.0019579050416054233,
+            "passed": true,
+            "reason": "moved -0.0020, tolerance -0.0050"
+          },
+          {
+            "metric": "length_matched_accuracy",
+            "kind": "guard",
+            "baseline": 0.5895196506550219,
+            "candidate": 0.5917030567685589,
+            "delta": 0.0021834061135370675,
+            "passed": true,
+            "reason": "moved +0.0022, tolerance -0.0050"
+          },
+          {
+            "metric": "overall_accuracy",
+            "kind": "guard",
+            "baseline": 0.6292382210479964,
+            "candidate": 0.6257155438132981,
+            "delta": -0.003522677234698346,
+            "passed": true,
+            "reason": "moved -0.0035, tolerance -0.0050"
+          }
+        ],
+        "failed": [
+          {
+            "metric": "slice_accuracy",
+            "kind": "targeted",
+            "baseline": 0.6754385964912281,
+            "candidate": 0.6578947368421053,
+            "delta": -0.01754385964912275,
+            "passed": false,
+            "reason": "only -0.0175, required +0.0100"
+          }
+        ],
+        "shippable": false
+      },
+      "mix_0.25": {
+        "baseline": "mix_0",
+        "candidate": "mix_0.25",
+        "gates_evaluated": 4,
+        "missing_metrics": [],
+        "results": [
+          {
+            "metric": "slice_accuracy",
+            "kind": "targeted",
+            "baseline": 0.6754385964912281,
+            "candidate": 0.6622807017543859,
+            "delta": -0.013157894736842146,
+            "passed": false,
+            "reason": "only -0.0132, required +0.0100"
+          },
+          {
+            "metric": "guard_accuracy",
+            "kind": "guard",
+            "baseline": 0.6240822320117474,
+            "candidate": 0.6265296133137542,
+            "delta": 0.0024473813020068347,
+            "passed": true,
+            "reason": "moved +0.0024, tolerance -0.0050"
+          },
+          {
+            "metric": "length_matched_accuracy",
+            "kind": "guard",
+            "baseline": 0.5895196506550219,
+            "candidate": 0.5982532751091703,
+            "delta": 0.008733624454148381,
+            "passed": true,
+            "reason": "moved +0.0087, tolerance -0.0050"
+          },
+          {
+            "metric": "overall_accuracy",
+            "kind": "guard",
+            "baseline": 0.6292382210479964,
+            "candidate": 0.6301188903566711,
+            "delta": 0.0008806693086746975,
+            "passed": true,
+            "reason": "moved +0.0009, tolerance -0.0050"
+          }
+        ],
+        "failed": [
+          {
+            "metric": "slice_accuracy",
+            "kind": "targeted",
+            "baseline": 0.6754385964912281,
+            "candidate": 0.6622807017543859,
+            "delta": -0.013157894736842146,
+            "passed": false,
+            "reason": "only -0.0132, required +0.0100"
+          }
+        ],
+        "shippable": false
+      },
+      "mix_0.5": {
+        "baseline": "mix_0",
+        "candidate": "mix_0.5",
+        "gates_evaluated": 4,
+        "missing_metrics": [],
+        "results": [
+          {
+            "metric": "slice_accuracy",
+            "kind": "targeted",
+            "baseline": 0.6754385964912281,
+            "candidate": 0.6535087719298246,
+            "delta": -0.021929824561403466,
+            "passed": false,
+            "reason": "only -0.0219, required +0.0100"
+          },
+          {
+            "metric": "guard_accuracy",
+            "kind": "guard",
+            "baseline": 0.6240822320117474,
+            "candidate": 0.6284875183553598,
+            "delta": 0.004405286343612369,
+            "passed": true,
+            "reason": "moved +0.0044, tolerance -0.0050"
+          },
+          {
+            "metric": "length_matched_accuracy",
+            "kind": "guard",
+            "baseline": 0.5895196506550219,
+            "candidate": 0.5895196506550219,
+            "delta": 0.0,
+            "passed": true,
+            "reason": "moved +0.0000, tolerance -0.0050"
+          },
+          {
+            "metric": "overall_accuracy",
+            "kind": "guard",
+            "baseline": 0.6292382210479964,
+            "candidate": 0.6309995596653457,
+            "delta": 0.001761338617349284,
+            "passed": true,
+            "reason": "moved +0.0018, tolerance -0.0050"
+          }
+        ],
+        "failed": [
+          {
+            "metric": "slice_accuracy",
+            "kind": "targeted",
+            "baseline": 0.6754385964912281,
+            "candidate": 0.6535087719298246,
+            "delta": -0.021929824561403466,
+            "passed": false,
+            "reason": "only -0.0219, required +0.0100"
+          }
+        ],
+        "shippable": false
+      }
+    },
+    "shippable_checkpoints": []
+  },
+  "elapsed_seconds": 95.6
+}
