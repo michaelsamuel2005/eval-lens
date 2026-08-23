@@ -64,6 +64,11 @@ noise-correlated error, or a bug. It does not mean "impossible", and
 `check_ceiling` says exactly that rather than crying foul.
 
 Honest limitations, in order of how much they matter:
+0. **The tie bound applies to tie-free scorers only.** A scorer with its own
+   ties can reproduce the target's tie structure and reach 1.0 — verified by
+   brute force. Continuous scorers are covered; near-binary ones are not, and
+   `ceiling()` marks which is which so a `fraction_of_ceiling` is never quoted
+   against a bound that does not constrain the scorer it is stamped on.
 1. The bound is on correlation with the true score, not the observed mean
    (above). This is the one that most changes how the number should be read.
 2. Attenuation is a Pearson result. Applying it to Spearman is an
@@ -182,6 +187,9 @@ def rank_bound(values) -> dict:
 
     This is the bound that actually binds on a saturated dimension, and it
     moves in the right direction: more ties, lower ceiling.
+
+    Scope: tie-free scorers. A scorer carrying its own ties is not bounded by
+    this at all — in the limit it reproduces the target exactly and reaches 1.
     """
     v = np.asarray(values, dtype=float)
     n = v.size
@@ -249,16 +257,35 @@ def ceiling(items, dimensions=DIMENSIONS) -> dict:
     return out
 
 
+def tie_probability(values) -> float:
+    """P(two randomly drawn items share a score). 0 for a fully continuous scorer."""
+    v = np.asarray([x for x in values if x is not None and np.isfinite(x)], dtype=float)
+    if v.size == 0:
+        return 1.0
+    _, counts = np.unique(np.round(v, 12), return_counts=True)
+    p = counts / counts.sum()
+    return float(np.sum(p ** 2))
+
+
 def check_ceiling(observed_correlation: float, dimension: str,
-                  ceilings: dict) -> dict:
+                  ceilings: dict, scorer_tie_probability: float | None = None) -> dict:
     c = ceilings[dimension]["correlation_ceiling"]
+    binding = ceilings[dimension].get("binding_bound")
+    # The tie bound only constrains a scorer that is itself tie-free. Say so on
+    # the row rather than stamping a fraction that does not mean what it looks
+    # like it means.
+    applies = not (binding == "ties" and (scorer_tie_probability or 0.0) > 0.05)
     return {
         "dimension": dimension,
         "observed": observed_correlation,
         "ceiling": c,
-        "binding_bound": ceilings[dimension].get("binding_bound"),
-        "fraction_of_ceiling": (abs(observed_correlation) / c) if c > 0 else None,
-        "exceeds_ceiling": abs(observed_correlation) > c + 1e-9,
+        "binding_bound": binding,
+        "scorer_tie_probability": scorer_tie_probability,
+        "bound_applies": applies,
+        "fraction_of_ceiling": ((abs(observed_correlation) / c)
+                                if (c > 0 and applies) else None),
+        "exceeds_ceiling": bool(applies and abs(observed_correlation) > c + 1e-9),
         "interpretation": ("above the bound implies label leakage, error correlated "
-                           "with annotator noise, or a bug — not impossibility"),
+                           "with annotator noise, or a bug — not impossibility; the "
+                           "tie bound constrains tie-free scorers only"),
     }

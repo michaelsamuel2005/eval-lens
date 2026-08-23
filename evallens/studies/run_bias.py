@@ -65,11 +65,15 @@ def validate_detector(items) -> dict:
     # How small a bias can this detector still see? Firing on a blatant one
     # proves only that it is not dead; the sweep is what licenses null results.
     floor = bias.sensitivity_floor(
-        lambda st: GEvalJudge(LengthBiasedMock(strength=st, seed=f"planted-{st}"),
+        # One judge whose bias strength varies — NOT a different judge per
+        # strength. Reseeding per point made the sweep non-monotone (strength
+        # 0.10 came out negative on a judge built to reward length) and the
+        # curve then measured seed noise as much as strength.
+        lambda st: GEvalJudge(LengthBiasedMock(strength=st, seed="planted"),
                               "coherence"),
-        sample[:120],
+        sample[:DOSE_SAMPLE],
         null_factory=lambda i: GEvalJudge(MockBackend(seed=f"null-{i}"), "coherence"),
-        n_null=8)
+        n_null=40)
 
     return {
         "planted_bias_slope_per_100w": sp,

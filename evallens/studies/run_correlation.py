@@ -110,6 +110,11 @@ def main() -> None:
             print(f"    {r['a']} <-> {r['b']}  rho={r['spearman']:+.6f}"
                   f"{'  (EXACT)' if r['exact'] else ''}")
 
+    tie_probs = {n: agreement.tie_probability(v) for n, v in values.items()}
+    heavily_tied = sorted(n for n, t in tie_probs.items() if t > 0.05)
+    if heavily_tied:
+        print(f"  heavily-tied scorers, exempt from the tie bound: {len(heavily_tied)}")
+
     constant = [n for n, v in values.items()
                 if len({x for x in v if x is not None}) <= 1]
     if constant:
@@ -121,7 +126,8 @@ def main() -> None:
         for r in rows:
             rho = r["summary_level"].get("spearman")
             if rho is not None:
-                r["ceiling_check"] = agreement.check_ceiling(rho, dim, ceilings)
+                r["ceiling_check"] = agreement.check_ceiling(
+                    rho, dim, ceilings, scorer_tie_probability=tie_probs[r["scorer"]])
             r["family"] = reg.get(r["scorer"]).family
             twins = [p["b"] if p["a"] == r["scorer"] else p["a"]
                      for p in redundant
@@ -145,6 +151,8 @@ def main() -> None:
         "corpus": summary(),
         "redundant_scorer_pairs": redundant,
         "constant_scorers": constant,
+        "heavily_tied_scorers": heavily_tied,
+        "scorer_tie_probabilities": tie_probs,
         "provenance": prov,
         "annotation_structure": struct,
         "human_ceiling": ceilings,

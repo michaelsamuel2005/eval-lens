@@ -30,6 +30,62 @@
     "det_non_empty",
     "det_not_refusal"
   ],
+  "heavily_tied_scorers": [
+    "det_length_bounds",
+    "det_no_repetition",
+    "det_non_empty",
+    "det_not_refusal",
+    "det_not_source_copy",
+    "heur_repetition",
+    "heur_sentence_count",
+    "heur_source_coverage_1"
+  ],
+  "scorer_tie_probabilities": {
+    "det_length_bounds": 0.9950125000000001,
+    "det_no_repetition": 0.9900500000000001,
+    "det_non_empty": 1.0,
+    "det_not_refusal": 1.0,
+    "det_not_source_copy": 0.893828125,
+    "heur_compression": 0.0009906250000000002,
+    "heur_entropy": 0.0010062500000000002,
+    "heur_mean_sent_len": 0.010564062499999999,
+    "heur_novel_bigrams": 0.021220312499999994,
+    "heur_reference_overlap": 0.0030898437499999997,
+    "heur_repetition": 0.154734375,
+    "heur_sentence_count": 0.44113984375,
+    "heur_source_coverage_1": 0.4530765625,
+    "heur_source_coverage_2": 0.0212203125,
+    "heur_type_token_ratio": 0.00384296875,
+    "heur_word_count": 0.016163281249999994,
+    "pub_bart_score_avg_f": 0.0006367187500000001,
+    "pub_bart_score_cnn_avg_f": 0.0006406250000000001,
+    "pub_bart_score_cnn_harm_f": 0.0006406250000000001,
+    "pub_bart_score_cnn_hypo_ref": 0.0006421875000000002,
+    "pub_bart_score_cnn_src_hypo": 0.0006476562500000001,
+    "pub_bart_score_harm_f": 0.0006359375000000001,
+    "pub_bart_score_hypo_ref": 0.0006414062500000002,
+    "pub_bart_score_para_avg_f": 0.0006429687500000001,
+    "pub_bart_score_para_src_hypo": 0.0006492187500000001,
+    "pub_bart_score_ref_hypo": 0.0006382812500000002,
+    "pub_bart_score_src_hypo": 0.0006484375000000001,
+    "pub_bert_score_f": 0.0006273437500000001,
+    "pub_bert_score_p": 0.0006265625000000002,
+    "pub_bert_score_r": 0.0006281250000000002,
+    "pub_mover_score": 0.0006421875000000002,
+    "pub_prism_avg": 0.0006273437500000001,
+    "pub_prism_hypo_ref": 0.0006265625000000002,
+    "pub_prism_ref_hypo": 0.0006273437500000001,
+    "pub_prism_src_hypo": 0.0006562500000000001,
+    "pub_rouge1_f": 0.0007531250000000001,
+    "pub_rouge1_p": 0.0008750000000000001,
+    "pub_rouge1_r": 0.0007648437500000001,
+    "pub_rouge2_f": 0.0007421875,
+    "pub_rouge2_p": 0.00094375,
+    "pub_rouge2_r": 0.0007843750000000001,
+    "pub_rougel_f": 0.0007492187500000001,
+    "pub_rougel_p": 0.0008773437500000001,
+    "pub_rougel_r": 0.0007531250000000001
+  },
   "provenance": {
     "geval_records": 1600,
     "bartscore_documents": 100,
@@ -166,7 +222,7 @@
   "n_bootstrap": 2000,
   "scorers_evaluated": 44,
   "run": {
-    "run_id": "correlation-1787493686",
+    "run_id": "correlation-1787496495",
     "n_items": 1600,
     "n_scorers": 48,
     "n_scores": 76800,
@@ -210,9 +266,11 @@
           "observed": 0.42399058435524856,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006492187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.4392969664925268,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -250,9 +308,11 @@
           "observed": 0.4077515130665205,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006476562500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.42247165239588885,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -290,9 +350,11 @@
           "observed": 0.3352530003897718,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006484375000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.34735588834526326,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -330,9 +392,11 @@
           "observed": 0.317059961882307,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.3285060673291564,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -370,9 +434,11 @@
           "observed": 0.3066606402549522,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.154734375,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.3177313222922492,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -410,9 +476,11 @@
           "observed": 0.3014070561850086,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006281250000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.31228807984702084,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -450,9 +518,11 @@
           "observed": 0.28638692219923295,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006562500000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2967257076158157,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -490,9 +560,11 @@
           "observed": 0.254096886491684,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006265625000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.26326997709332717,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -530,9 +602,11 @@
           "observed": 0.24111424579065033,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.010564062499999999,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2498186532020213,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -570,9 +644,11 @@
           "observed": 0.24039587010189167,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006406250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.24907434360525618,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -610,9 +686,11 @@
           "observed": 0.23794873822962703,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006406250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.24653886841368372,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -650,9 +728,11 @@
           "observed": -0.2202181854478693,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.021220312499999994,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.22816822920926297,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic",
         "redundant_with": [
@@ -693,9 +773,11 @@
           "observed": 0.2202181854478693,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0212203125,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.22816822920926297,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic",
         "redundant_with": [
@@ -736,9 +818,11 @@
           "observed": 0.21562028237863415,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0010062500000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.22340433834689108,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -776,9 +860,11 @@
           "observed": 0.21550030679702623,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.22328003155565965,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -816,9 +902,11 @@
           "observed": -0.21174103048584592,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.44113984375,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.21938504251428737,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -856,9 +944,11 @@
           "observed": 0.19147457850906707,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.19838695622776295,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -896,9 +986,11 @@
           "observed": 0.1894336841471809,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006429687500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.19627238402925135,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -936,9 +1028,11 @@
           "observed": -0.18577949450143288,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.893828125,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.19248627536175203,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -976,9 +1070,11 @@
           "observed": 0.1835005745028652,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007531250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.19012508462028233,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1016,9 +1112,11 @@
           "observed": 0.1811330495534428,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0030898437499999997,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1876720902219322,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -1056,9 +1154,11 @@
           "observed": 0.17868673803037524,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.00384296875,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.18513746499478595,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -1096,9 +1196,11 @@
           "observed": 0.1778985398810391,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006421875000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.18432081229358285,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1136,9 +1238,11 @@
           "observed": 0.17661451305949658,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007648437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.18299043112850005,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1176,9 +1280,11 @@
           "observed": 0.16883473132815094,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0008750000000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.17492979336751951,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1216,9 +1322,11 @@
           "observed": 0.16218119673460804,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006265625000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.16803606112145744,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1256,9 +1364,11 @@
           "observed": 0.16006644478723056,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.00094375,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.16584496502251977,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1296,9 +1406,11 @@
           "observed": 0.14833703301062512,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007531250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.153692112571704,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1336,9 +1448,11 @@
           "observed": 0.1450915777252319,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007421875,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1503294938854225,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1376,9 +1490,11 @@
           "observed": 0.14078252886361745,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007492187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.14586488508696563,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1416,9 +1532,11 @@
           "observed": 0.13345533745591606,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007843750000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.13827317650407792,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1456,9 +1574,11 @@
           "observed": 0.1305592604833443,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0008773437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.135272548953081,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1496,9 +1616,11 @@
           "observed": 0.13000144954225584,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006421875000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.13469460061333394,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1536,9 +1658,11 @@
           "observed": 0.11432133769686097,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006359375000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.11844842482049116,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1576,9 +1700,11 @@
           "observed": 0.08922522665251426,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.016163281249999994,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.09244632510569206,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -1616,9 +1742,11 @@
           "observed": 0.07546593137334348,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.4530765625,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.07819030881607032,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -1656,9 +1784,11 @@
           "observed": -0.07152066606315362,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.9950125000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.07410261643155629,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -1696,9 +1826,11 @@
           "observed": 0.06972005857676915,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.9900500000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.0722370056472619,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -1736,9 +1868,11 @@
           "observed": 0.06429509212534597,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006414062500000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.066616193786409,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1776,9 +1910,11 @@
           "observed": 0.028264329287468457,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0009906250000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.02928469304291774,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -1816,9 +1952,11 @@
           "observed": -0.02535417716620637,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006367187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.02626948221967201,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1856,9 +1994,11 @@
           "observed": -0.010298636894045858,
           "ceiling": 0.96515709575805,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006382812500000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.010670425508250697,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -1942,9 +2082,11 @@
           "observed": -0.39076117507019464,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.021220312499999994,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.5786786235061873,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic",
         "redundant_with": [
@@ -1985,9 +2127,11 @@
           "observed": 0.39076117507019464,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0212203125,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.5786786235061873,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic",
         "redundant_with": [
@@ -2028,9 +2172,11 @@
           "observed": 0.37904498221842986,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006492187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.561328101538455,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2068,9 +2214,11 @@
           "observed": 0.3339252979603597,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006476562500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.494510315009884,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2108,9 +2256,11 @@
           "observed": 0.3335596688331415,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.49396885446172595,
+          "scorer_tie_probability": 0.4530765625,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -2148,9 +2298,11 @@
           "observed": 0.3227562015856657,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006562500000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.4779699887741601,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2188,9 +2340,11 @@
           "observed": 0.26873971383490525,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006484375000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.39797691686103104,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2228,9 +2382,11 @@
           "observed": 0.20567795954980247,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0010062500000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.3045887004932373,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -2268,9 +2424,11 @@
           "observed": 0.1962210452671608,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.010564062499999999,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2905839464674259,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -2308,9 +2466,11 @@
           "observed": 0.16792603772954362,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006281250000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.24868184088842563,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2348,9 +2508,11 @@
           "observed": 0.15775579948264143,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007648437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.23362072467494782,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2388,9 +2550,11 @@
           "observed": 0.14989634178273958,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006421875000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.22198164573506263,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2428,9 +2592,11 @@
           "observed": 0.14101859189866398,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007531250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.20883457685897422,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2468,9 +2634,11 @@
           "observed": 0.13930798048996507,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007843750000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.20630133067564485,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2508,9 +2676,11 @@
           "observed": 0.13704254047220096,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007531250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.20294643823813474,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2548,9 +2718,11 @@
           "observed": 0.1338770130997209,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.19825860551716684,
+          "scorer_tie_probability": 0.154734375,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -2588,9 +2760,11 @@
           "observed": 0.12907392965505302,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007421875,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.19114571433536895,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2628,9 +2802,11 @@
           "observed": 0.12303492632738697,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006265625000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.18220254813577066,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2668,9 +2844,11 @@
           "observed": -0.11983007060722355,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.17745647402452625,
+          "scorer_tie_probability": 0.44113984375,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -2708,9 +2886,11 @@
           "observed": 0.11748833527964053,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.17398859578473408,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2748,9 +2928,11 @@
           "observed": 0.10924207302953091,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007492187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.16177669759114496,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2788,9 +2970,11 @@
           "observed": 0.10715757943716284,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.00094375,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.15868976889992498,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2828,9 +3012,11 @@
           "observed": 0.10705551323036187,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0030898437499999997,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1585386189499652,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -2868,9 +3054,11 @@
           "observed": 0.10593539108687651,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006421875000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1568798289229507,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2908,9 +3096,11 @@
           "observed": -0.1030027355661743,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.1525368563652678,
+          "scorer_tie_probability": 0.893828125,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -2948,9 +3138,11 @@
           "observed": 0.1010859941733023,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006414062500000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.14969835207771862,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -2988,9 +3180,11 @@
           "observed": 0.09872184602166799,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.00384296875,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.14619728266388374,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -3028,9 +3222,11 @@
           "observed": 0.09477303169491852,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.016163281249999994,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.14034947949184542,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -3068,9 +3264,11 @@
           "observed": -0.08959135842937149,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006382812500000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1326759342574016,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3108,9 +3306,11 @@
           "observed": 0.07780004378171039,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0008750000000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.11521416434535457,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3148,9 +3348,11 @@
           "observed": 0.07132639456024577,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0009906250000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.10562733059743654,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -3188,9 +3390,11 @@
           "observed": 0.06913889395490357,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006429687500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.10238785871543346,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3228,9 +3432,11 @@
           "observed": 0.05346992329278136,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0008773437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.07918366404873736,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3268,9 +3474,11 @@
           "observed": 0.05178204350578381,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006265625000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.0766840811472165,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3308,9 +3516,11 @@
           "observed": -0.048888752024585175,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006367187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.07239940283586317,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3348,9 +3558,11 @@
           "observed": 0.045822075380019915,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006406250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.06785795825888642,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3388,9 +3600,11 @@
           "observed": 0.04060899290407834,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006406250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.06013789909267016,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3428,9 +3642,11 @@
           "observed": 0.039264186923961754,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.058146374542369164,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3468,9 +3684,11 @@
           "observed": -0.03868993695707566,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.05729596717954346,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3508,9 +3726,11 @@
           "observed": 0.024346278554922107,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006359375000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.03605442879305935,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3548,9 +3768,11 @@
           "observed": 0.007770296008142343,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.011507039299438334,
+          "scorer_tie_probability": 0.9900500000000001,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -3588,9 +3810,11 @@
           "observed": 0.006741547526841983,
           "ceiling": 0.6752645755300076,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.009983564622134395,
+          "scorer_tie_probability": 0.9950125000000001,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -3674,9 +3898,11 @@
           "observed": 0.3459132251956026,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006492187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.4366329108680572,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3714,9 +3940,11 @@
           "observed": -0.2959500421659939,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.021220312499999994,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.3735663136597095,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic",
         "redundant_with": [
@@ -3757,9 +3985,11 @@
           "observed": 0.2959500421659939,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0212203125,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.3735663136597095,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic",
         "redundant_with": [
@@ -3800,9 +4030,11 @@
           "observed": 0.2845300154794799,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006476562500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.3591512548208811,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3840,9 +4072,11 @@
           "observed": 0.26933778138463343,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.3399746841891258,
+          "scorer_tie_probability": 0.4530765625,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -3880,9 +4114,11 @@
           "observed": 0.23647188969904373,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006562500000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2984893378371941,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3920,9 +4156,11 @@
           "observed": 0.18710421294687532,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006484375000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2361744252145164,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -3960,9 +4198,11 @@
           "observed": 0.15023610757249442,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.18963723902077256,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4000,9 +4240,11 @@
           "observed": 0.1423199443037007,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.17964497171441074,
+          "scorer_tie_probability": 0.154734375,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -4040,9 +4282,11 @@
           "observed": 0.13895445494834882,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006281250000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.17539684441921463,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4080,9 +4324,11 @@
           "observed": 0.13576439941258803,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006406250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1713701604622125,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4120,9 +4366,11 @@
           "observed": 0.13376908895657763,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006429687500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.16885155709860697,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4160,9 +4408,11 @@
           "observed": 0.12511603514201014,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.00384296875,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.15792914130251795,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -4200,9 +4450,11 @@
           "observed": 0.12442119925124298,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006406250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.15705207678036875,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4240,9 +4492,11 @@
           "observed": 0.12034165522163559,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006265625000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1519026258345293,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4280,9 +4534,11 @@
           "observed": 0.11888477160660609,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006421875000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.15006365788738993,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4320,9 +4576,11 @@
           "observed": 0.11607365195563593,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0010062500000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.14651529006968816,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -4360,9 +4618,11 @@
           "observed": 0.10637717375571495,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0030898437499999997,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.13427579995130348,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -4400,9 +4660,11 @@
           "observed": -0.09983091068555694,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.12601270478338997,
+          "scorer_tie_probability": 0.893828125,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -4440,9 +4702,11 @@
           "observed": 0.09975246552544895,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0008750000000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.125913686486006,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4480,9 +4744,11 @@
           "observed": 0.09639291737794892,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0008773437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.12167305854813272,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4520,9 +4786,11 @@
           "observed": 0.07986747767097373,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.00094375,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.10081363393795485,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4560,9 +4828,11 @@
           "observed": 0.07985613765400823,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007531250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.10079931987229825,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4600,9 +4870,11 @@
           "observed": 0.07938471407712303,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007492187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.10020426008957146,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4640,9 +4912,11 @@
           "observed": -0.0730581705319984,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.09221850839626962,
+          "scorer_tie_probability": 0.44113984375,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -4680,9 +4954,11 @@
           "observed": 0.0719428326713292,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.010564062499999999,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.09081066047016051,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -4720,9 +4996,11 @@
           "observed": 0.06781060002043515,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007531250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.08559470271161097,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4760,9 +5038,11 @@
           "observed": 0.06578572442307055,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006421875000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.08303878041137785,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4800,9 +5080,11 @@
           "observed": 0.06408647880247909,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007648437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.08089388826052382,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4840,9 +5122,11 @@
           "observed": 0.0624001668594668,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006265625000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.07876532179159894,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4880,9 +5164,11 @@
           "observed": 0.06233376215034804,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007421875,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.07868150169070087,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4920,9 +5206,11 @@
           "observed": 0.050249731271659326,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0007843750000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.06342829599265977,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -4960,9 +5248,11 @@
           "observed": 0.04637459715686713,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.05853686379145077,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5000,9 +5290,11 @@
           "observed": 0.03834613247850428,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.04840284275096378,
+          "scorer_tie_probability": 0.9900500000000001,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -5040,9 +5332,11 @@
           "observed": 0.020024271377472164,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006359375000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.025275864762365093,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5080,9 +5374,11 @@
           "observed": 0.01931246294905334,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006382812500000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.02437737646112948,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5120,9 +5416,11 @@
           "observed": 0.016747586596408702,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0009906250000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.021139832053168203,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -5160,9 +5458,11 @@
           "observed": 0.01439626268276588,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.018171846645189102,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5200,9 +5500,11 @@
           "observed": -0.0087048516330582,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
-          "fraction_of_ceiling": 0.010987798182817443,
+          "scorer_tie_probability": 0.9950125000000001,
+          "bound_applies": false,
+          "fraction_of_ceiling": null,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -5240,9 +5542,11 @@
           "observed": 0.008170170458666332,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.016163281249999994,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.010312890776692514,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -5280,9 +5584,11 @@
           "observed": -0.007245820318003856,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006367187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.00914611927684445,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5320,9 +5626,11 @@
           "observed": -7.976194798726928e-05,
           "ceiling": 0.7922289332425779,
           "binding_bound": "ties",
+          "scorer_tie_probability": 0.0006414062500000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.00010068042789197958,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5406,9 +5714,11 @@
           "observed": 0.43642195640643255,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006281250000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.46400059292209933,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5446,9 +5756,11 @@
           "observed": 0.39833991084840054,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006492187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.42351204403214066,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5486,9 +5798,11 @@
           "observed": 0.3940302105728886,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006476562500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.41893000260686514,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5526,9 +5840,11 @@
           "observed": 0.3629049625142266,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006484375000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.38583786931232283,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5566,9 +5882,11 @@
           "observed": 0.3620778487198288,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.38495848804980626,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5606,9 +5924,11 @@
           "observed": 0.333721368346061,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007648437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.35481008805876907,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5646,9 +5966,11 @@
           "observed": 0.32320005131451623,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007531250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.34362390168731227,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5686,9 +6008,11 @@
           "observed": 0.3186392384033563,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0010062500000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.33877487916697374,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -5726,9 +6050,11 @@
           "observed": 0.3017555574760839,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007531250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.32082427460649604,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5766,9 +6092,11 @@
           "observed": 0.2938266593376829,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006421875000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.3123943288087856,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5806,9 +6134,11 @@
           "observed": 0.2861451328020795,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006265625000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.3042273866677089,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5846,9 +6176,11 @@
           "observed": 0.2838749678296058,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007492187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.3018137640765535,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5886,9 +6218,11 @@
           "observed": 0.28029636076633907,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006562500000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2980090155417557,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5926,9 +6260,11 @@
           "observed": 0.27896059331550016,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006429687500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2965888374776207,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -5966,9 +6302,11 @@
           "observed": 0.27403246979725004,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007843750000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2913492930392747,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6006,9 +6344,11 @@
           "observed": 0.2731964168925703,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2904604077808887,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6046,9 +6386,11 @@
           "observed": 0.27001055394197643,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006406250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.28707322187893236,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6086,9 +6428,11 @@
           "observed": 0.26195860229416695,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006406250000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.27851244650106777,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6126,9 +6470,11 @@
           "observed": 0.2490343690394337,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.016163281249999994,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.26477149739154365,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -6166,9 +6512,11 @@
           "observed": 0.2461495792077784,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006414062500000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.2617044102005932,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6206,9 +6554,11 @@
           "observed": 0.2447393723442739,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0007421875,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.26020508870403786,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6246,9 +6596,11 @@
           "observed": 0.24398443119463253,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006421875000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.25940244086308306,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6286,9 +6638,11 @@
           "observed": 0.2350526768073162,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.010564062499999999,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.24990626572635422,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -6326,9 +6680,11 @@
           "observed": 0.23385071693895235,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006265625000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.24862835089323795,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6366,9 +6722,11 @@
           "observed": 0.2338448769367526,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0030898437499999997,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.24862214184613668,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -6406,9 +6764,11 @@
           "observed": -0.19090218169518156,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.021220312499999994,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.20296578619934208,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic",
         "redundant_with": [
@@ -6449,9 +6809,11 @@
           "observed": 0.19090218169518156,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0212203125,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.20296578619934208,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic",
         "redundant_with": [
@@ -6492,9 +6854,11 @@
           "observed": 0.19062638186539443,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006359375000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.20267255786224656,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6532,9 +6896,11 @@
           "observed": 0.18162037345137003,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.00094375,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1930974363940748,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6572,9 +6938,11 @@
           "observed": 0.18012110317794947,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006273437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.19150342333949386,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6612,9 +6980,11 @@
           "observed": 0.14961254296970455,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0009906250000000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1590669480017545,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -6652,9 +7022,11 @@
           "observed": 0.14745713115884213,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.154734375,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.1567753301224284,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -6692,9 +7064,11 @@
           "observed": 0.1412316933721227,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0008750000000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.15015649075874765,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6732,9 +7106,11 @@
           "observed": -0.13564381920033766,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006382812500000002,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.14421550431014712,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6772,9 +7148,11 @@
           "observed": 0.1225931908350606,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0008773437500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.13034017285488197,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -6812,9 +7190,11 @@
           "observed": 0.08310634223526388,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.4530765625,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.08835804777163356,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -6852,9 +7232,11 @@
           "observed": -0.0768806994746171,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.893828125,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.08173899048119082,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -6892,9 +7274,11 @@
           "observed": 0.05638384805932374,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.9950125000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.05994688980861313,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -6932,9 +7316,11 @@
           "observed": 0.03552918903755117,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.9900500000000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.03777437073792035,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "deterministic"
       },
@@ -6972,9 +7358,11 @@
           "observed": -0.01994344721127848,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.00384296875,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.021203725420097606,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -7012,9 +7400,11 @@
           "observed": 0.012287768306706772,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.44113984375,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.013064264288966206,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "heuristic"
       },
@@ -7052,9 +7442,11 @@
           "observed": 0.009641799470069129,
           "ceiling": 0.9405633593224806,
           "binding_bound": "attenuation",
+          "scorer_tie_probability": 0.0006367187500000001,
+          "bound_applies": true,
           "fraction_of_ceiling": 0.010251089811763921,
           "exceeds_ceiling": false,
-          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility; the tie bound constrains tie-free scorers only"
         },
         "family": "model"
       },
@@ -7230,5 +7622,5 @@
       }
     }
   },
-  "elapsed_seconds": 393.8
+  "elapsed_seconds": 405.4
 }

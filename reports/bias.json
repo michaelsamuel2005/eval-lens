@@ -3,58 +3,93 @@
     "planted_bias_slope_per_100w": 1.3328518389206487,
     "planted_fit_r2": 0.8202209991027165,
     "unbiased_mock_slope_per_100w": -0.0003408021295382216,
-    "detection_threshold": 0.01391752754592223,
+    "detection_threshold": 0.02352286056935936,
     "detector_fires_on_planted_bias": true,
     "detector_quiet_on_unbiased_mock": true,
     "sensitivity": {
       "sweep": [
         {
           "strength": 0.05,
-          "slope_per_100_words": 0.1612511395205527,
-          "linear_fit_r2": 0.6909110838047261,
-          "detected": true
+          "slope_per_100_words": 0.00491111002990201,
+          "linear_fit_r2": 0.0020866923087492495,
+          "detected": false
         },
         {
           "strength": 0.1,
-          "slope_per_100_words": -0.04307332269967662,
-          "linear_fit_r2": 0.12565890037444016,
+          "slope_per_100_words": 0.08314760993587084,
+          "linear_fit_r2": 0.3581264004164719,
           "detected": true
         },
         {
           "strength": 0.2,
-          "slope_per_100_words": 0.3395659719244468,
-          "linear_fit_r2": 0.9446976661075038,
+          "slope_per_100_words": 0.2417817149338484,
+          "linear_fit_r2": 0.7211468079097209,
           "detected": true
         },
         {
           "strength": 0.4,
-          "slope_per_100_words": 0.6651038198132713,
-          "linear_fit_r2": 0.8035672476469027,
+          "slope_per_100_words": 0.5666306246902011,
+          "linear_fit_r2": 0.808473933384563,
           "detected": true
         },
         {
           "strength": 0.9,
-          "slope_per_100_words": 1.2333832457874012,
-          "linear_fit_r2": 0.7832080488830158,
+          "slope_per_100_words": 1.325103736997887,
+          "linear_fit_r2": 0.8144086991544817,
           "detected": true
         }
       ],
       "null_slopes": [
-        0.011687509768988948,
-        0.013068644373469244,
-        0.006338125216116799,
-        0.010948929824107655,
-        0.00823636190515465,
-        -0.0013299480350220092,
-        0.011971130900038577,
-        0.00945298050820427
+        -0.006662007666282624,
+        0.011869190471417025,
+        0.0017741727102994365,
+        0.012362559652922872,
+        0.0003510982577633024,
+        0.0005194609332840366,
+        0.00784494185989876,
+        0.013694359366813114,
+        -0.004750334031197172,
+        -0.011148202510672797,
+        -0.003555786410187006,
+        0.02092065374063914,
+        0.0017163999629705334,
+        -0.012021522194058786,
+        0.011301944529917533,
+        0.0007687063778724524,
+        0.002561712984727258,
+        0.003574401927502975,
+        0.003395651352445179,
+        0.0005607945628178033,
+        -0.010988422499674333,
+        -0.0033265602576768223,
+        -0.0051506778948641,
+        0.009990986476305684,
+        6.788472254942551e-05,
+        -0.006055933842557406,
+        -0.004435086871137874,
+        0.007010404006381424,
+        0.004688702535311076,
+        -0.008272661296606098,
+        -0.006833005245273711,
+        -0.003286730003813701,
+        0.0017027456035881958,
+        0.00499269982909802,
+        -0.007980819772859287,
+        -0.00634809505128472,
+        0.002256022918835623,
+        -0.006606807832962159,
+        -0.014119695008155044,
+        -0.004984549584363365
       ],
-      "null_mean": 0.008796716807632266,
-      "null_sd": 0.004639175848640743,
-      "n_null_draws": 8,
-      "detection_threshold": 0.01391752754592223,
-      "smallest_detected_strength": 0.05,
-      "note": "threshold is 3 standard deviations of the slope measured across independently seeded unbiased judges; a planted strength below the smallest detected value is outside this detector's demonstrated range on this sample size"
+      "null_mean": -6.503507975665311e-05,
+      "null_sd": 0.007862631883038672,
+      "n_null_draws": 40,
+      "n_items": 300,
+      "sigma": 3.0,
+      "detection_threshold": 0.02352286056935936,
+      "detection_threshold_lower": -0.02365293072887267,
+      "smallest_detected_strength": 0.1,
+      "note": "band is the null mean +/- 3.0 sd of the slope across 40 independently seeded unbiased judges on 300 items; detection is one-sided because the planted bias has a known sign. A planted strength below the smallest detected value is outside this detector's demonstrated range at this sample size"
     },
     "planted_curve": [
       {
@@ -9671,5 +9706,5 @@
     "dose_response_items": 300,
     "pairwise_pairs": 100
   },
-  "elapsed_seconds": 4.9
+  "elapsed_seconds": 6.7
 }

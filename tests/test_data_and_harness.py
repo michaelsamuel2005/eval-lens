@@ -183,8 +183,11 @@ def test_bias_findings_have_not_drifted():
         Pin("human_length_bias.consistency.compression.effective_levels", 2.384, 0.005, "README: saturated benchmark"),
         Pin("detector_validation.planted_bias_slope_per_100w", 1.3329, 0.01, "README: detector fires"),
         Pin("detector_validation.unbiased_mock_slope_per_100w", -0.00034, 0.002, "README: detector quiet"),
-        Pin("detector_validation.sensitivity.detection_threshold", 0.0139, 0.01, "README: detection threshold"),
-        Pin("detector_validation.sensitivity.smallest_detected_strength", 0.05, 0.001, "README: sensitivity floor"),
+        Pin("detector_validation.sensitivity.detection_threshold", 0.0235, 0.004, "README: detection band"),
+        Pin("detector_validation.sensitivity.null_sd", 0.00786, 0.002, "README: null distribution"),
+        Pin("detector_validation.sensitivity.n_null_draws", 40, 0, "README: null distribution"),
+        Pin("detector_validation.sensitivity.n_items", 300, 0, "README: detector sample size"),
+        Pin("detector_validation.sensitivity.smallest_detected_strength", 0.1, 0.001, "README: sensitivity floor"),
         Pin("position_bias_harness.flip_rate", 0.53, 0.001, "README: position harness"),
     ]
     failures = check(pins, rep)
@@ -211,17 +214,26 @@ def test_redundant_and_constant_scorers_are_recorded_in_the_report():
     assert set(rep["constant_scorers"]) == {"det_non_empty", "det_not_refusal"}
 
 
-def test_no_scorer_beats_the_human_ceiling():
-    """Exceeding a deliberately generous upper bound means a bug, not a triumph."""
+def test_no_tie_free_scorer_sits_above_its_bound():
+    """A tie-free scorer above the bound means leakage or a bug — not impossibility.
+
+    Scope matters and used to be missing here. The tie bound constrains
+    *tie-free* scorers; a scorer with its own ties can reproduce the target's
+    tie structure and legitimately reach 1.0. So heavily-tied scorers are
+    exempted rather than silently held to a bound that does not apply to them.
+    """
     rep = _report("correlation.json")
+    tied = set(rep.get("heavily_tied_scorers", []))
     offenders = []
     for dim, rows in rep["results"].items():
         for r in rows:
             chk = r.get("ceiling_check")
-            if chk and chk["exceeds_ceiling"]:
-                offenders.append(f"{dim}/{r['scorer']}: {chk['observed']:.4f} "
-                                 f"> {chk['ceiling']:.4f}")
-    assert not offenders, "scorers above the attenuation bound:\n  " + "\n  ".join(offenders)
+            if r["scorer"] in tied or not chk or not chk["exceeds_ceiling"]:
+                continue
+            offenders.append(f"{dim}/{r['scorer']}: {chk['observed']:.4f} > "
+                             f"{chk['ceiling']:.4f} ({chk['binding_bound']} bound)")
+    assert not offenders, ("tie-free scorers above their bound — suspect label "
+                           "leakage or noise-correlated error:\n  " + "\n  ".join(offenders))
 
 
 def test_reported_correlations_are_finite_and_bounded():

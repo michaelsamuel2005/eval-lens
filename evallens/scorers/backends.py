@@ -207,16 +207,23 @@ class HFLocalBackend:
         # and chat templates routinely put a space before the answer. Summing
         # the variants keeps the two backends' notion of a score token aligned;
         # without it the HF path silently loses most of its probability mass.
+        # Dedup by token id. SentencePiece tokenisers with add_dummy_prefix
+        # (Llama-2, Mistral, Gemma) encode "4" and " 4" to the SAME id, so
+        # summing the variants blindly double-counts that candidate. The
+        # inflation is not uniform across candidates, so it survives
+        # renormalisation and skews the expectation.
         import math as _math
         out: dict[str, float] = {}
         for c in candidates:
-            total = 0.0
+            ids: set[int] = set()
             for variant in (c, f" {c}"):
-                ids = self.tok.encode(variant, add_special_tokens=False)
-                if len(ids) == 1:
-                    total += float(self.torch.exp(logprobs[ids[0]]))
-            if total > 0:
-                out[c] = _math.log(total)
+                enc = self.tok.encode(variant, add_special_tokens=False)
+                if len(enc) == 1:
+                    ids.add(enc[0])
+            if ids:
+                total = sum(float(self.torch.exp(logprobs[i])) for i in ids)
+                if total > 0:
+                    out[c] = _math.log(total)
         return out or None
 
 

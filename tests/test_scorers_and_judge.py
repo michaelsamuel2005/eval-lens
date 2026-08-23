@@ -237,3 +237,72 @@ def test_deepeval_adapter_runs_when_deepeval_is_installed(items):
     assert r.ok, r.error
     assert 1.0 <= r.value <= 5.0
     assert r.detail["implementation"] == "deepeval"
+
+
+# ------------------------------- the two fixes the second audit demanded tests for
+
+def test_truncated_logprobs_are_not_labelled_as_a_full_distribution(items):
+    """A top-k that returns one score token makes the 'expectation' a mode.
+
+    Renormalising two candidates to sum to 1 produces a continuous-looking
+    number from what is really a coarse read. Pooling that with a genuine
+    probability-weighted score would compare two different instruments, which
+    is exactly what the mode field exists to prevent.
+    """
+    class Truncated(MockBackend):
+        def token_logprobs(self, prompt, candidates):
+            full = super().token_logprobs(prompt, candidates)
+            return {k: full[k] for k in candidates[:2]}      # a top-2 endpoint
+
+    r = GEvalJudge(Truncated(), "coherence")(items[0])
+    assert r.detail["mode"] == "probability_weighted_partial"
+    assert r.detail["coverage"] == pytest.approx(2 / 5)
+    assert r.ok and 1.0 <= r.value <= 5.0
+
+
+def test_full_coverage_still_reports_probability_weighted(items):
+    r = GEvalJudge(MockBackend(), "coherence")(items[0])
+    assert r.detail["mode"] == "probability_weighted"
+    assert r.detail["coverage"] == pytest.approx(1.0)
+
+
+def test_single_token_coverage_is_flagged_rather_than_trusted(items):
+    class OneToken(MockBackend):
+        def token_logprobs(self, prompt, candidates):
+            return {"4": 0.0}
+    r = GEvalJudge(OneToken(), "coherence")(items[0])
+    assert r.value == pytest.approx(4.0)
+    assert r.detail["mode"] == "probability_weighted_partial"
+    assert r.detail["coverage"] == pytest.approx(0.2)
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("4", 4.0),
+    ("1. Read the article carefully. 2. Compare. Score: 4", 4.0),   # list markers
+    ("The summary is coherent.\nCoherence: 5", 5.0),
+])
+def test_parser_takes_the_last_number_in_a_chatty_answer(items, raw, expected):
+    class Chatty(MockBackend):
+        def token_logprobs(self, prompt, candidates):
+            return None
+        def generate(self, prompt, max_tokens=8):
+            return raw
+    r = GEvalJudge(Chatty(), "coherence")(items[0])
+    assert r.detail["mode"] == "parsed"
+    assert r.value == pytest.approx(expected)
+
+
+def test_last_number_parsing_has_a_known_failure_shape(items):
+    """Documented, not hidden: "4/5" parses as 5 because 5 is last.
+
+    Both first-number and last-number rules break on some real output. Last
+    wins on chain-of-thought judges, which is the case this repo actually
+    runs, and the loss case is pinned here so nobody rediscovers it as a
+    mystery.
+    """
+    class Fraction(MockBackend):
+        def token_logprobs(self, prompt, candidates):
+            return None
+        def generate(self, prompt, max_tokens=8):
+            return "Score: 4/5"
+    assert GEvalJudge(Fraction(), "coherence")(items[0]).value == pytest.approx(5.0)

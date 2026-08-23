@@ -28,8 +28,11 @@ Design notes that matter for the result
   contains the backend name and prompt version, so switching model or prompt
   invalidates exactly what it should and nothing else.
 * Both the verbatim-prompt implementation and the DeepEval one can be run
-  together (`--with-deepeval`); the report includes their agreement, because
-  two implementations of "G-Eval" that disagree are a finding.
+  together (`--with-deepeval`). Each appears as its own row in the results,
+  so their rank correlation with humans can be compared directly — but this
+  script does **not** compute an agreement figure between the two, and no such
+  number is reported anywhere. Comparing them is the obvious next step, not a
+  thing already done.
 """
 
 from __future__ import annotations

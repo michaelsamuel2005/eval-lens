@@ -159,7 +159,8 @@ class _Shim:
 
 
 def sensitivity_floor(scorer_factory, items, strengths=(0.05, 0.1, 0.2, 0.4, 0.9),
-                      doses=(0, 1, 2, 4), null_factory=None, n_null: int = 8) -> dict:
+                      doses=(0, 1, 2, 4), null_factory=None, n_null: int = 40,
+                      sigma: float = 3.0) -> dict:
     """Smallest planted bias this detector still catches.
 
     Showing that the detector fires on a blatant bias proves only that it is
@@ -183,29 +184,43 @@ def sensitivity_floor(scorer_factory, items, strengths=(0.05, 0.1, 0.2, 0.4, 0.9
             if v is not None:
                 nulls.append(v)
     null_sd = float(np.std(nulls, ddof=1)) if len(nulls) > 1 else None
-    null_mean = float(np.mean(nulls)) if nulls else None
-    threshold = (3 * null_sd) if null_sd else 0.05
+    null_mean = float(np.mean(nulls)) if nulls else 0.0
+    # Centre the band on the measured null mean rather than on zero. Taking
+    # `3 * sd` as an absolute threshold — as an earlier version did — puts the
+    # cut only ~1.1 sd above a null whose mean is not zero, and its measured
+    # false-positive rate was 10%, not the <1% "three sigma" implies. Eight
+    # draws also underestimated the sd by half; 40 is cheap and stable.
+    half_width = (sigma * null_sd) if null_sd else 0.05
+    threshold_upper = null_mean + half_width
+    threshold_lower = null_mean - half_width
 
     rows = []
     for st in strengths:
         dr = dose_response(scorer_factory(st), items, doses=doses)
+        slope = dr["score_change_per_100_words"]
+        # Sign-aware: a judge planted to *reward* length that produces a
+        # negative slope has not been detected, it has been contradicted.
         rows.append({"strength": st,
-                     "slope_per_100_words": dr["score_change_per_100_words"],
+                     "slope_per_100_words": slope,
                      "linear_fit_r2": dr["linear_fit_r2"],
-                     "detected": bool(abs(dr["score_change_per_100_words"] or 0.0)
-                                      > threshold)})
+                     "detected": bool(slope is not None and slope > threshold_upper)})
     detected = [r["strength"] for r in rows if r["detected"]]
     return {"sweep": rows,
             "null_slopes": nulls,
             "null_mean": null_mean,
             "null_sd": null_sd,
             "n_null_draws": len(nulls),
-            "detection_threshold": threshold,
+            "n_items": len(items),
+            "sigma": sigma,
+            "detection_threshold": threshold_upper,
+            "detection_threshold_lower": threshold_lower,
             "smallest_detected_strength": min(detected) if detected else None,
-            "note": ("threshold is 3 standard deviations of the slope measured "
-                     "across independently seeded unbiased judges; a planted "
-                     "strength below the smallest detected value is outside "
-                     "this detector's demonstrated range on this sample size")}
+            "note": (f"band is the null mean +/- {sigma} sd of the slope across "
+                     f"{len(nulls)} independently seeded unbiased judges on "
+                     f"{len(items)} items; detection is one-sided because the "
+                     "planted bias has a known sign. A planted strength below "
+                     "the smallest detected value is outside this detector's "
+                     "demonstrated range at this sample size")}
 
 
 def dose_response(scorer, items, doses=(0, 1, 2, 4, 8),
