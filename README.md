@@ -23,7 +23,7 @@ The ceiling column is what makes the rest interpretable, and it is the column mo
 
 Deriving that column correctly is most of the work below, and getting it wrong the first time is the most useful mistake this project made.
 
-The other result worth stating plainly: on **consistency** — factual faithfulness, the dimension where hallucination lives — a **thirteen-line n-gram heuristic** matches every neural metric in the study. Counting the fraction of a summary's bigrams that never appear in the source scores ρ = −0.3908, against +0.3790 for the best of BARTScore, BERTScore, MoverScore and PRISM. The confidence intervals overlap almost entirely and no paired test was run, so **"matches" is the supported claim and "beats" is not** — and at *system* level four neural metrics do beat it. But a metric you can write in one sitting reaching parity with a decade of learned-metric research on the dimension that matters most is a fact worth knowing.
+The other result worth stating plainly: on **consistency** — factual faithfulness, the dimension where hallucination lives — an **eleven-line n-gram heuristic** (thirteen with docstrings) matches every neural metric in the study. Counting the fraction of a summary's bigrams that never appear in the source scores ρ = −0.3908, against +0.3790 for the best of BARTScore, BERTScore, MoverScore and PRISM. The confidence intervals overlap almost entirely and no paired test was run, so **"matches" is the supported claim and "beats" is not** — and at *system* level four neural metrics do beat it. But a metric you can write in one sitting reaching parity with a decade of learned-metric research on the dimension that matters most is a fact worth knowing.
 
 ---
 
