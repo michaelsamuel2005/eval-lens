@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: '3.11' }
       - run: pip install -r requirements.txt
+      - name: Fetch the corpus (gitignored; 21 MB of upstream research artifacts)
+        run: python -m evallens.data.fetch
       - name: Assert the judge extras really are absent
         run: |
           python - <<'PY'
@@ -36,6 +38,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: '3.11' }
       - run: pip install -r requirements.txt
+      - run: python -m evallens.data.fetch
       - name: Regenerate the bias study
         run: python -m evallens.studies.run_bias
       - name: Regenerate the correlation study
@@ -56,6 +59,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: '3.11' }
       - run: pip install -r requirements.txt -r requirements-judge.txt
+      - run: python -m evallens.data.fetch
       - env:
           DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
         run: python -m pytest tests -q

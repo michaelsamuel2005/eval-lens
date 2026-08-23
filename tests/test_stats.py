@@ -119,19 +119,67 @@ def test_disagreement_rate_is_a_lower_bound_and_says_so(items):
     assert o["provably_disagreed"] == non_int
 
 
-def test_ceiling_is_between_zero_and_one_and_generous(items):
+def test_ceiling_takes_the_tighter_of_two_bounds(items):
     c = agreement.ceiling(items)
     for dim in ("coherence", "consistency", "fluency", "relevance"):
-        v = c[dim]["correlation_ceiling"]
-        assert 0.0 < v <= 1.0
-        assert c[dim]["max_reliability"] == pytest.approx(v ** 2, abs=1e-9)
-    assert c["_method"]["generous"] is True
+        x = c[dim]
+        assert 0.0 < x["correlation_ceiling"] <= 1.0
+        assert x["correlation_ceiling"] == pytest.approx(
+            min(x["attenuation_ceiling"], x["tie_rank_ceiling"]))
+        assert x["max_reliability"] == pytest.approx(x["attenuation_ceiling"] ** 2, abs=1e-9)
+    assert c["_method"]["bounds_correlation_with"].startswith("the true score")
 
 
-def test_ceiling_check_flags_an_impossible_correlation(items):
+def test_the_tie_bound_binds_where_the_dimension_is_saturated(items):
+    """Consistency is 81.6% fives. A saturated target is harder to rank, not
+    easier — and an attenuation-only ceiling gets that exactly backwards,
+    because unanimous cells are consistent with zero annotator variance."""
     c = agreement.ceiling(items)
-    assert agreement.check_ceiling(0.999999, "relevance", c)["exceeds_ceiling"]
+    assert c["consistency"]["binding_bound"] == "ties"
+    assert c["consistency"]["tie_rank_ceiling"] < c["consistency"]["attenuation_ceiling"]
+    assert c["coherence"]["binding_bound"] == "attenuation"
+
+
+def test_rank_bound_is_one_when_there_are_no_ties_and_falls_with_ties():
+    free = agreement.rank_bound(list(range(200)))
+    assert free["rank_ceiling"] == pytest.approx(1.0)
+    half = agreement.rank_bound([1] * 100 + [2] * 100)
+    assert half["rank_ceiling"] < 0.9
+    assert half["largest_tie_group_fraction"] == pytest.approx(0.5)
+
+
+def test_ddof_correction_is_applied_to_the_annotator_variance(items):
+    """Population variance of a triple understates its sample variance by 2/3."""
+    c = agreement.ceiling(items)
+    raw = float(np.mean([agreement.cell_bounds(it.human["relevance"])["min_variance"]
+                         for it in items]))
+    assert c["relevance"]["min_annotator_variance"] == pytest.approx(1.5 * raw)
+
+
+def test_ceiling_check_flags_an_above_bound_correlation_without_calling_it_impossible(items):
+    c = agreement.ceiling(items)
+    hi = agreement.check_ceiling(0.999999, "relevance", c)
+    assert hi["exceeds_ceiling"]
+    # The bound is on correlation with the TRUE score. A scorer that partly
+    # reproduces annotator noise can legitimately exceed it, so the report must
+    # not claim impossibility.
+    assert "not impossibility" in hi["interpretation"]
     assert not agreement.check_ceiling(0.30, "relevance", c)["exceeds_ceiling"]
+
+
+def test_a_scorer_that_is_the_human_mean_exceeds_the_bound(items):
+    """The honest falsification of 'above the ceiling means a bug'.
+
+    Correlating the human mean with itself gives 1.0, above every bound, and
+    is not a bug — it is what happens when the scorer sees the labels. The
+    bound limits correlation with the true score, not with the noisy mean.
+    """
+    from evallens.stats import correlation
+    hv = [it.human["consistency"] for it in items]
+    rho = correlation.coefficients(hv, hv)["spearman"]
+    c = agreement.ceiling(items)
+    assert rho == pytest.approx(1.0)
+    assert agreement.check_ceiling(rho, "consistency", c)["exceeds_ceiling"]
 
 
 # -------------------------------------------------------------------- bias

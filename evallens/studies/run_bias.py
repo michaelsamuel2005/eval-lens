@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 REPORTS = ROOT / "reports"
 
 DOSE_SAMPLE = 300          # items used for the controlled tests
-PAIRWISE_SAMPLE = 150      # document pairs for the position-bias measurement
+PAIRWISE_SAMPLE = 100      # SummEval has exactly 100 documents, so this is all of them
 HUMAN_SCALE = (1, 5)
 
 
@@ -61,14 +61,34 @@ def validate_detector(items) -> dict:
     dr_neutral = bias.dose_response(neutral, sample, doses=(0, 1, 2, 4))
     sp = dr_planted["score_change_per_100_words"]
     sn = dr_neutral["score_change_per_100_words"]
+
+    # How small a bias can this detector still see? Firing on a blatant one
+    # proves only that it is not dead; the sweep is what licenses null results.
+    floor = bias.sensitivity_floor(
+        lambda st: GEvalJudge(LengthBiasedMock(strength=st, seed=f"planted-{st}"),
+                              "coherence"),
+        sample[:120],
+        null_factory=lambda i: GEvalJudge(MockBackend(seed=f"null-{i}"), "coherence"),
+        n_null=8)
+
     return {
         "planted_bias_slope_per_100w": sp,
+        "planted_fit_r2": dr_planted["linear_fit_r2"],
         "unbiased_mock_slope_per_100w": sn,
-        "detector_fires_on_planted_bias": bool(sp is not None and sp > 0.2),
-        "detector_quiet_on_unbiased_mock": bool(sn is not None and abs(sn) < abs(sp or 1)),
+        "detection_threshold": floor["detection_threshold"],
+        "detector_fires_on_planted_bias": bool(
+            sp is not None and abs(sp) > floor["detection_threshold"]),
+        "detector_quiet_on_unbiased_mock": bool(
+            sn is not None and abs(sn) <= floor["detection_threshold"]),
+        "sensitivity": floor,
         "planted_curve": dr_planted["doses"],
         "why": ("A bias detector that has never been shown to fire on a bias it "
-                "was told about is not evidence. This is that demonstration."),
+                "was told about is not evidence. This is that demonstration, "
+                "plus the sweep that says how small a bias it can still see."),
+        "caveat": ("LengthBiasedMock reads the summary's word count straight out "
+                   "of the prompt, so it is the easiest possible positive case, "
+                   "and it saturates at ~120 words — which is why the fit r2 and "
+                   "the per-dose curve are reported next to the single slope."),
     }
 
 
@@ -85,9 +105,12 @@ def main() -> None:
 
     print("validating the bias detector against a planted bias...")
     validation = validate_detector(items)
-    print(f"  planted slope {validation['planted_bias_slope_per_100w']:+.4f}/100w | "
-          f"unbiased mock {validation['unbiased_mock_slope_per_100w']:+.4f}/100w | "
-          f"fires: {validation['detector_fires_on_planted_bias']}")
+    print(f"  planted slope {validation['planted_bias_slope_per_100w']:+.4f}/100w "
+          f"(fit r2 {validation['planted_fit_r2']:.3f}) | "
+          f"unbiased mock {validation['unbiased_mock_slope_per_100w']:+.4f}/100w")
+    print(f"  detection threshold {validation['detection_threshold']:.4f}; "
+          f"smallest planted strength detected: "
+          f"{validation['sensitivity']['smallest_detected_strength']}")
 
     # 1. Do the humans themselves reward length?
     human_bias = {}
@@ -107,12 +130,20 @@ def main() -> None:
     for name in reg.names():
         sc = reg.get(name)
         vals = [sc(it).value for it in items]
+        # Stratify by every dimension, not just one. An earlier version banded
+        # on relevance alone and quoted the result as "within human-quality
+        # bands", which is a claim about a dimension the reader gets to choose.
+        strat = {d: bias.stratified(vals, lengths, [it.human[d] for it in items])
+                 for d in DIMENSIONS}
         row = {"scorer": name, "family": sc.family,
-               "observational": bias.observational(vals, lengths,
-                                                   [it.human["relevance"] for it in items]),
+               "observational": bias.observational(
+                   vals, lengths, [it.human["relevance"] for it in items]),
                "compression": bias.compression(vals),
-               "stratified": bias.stratified(vals, lengths,
-                                             [it.human["relevance"] for it in items])}
+               "stratified_by_dimension": strat,
+               "stratified_worst_case": max(
+                   (abs(v["mean_within_band_length_spearman"] or 0.0) for v in strat.values()),
+                   default=None),
+               "stratified": strat["relevance"]}
         # Precomputed published metrics cannot be recomputed on perturbed text.
         if sc.family in ("deterministic", "heuristic"):
             row["controlled"] = bias.dose_response(sc, dose_sample, doses=(0, 1, 2, 4))

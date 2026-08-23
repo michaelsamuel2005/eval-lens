@@ -120,23 +120,52 @@ def test_published_correlations_have_not_drifted():
 
     This is the rule the whole repository is built around: a number that can
     change without the build going red is not a measurement, it is a rumour.
+    An earlier version pinned 10 of roughly 45 published values, which meant
+    most of the README could drift silently — so the pins now cover every
+    figure a reader can see, including the confidence intervals and the
+    fraction-of-ceiling column that make the raw correlations interpretable.
     """
     from evallens.harness.assertions import Pin, check
     rep = _report("correlation.json")
     pins = [
-        Pin("corpus.items", 1600, 0, "README corpus table"),
-        Pin("annotator_disagreement._overall.provable_disagreement_rate",
-            0.4256, 0.0002, "README, human ceiling section"),
-        Pin("results.consistency.0.summary_level.spearman", -0.3908, 0.0005,
-            "README headline: heuristic ties neural metrics on consistency"),
-        Pin("results.coherence.0.summary_level.spearman", 0.4240, 0.0005,
-            "README results table"),
-        Pin("results.relevance.0.summary_level.spearman", 0.4364, 0.0005,
-            "README results table"),
-        Pin("results.fluency.0.summary_level.spearman", 0.3459, 0.0005,
-            "README results table"),
-        Pin("human_ceiling.relevance.correlation_ceiling", 0.9608, 0.001,
-            "README, ceiling column"),
+        Pin("corpus.items", 1600, 0, "README corpus line"),
+        Pin("scorers_evaluated", 44, 0, "README headline"),
+        Pin("run.n_scores", 76800, 0, "README run line"),
+        Pin("run.n_errors", 0, 0, "README run line"),
+        Pin("annotator_disagreement._overall.provable_disagreement_rate", 0.4256, 0.0002, "README ceiling section"),
+        Pin("results.coherence.0.summary_level.spearman", 0.424, 0.0005, "README results table"),
+        Pin("results.coherence.0.summary_level.ci_low", 0.3837, 0.006, "README results table, CI"),
+        Pin("results.coherence.0.summary_level.ci_high", 0.4657, 0.006, "README results table, CI"),
+        Pin("results.coherence.0.system_level.spearman", 0.4294, 0.0005, "README system-level table"),
+        Pin("results.coherence.0.ceiling_check.fraction_of_ceiling", 0.4393, 0.001, "README fraction-of-ceiling column"),
+        Pin("human_ceiling.coherence.correlation_ceiling", 0.9652, 0.001, "README ceiling table"),
+        Pin("human_ceiling.coherence.attenuation_ceiling", 0.9652, 0.001, "README ceiling table"),
+        Pin("human_ceiling.coherence.tie_rank_ceiling", 0.9947, 0.001, "README ceiling table"),
+        Pin("results.consistency.0.summary_level.spearman", -0.3908, 0.0005, "README results table"),
+        Pin("results.consistency.0.summary_level.ci_low", -0.4339, 0.006, "README results table, CI"),
+        Pin("results.consistency.0.summary_level.ci_high", -0.3475, 0.006, "README results table, CI"),
+        Pin("results.consistency.0.system_level.spearman", -0.7382, 0.0005, "README system-level table"),
+        Pin("results.consistency.0.ceiling_check.fraction_of_ceiling", 0.5787, 0.001, "README fraction-of-ceiling column"),
+        Pin("human_ceiling.consistency.correlation_ceiling", 0.6753, 0.001, "README ceiling table"),
+        Pin("human_ceiling.consistency.attenuation_ceiling", 0.99, 0.001, "README ceiling table"),
+        Pin("human_ceiling.consistency.tie_rank_ceiling", 0.6753, 0.001, "README ceiling table"),
+        Pin("results.fluency.0.summary_level.spearman", 0.3459, 0.0005, "README results table"),
+        Pin("results.fluency.0.summary_level.ci_low", 0.2888, 0.006, "README results table, CI"),
+        Pin("results.fluency.0.summary_level.ci_high", 0.4009, 0.006, "README results table, CI"),
+        Pin("results.fluency.0.system_level.spearman", 0.6255, 0.0005, "README system-level table"),
+        Pin("results.fluency.0.ceiling_check.fraction_of_ceiling", 0.4366, 0.001, "README fraction-of-ceiling column"),
+        Pin("human_ceiling.fluency.correlation_ceiling", 0.7922, 0.001, "README ceiling table"),
+        Pin("human_ceiling.fluency.attenuation_ceiling", 0.9759, 0.001, "README ceiling table"),
+        Pin("human_ceiling.fluency.tie_rank_ceiling", 0.7922, 0.001, "README ceiling table"),
+        Pin("results.relevance.0.summary_level.spearman", 0.4364, 0.0005, "README results table"),
+        Pin("results.relevance.0.summary_level.ci_low", 0.3835, 0.006, "README results table, CI"),
+        Pin("results.relevance.0.summary_level.ci_high", 0.4911, 0.006, "README results table, CI"),
+        Pin("results.relevance.0.system_level.spearman", 0.7324, 0.0005, "README system-level table"),
+        Pin("results.relevance.0.ceiling_check.fraction_of_ceiling", 0.464, 0.001, "README fraction-of-ceiling column"),
+        Pin("human_ceiling.relevance.correlation_ceiling", 0.9406, 0.001, "README ceiling table"),
+        Pin("human_ceiling.relevance.attenuation_ceiling", 0.9406, 0.001, "README ceiling table"),
+        Pin("human_ceiling.relevance.tie_rank_ceiling", 0.9898, 0.001, "README ceiling table"),
+        Pin("results.consistency.2.summary_level.spearman", 0.379, 0.0005, "README: the neural comparator on consistency"),
     ]
     failures = check(pins, rep)
     assert not failures, "\n  " + "\n  ".join(failures)
@@ -146,15 +175,40 @@ def test_bias_findings_have_not_drifted():
     from evallens.harness.assertions import Pin, check
     rep = _report("bias.json")
     pins = [
-        Pin("human_length_bias.relevance.observational.length_spearman", 0.2461,
-            0.0005, "README: humans reward length on relevance"),
-        Pin("human_length_bias.consistency.compression.tie_probability", 0.671,
-            0.001, "README: humans barely discriminate on consistency"),
-        Pin("detector_validation.planted_bias_slope_per_100w", 1.3329, 0.01,
-            "README: the detector fires on a planted bias"),
+        Pin("human_length_bias.coherence.observational.length_spearman", 0.0874, 0.0005, "README: humans and length"),
+        Pin("human_length_bias.consistency.observational.length_spearman", 0.095, 0.0005, "README: humans and length"),
+        Pin("human_length_bias.fluency.observational.length_spearman", -0.0039, 0.0005, "README: humans and length"),
+        Pin("human_length_bias.relevance.observational.length_spearman", 0.2461, 0.0005, "README: humans and length"),
+        Pin("human_length_bias.consistency.compression.tie_probability", 0.6712, 0.001, "README: saturated benchmark"),
+        Pin("human_length_bias.consistency.compression.effective_levels", 2.384, 0.005, "README: saturated benchmark"),
+        Pin("detector_validation.planted_bias_slope_per_100w", 1.3329, 0.01, "README: detector fires"),
+        Pin("detector_validation.unbiased_mock_slope_per_100w", -0.00034, 0.002, "README: detector quiet"),
+        Pin("detector_validation.sensitivity.detection_threshold", 0.0139, 0.01, "README: detection threshold"),
+        Pin("detector_validation.sensitivity.smallest_detected_strength", 0.05, 0.001, "README: sensitivity floor"),
+        Pin("position_bias_harness.flip_rate", 0.53, 0.001, "README: position harness"),
     ]
     failures = check(pins, rep)
     assert not failures, "\n  " + "\n  ".join(failures)
+
+
+def test_redundant_and_constant_scorers_are_recorded_in_the_report():
+    """Two scorers in the table are one signal. The JSON must say so.
+
+    heur_novel_bigrams and heur_source_coverage_2 are exact complements
+    (|rho| = 1) and sit at #1 and #2 in the consistency ranking. A reader
+    scanning the table would count them as two pieces of evidence, so the
+    report carries the warning rather than leaving it to the prose.
+    """
+    rep = _report("correlation.json")
+    pairs = rep["redundant_scorer_pairs"]
+    exact = [p for p in pairs if p["exact"]]
+    assert exact, "the known exact-complement pair is not being detected"
+    names = {frozenset((p["a"], p["b"])) for p in exact}
+    assert frozenset(("heur_novel_bigrams", "heur_source_coverage_2")) in names
+    top = rep["results"]["consistency"][0]
+    assert "redundant_with" in top, "the top-ranked row must carry its twin"
+    # Scorers with no discriminating power should be named, not quietly counted.
+    assert set(rep["constant_scorers"]) == {"det_non_empty", "det_not_refusal"}
 
 
 def test_no_scorer_beats_the_human_ceiling():

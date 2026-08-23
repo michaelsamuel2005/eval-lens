@@ -82,10 +82,15 @@ def build_prompt(dimension: str, source: str, summary: str,
 @dataclass
 class JudgeVerdict:
     score: float | None
-    mode: str                       # "probability_weighted" | "parsed" | "failed"
+    # "probability_weighted"          full distribution over the rubric range
+    # "probability_weighted_partial"  backend exposed only some score tokens
+    # "parsed"                        no logprobs; the generated integer
+    # "failed"                        no usable score
+    mode: str
     raw: str | None = None
     distribution: dict[str, float] | None = None
     error: str | None = None
+    coverage: float | None = None
 
 
 def probability_weighted_score(backend, prompt: str,
@@ -106,8 +111,18 @@ def probability_weighted_score(backend, prompt: str,
         if z > 0:
             probs = {k: v / z for k, v in probs.items()}
             expectation = sum(int(k) * p for k, p in probs.items())
-            return JudgeVerdict(expectation, "probability_weighted",
-                                distribution={k: round(v, 6) for k, v in probs.items()})
+            # Coverage matters. Several API backends expose only a truncated
+            # top-k, so a "distribution" can contain one score token — in which
+            # case renormalising makes it a probability of 1.0 and the
+            # "expectation" is just the mode with a continuous-looking label.
+            # Stamping that as probability_weighted would silently pool two
+            # different instruments, exactly what the mode field exists to stop.
+            covered = len(probs)
+            mode = ("probability_weighted" if covered == len(candidates)
+                    else "probability_weighted_partial")
+            return JudgeVerdict(expectation, mode,
+                                distribution={k: round(v, 6) for k, v in probs.items()},
+                                coverage=covered / len(candidates))
 
     # Fallback: greedy decode and parse. Coarser, and labelled as such.
     try:
@@ -115,11 +130,14 @@ def probability_weighted_score(backend, prompt: str,
     except Exception as exc:
         return JudgeVerdict(None, "failed",
                             error=parse_note or f"{type(exc).__name__}: {exc}")
-    m = _SCORE_RE.search(raw or "")
+    # Take the LAST number, not the first: a chatty judge writes "1. Read the
+    # article... Score: 4", and the first number is a list marker.
+    nums = _SCORE_RE.findall(raw or "")
+    m = nums[-1] if nums else None
     if not m:
         return JudgeVerdict(None, "failed", raw=raw,
                             error="no numeric score in judge output")
-    val = float(m.group(0))
+    val = float(m)
     if not (lo <= val <= hi):
         return JudgeVerdict(None, "failed", raw=raw,
                             error=f"score {val} outside rubric range [{lo},{hi}]")
@@ -146,6 +164,7 @@ class GEvalJudge:
             return ScorerResult(None, {"mode": v.mode, "raw": v.raw}, error=v.error)
         return ScorerResult(v.score, {
             "mode": v.mode,
+            "coverage": v.coverage,
             "distribution": v.distribution,
             "prompt_version": self.prompt_version,
             "backend": getattr(self.backend, "name", "unknown"),
@@ -215,7 +234,11 @@ class PairwiseJudge:
         first = self._ask(document, a, b)
         second = self._ask(document, b, a)          # swapped presentation
         if first is None or second is None:
-            return PairwiseVerdict(None, first, second, False,
+            # order_2 is documented as "the swapped verdict, translated back
+            # into A/B terms". On the error path there is nothing to translate,
+            # so it stays None rather than carrying a raw verdict under a field
+            # name that promises a translated one.
+            return PairwiseVerdict(None, first, None, False,
                                    error="judge produced no parseable verdict")
         # Translate the swapped verdict back into A/B terms.
         second_in_ab = "B" if second == "A" else "A"

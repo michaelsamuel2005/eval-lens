@@ -12,6 +12,24 @@
     "items_with_published_metrics": 1600,
     "published_metrics_available": 28
   },
+  "redundant_scorer_pairs": [
+    {
+      "a": "heur_novel_bigrams",
+      "b": "heur_source_coverage_2",
+      "spearman": -1.0,
+      "exact": true
+    },
+    {
+      "a": "pub_bart_score_cnn_avg_f",
+      "b": "pub_bart_score_cnn_harm_f",
+      "spearman": 0.994439620703805,
+      "exact": false
+    }
+  ],
+  "constant_scorers": [
+    "det_non_empty",
+    "det_not_refusal"
+  ],
   "provenance": {
     "geval_records": 1600,
     "bartscore_documents": 100,
@@ -35,36 +53,78 @@
   "human_ceiling": {
     "coherence": {
       "observed_variance": 1.0760718504620943,
-      "min_annotator_variance": 0.14736111111111114,
-      "noise_variance_in_mean": 0.04912037037037038,
-      "max_reliability": 0.9543521463280757,
-      "correlation_ceiling": 0.9769094872750882
+      "min_annotator_variance": 0.2210416666666667,
+      "noise_variance_in_mean": 0.07368055555555557,
+      "max_reliability": 0.9315282194921137,
+      "attenuation_ceiling": 0.96515709575805,
+      "tie_rank_ceiling": 0.9947289516743222,
+      "tie_diagnostics": {
+        "rank_ceiling": 0.9947289516743222,
+        "distinct_values": 13,
+        "tie_probability": 0.09575625,
+        "largest_tie_group_fraction": 0.16875,
+        "n": 1600
+      },
+      "correlation_ceiling": 0.96515709575805,
+      "binding_bound": "attenuation"
     },
     "consistency": {
       "observed_variance": 0.8421539503856578,
-      "min_annotator_variance": 0.03347222222222222,
-      "noise_variance_in_mean": 0.011157407407407408,
-      "max_reliability": 0.9867513446890583,
-      "correlation_ceiling": 0.9933535849278736
+      "min_annotator_variance": 0.050208333333333334,
+      "noise_variance_in_mean": 0.01673611111111111,
+      "max_reliability": 0.9801270170335876,
+      "attenuation_ceiling": 0.9900136448724268,
+      "tie_rank_ceiling": 0.6752645755300076,
+      "tie_diagnostics": {
+        "rank_ceiling": 0.6752645755300076,
+        "distinct_values": 12,
+        "tie_probability": 0.67120703125,
+        "largest_tie_group_fraction": 0.81625,
+        "n": 1600
+      },
+      "correlation_ceiling": 0.6752645755300076,
+      "binding_bound": "ties"
     },
     "fluency": {
       "observed_variance": 0.5314041762212495,
-      "min_annotator_variance": 0.050694444444444445,
-      "noise_variance_in_mean": 0.016898148148148148,
-      "max_reliability": 0.9682009496645118,
-      "correlation_ceiling": 0.983972026870943
+      "min_annotator_variance": 0.07604166666666667,
+      "noise_variance_in_mean": 0.025347222222222226,
+      "max_reliability": 0.9523014244967678,
+      "attenuation_ceiling": 0.9758593261821951,
+      "tie_rank_ceiling": 0.7922289332425779,
+      "tie_diagnostics": {
+        "rank_ceiling": 0.7922289332425779,
+        "distinct_values": 13,
+        "tie_probability": 0.531303125,
+        "largest_tie_group_fraction": 0.71875,
+        "n": 1600
+      },
+      "correlation_ceiling": 0.7922289332425779,
+      "binding_bound": "ties"
     },
     "relevance": {
       "observed_variance": 0.6364003543881591,
-      "min_annotator_variance": 0.14680555555555558,
-      "noise_variance_in_mean": 0.04893518518518519,
-      "max_reliability": 0.9231062885999932,
-      "correlation_ceiling": 0.960784205011715
+      "min_annotator_variance": 0.22020833333333337,
+      "noise_variance_in_mean": 0.07340277777777779,
+      "max_reliability": 0.8846594328999897,
+      "attenuation_ceiling": 0.9405633593224806,
+      "tie_rank_ceiling": 0.9897633544958759,
+      "tie_diagnostics": {
+        "rank_ceiling": 0.9897633544958759,
+        "distinct_values": 13,
+        "tie_probability": 0.130034375,
+        "largest_tie_group_fraction": 0.19875,
+        "n": 1600
+      },
+      "correlation_ceiling": 0.9405633593224806,
+      "binding_bound": "attenuation"
     },
     "_method": {
-      "derivation": "min-variance reconstruction of 3-annotator integer triples -> lower bound on annotator variance -> upper bound on the reliability of the annotator mean -> sqrt() attenuation bound on achievable correlation",
-      "generous": true,
-      "caveat": "Attenuation is a Pearson relation; quoting it beside Spearman is an approximation. The bound is loose by construction, so a scorer near it is doing very well and a scorer above it is a bug."
+      "attenuation": "min-variance reconstruction of 3-annotator integer triples, scaled by 3/2 to convert population to sample variance -> lower bound on annotator variance -> upper bound on the reliability of the annotator mean -> sqrt() bound",
+      "ties": "exact maximum Spearman between the tied human mid-ranks and any tie-free scorer; binds wherever the dimension is saturated",
+      "effective": "min(attenuation, ties)",
+      "bounds_correlation_with": "the true score, not the observed annotator mean",
+      "caveat": "Exceeding this is not impossible: a scorer that reproduces part of the annotators' own noise, or that has seen the labels, can go higher. Exceeding it means leakage, noise-correlated error, or a bug \u2014 it does not mean the arithmetic is wrong."
     }
   },
   "annotator_disagreement": {
@@ -106,7 +166,7 @@
   "n_bootstrap": 2000,
   "scorers_evaluated": 44,
   "run": {
-    "run_id": "correlation-1787490961",
+    "run_id": "correlation-1787493686",
     "n_items": 1600,
     "n_scorers": 48,
     "n_scores": 76800,
@@ -148,9 +208,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.42399058435524856,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.43401214736678767,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.4392969664925268,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -186,9 +248,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.4077515130665205,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.41738924473327554,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.42247165239588885,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -224,9 +288,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.3352530003897718,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.34317713642529896,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.34735588834526326,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -262,9 +328,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.317059961882307,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.32455408204365815,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.3285060673291564,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -300,9 +368,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.3066606402549522,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.313908959068794,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.3177313222922492,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -338,9 +408,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.3014070561850086,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.3085311997795506,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.31228807984702084,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -376,9 +448,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.28638692219923295,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.29315604560055747,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.2967257076158157,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -414,9 +488,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.254096886491684,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.2601027933513484,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.26326997709332717,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -452,9 +528,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.24111424579065033,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.24681329123253248,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.2498186532020213,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -490,9 +568,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.24039587010189167,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.2460779358100333,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.24907434360525618,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -528,9 +608,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.23794873822962703,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.24357296282723373,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.24653886841368372,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -566,11 +648,16 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": -0.2202181854478693,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.22542332561650924,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.22816822920926297,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
-        "family": "heuristic"
+        "family": "heuristic",
+        "redundant_with": [
+          "heur_source_coverage_2"
+        ]
       },
       {
         "scorer": "heur_source_coverage_2",
@@ -604,11 +691,16 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.2202181854478693,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.22542332561650924,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.22816822920926297,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
-        "family": "heuristic"
+        "family": "heuristic",
+        "redundant_with": [
+          "heur_novel_bigrams"
+        ]
       },
       {
         "scorer": "heur_entropy",
@@ -642,9 +734,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.21562028237863415,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.2207167451920933,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.22340433834689108,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -680,9 +774,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.21550030679702623,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.22059393383324102,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.22328003155565965,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -718,9 +814,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": -0.21174103048584592,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.2167458021893708,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.21938504251428737,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -756,9 +854,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.19147457850906707,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.19600032654319968,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.19838695622776295,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -794,9 +894,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.1894336841471809,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.19391119301704376,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.19627238402925135,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -832,9 +934,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": -0.18577949450143288,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.19017063189715874,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.19248627536175203,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -870,9 +974,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.1835005745028652,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.18783784669212986,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.19012508462028233,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -908,9 +1014,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.1811330495534428,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.18541436224422447,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.1876720902219322,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -946,9 +1054,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.17868673803037524,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.18291022900063084,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.18513746499478595,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -984,9 +1094,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.1778985398810391,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.18210340077385756,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.18432081229358285,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1022,9 +1134,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.17661451305949658,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.18078902432622568,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.18299043112850005,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1060,9 +1174,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.16883473132815094,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.17282535744338484,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.17492979336751951,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1098,9 +1214,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.16218119673460804,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.1660145579985952,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.16803606112145744,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1136,9 +1254,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.16006644478723056,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.16384982116788208,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.16584496502251977,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1174,9 +1294,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.14833703301062512,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.15184316965165767,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.153692112571704,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1212,9 +1334,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.1450915777252319,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.14852100385465447,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.1503294938854225,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1250,9 +1374,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.14078252886361745,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.14411010507872615,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.14586488508696563,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1288,9 +1414,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.13345533745591606,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.1366097260741786,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.13827317650407792,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1326,9 +1454,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.1305592604833443,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.1336451965959668,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.135272548953081,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1364,9 +1494,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.13000144954225584,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.13307420107554827,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.13469460061333394,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1402,9 +1534,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.11432133769686097,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.11702346961102773,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.11844842482049116,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1440,9 +1574,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.08922522665251426,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.09133417969088604,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.09244632510569206,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -1478,9 +1614,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.07546593137334348,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.07724966576365433,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.07819030881607032,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -1516,9 +1654,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": -0.07152066606315362,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.07321114903147019,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.07410261643155629,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -1554,9 +1694,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.06972005857676915,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.0713679818702965,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.0722370056472619,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -1592,9 +1734,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.06429509212534597,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.06581478935646891,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.066616193786409,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1630,9 +1774,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": 0.028264329287468457,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.028932393077998123,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.02928469304291774,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -1668,9 +1814,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": -0.02535417716620637,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.025953455766846167,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.02626948221967201,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1706,9 +1854,11 @@
         "ceiling_check": {
           "dimension": "coherence",
           "observed": -0.010298636894045858,
-          "ceiling": 0.9769094872750882,
-          "fraction_of_ceiling": 0.010542058428332023,
-          "exceeds_ceiling": false
+          "ceiling": 0.96515709575805,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.010670425508250697,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1790,11 +1940,16 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": -0.39076117507019464,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.3933757133403484,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.5786786235061873,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
-        "family": "heuristic"
+        "family": "heuristic",
+        "redundant_with": [
+          "heur_source_coverage_2"
+        ]
       },
       {
         "scorer": "heur_source_coverage_2",
@@ -1828,11 +1983,16 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.39076117507019464,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.3933757133403484,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.5786786235061873,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
-        "family": "heuristic"
+        "family": "heuristic",
+        "redundant_with": [
+          "heur_novel_bigrams"
+        ]
       },
       {
         "scorer": "pub_bart_score_para_src_hypo",
@@ -1866,9 +2026,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.37904498221842986,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.38158112878401895,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.561328101538455,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1904,9 +2066,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.3339252979603597,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.33615955388594654,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.494510315009884,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -1942,9 +2106,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.3335596688331415,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.33579147837611206,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.49396885446172595,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -1980,9 +2146,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.3227562015856657,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.3249157263665593,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.4779699887741601,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2018,9 +2186,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.26873971383490525,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.2705378204825406,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.39797691686103104,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2056,9 +2226,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.20567795954980247,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.20705412722171485,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.3045887004932373,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -2094,9 +2266,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.1962210452671608,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.19753393780866882,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.2905839464674259,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -2132,9 +2306,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.16792603772954362,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.16904961161612614,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.24868184088842563,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2170,9 +2346,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.15775579948264143,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.15881132546986873,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.23362072467494782,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2208,9 +2386,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.14989634178273958,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.1508992810386076,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.22198164573506263,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2246,9 +2426,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.14101859189866398,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.14196213114678918,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.20883457685897422,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2284,9 +2466,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.13930798048996507,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.1402400742330638,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.20630133067564485,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2322,9 +2506,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.13704254047220096,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.13795947641559222,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.20294643823813474,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2360,9 +2546,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.1338770130997209,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.13477276886199746,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.19825860551716684,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -2398,9 +2586,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.12907392965505302,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.12993754853607836,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.19114571433536895,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2436,9 +2626,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.12303492632738697,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.12385813892876865,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.18220254813577066,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2474,9 +2666,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": -0.11983007060722355,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.12063183988602033,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.17745647402452625,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -2512,9 +2706,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.11748833527964053,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.1182744362755496,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.17398859578473408,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2550,9 +2746,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.10924207302953091,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.10997299922913438,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.16177669759114496,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2588,9 +2786,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.10715757943716284,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.10787455852886808,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.15868976889992498,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2626,9 +2826,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.10705551323036187,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.10777180940876663,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.1585386189499652,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -2664,9 +2866,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.10593539108687651,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.10664419265630211,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.1568798289229507,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2702,9 +2906,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": -0.1030027355661743,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.10369191507337563,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.1525368563652678,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -2740,9 +2946,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.1010859941733023,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.1017623489833603,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.14969835207771862,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2778,9 +2986,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.09872184602166799,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.09938238258719938,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.14619728266388374,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -2816,9 +3026,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.09477303169491852,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.0954071471960308,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.14034947949184542,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -2854,9 +3066,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": -0.08959135842937149,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.09019080394809934,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.1326759342574016,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2892,9 +3106,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.07780004378171039,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.07832059496454062,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.11521416434535457,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -2930,9 +3146,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.07132639456024577,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.07180363129753511,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.10562733059743654,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -2968,9 +3186,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.06913889395490357,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.06960149437616785,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.10238785871543346,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3006,9 +3226,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.05346992329278136,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.05382768442584697,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.07918366404873736,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3044,9 +3266,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.05178204350578381,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.05212851122850042,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.0766840811472165,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3082,9 +3306,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": -0.048888752024585175,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.04921586106535764,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.07239940283586317,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3120,9 +3346,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.045822075380019915,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.04612866563857723,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.06785795825888642,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3158,9 +3386,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.04060899290407834,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.04088070302482164,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.06013789909267016,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3196,9 +3426,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.039264186923961754,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.039526899101907084,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.058146374542369164,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3234,9 +3466,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": -0.03868993695707566,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.038948806894259,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.05729596717954346,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3272,9 +3506,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.024346278554922107,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.024509176716455767,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.03605442879305935,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3310,9 +3546,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.007770296008142343,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.007822286168833363,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.011507039299438334,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -3348,9 +3586,11 @@
         "ceiling_check": {
           "dimension": "consistency",
           "observed": 0.006741547526841983,
-          "ceiling": 0.9933535849278736,
-          "fraction_of_ceiling": 0.006786654449262877,
-          "exceeds_ceiling": false
+          "ceiling": 0.6752645755300076,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.009983564622134395,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -3432,9 +3672,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.3459132251956026,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.3515478242766878,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.4366329108680572,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3470,11 +3712,16 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": -0.2959500421659939,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.30077078827852743,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.3735663136597095,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
-        "family": "heuristic"
+        "family": "heuristic",
+        "redundant_with": [
+          "heur_source_coverage_2"
+        ]
       },
       {
         "scorer": "heur_source_coverage_2",
@@ -3508,11 +3755,16 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.2959500421659939,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.30077078827852743,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.3735663136597095,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
-        "family": "heuristic"
+        "family": "heuristic",
+        "redundant_with": [
+          "heur_novel_bigrams"
+        ]
       },
       {
         "scorer": "pub_bart_score_cnn_src_hypo",
@@ -3546,9 +3798,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.2845300154794799,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.28916474016471067,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.3591512548208811,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3584,9 +3838,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.26933778138463343,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.27372503895373396,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.3399746841891258,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -3622,9 +3878,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.23647188969904373,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.24032379299544782,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.2984893378371941,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3660,9 +3918,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.18710421294687532,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.1901519635084258,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.2361744252145164,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3698,9 +3958,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.15023610757249442,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.1526833115878804,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.18963723902077256,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3736,9 +3998,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.1423199443037007,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.1446382015109534,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.17964497171441074,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -3774,9 +4038,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.13895445494834882,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.14121789151895675,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.17539684441921463,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3812,9 +4078,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.13576439941258803,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.13797587299744932,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.1713701604622125,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3850,9 +4118,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.13376908895657763,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.13594806082238625,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.16885155709860697,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3888,9 +4158,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.12511603514201014,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.12715405695005622,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.15792914130251795,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -3926,9 +4198,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.12442119925124298,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.12644790284019117,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.15705207678036875,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -3964,9 +4238,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.12034165522163559,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.12230190689904594,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.1519026258345293,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4002,9 +4278,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.11888477160660609,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.12082129202865939,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.15006365788738993,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4040,9 +4318,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.11607365195563593,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.11796438189889728,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.14651529006968816,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -4078,9 +4358,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.10637717375571495,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.10810995724542818,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.13427579995130348,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -4116,9 +4398,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": -0.09983091068555694,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.10145706174495821,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.12601270478338997,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -4154,9 +4438,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.09975246552544895,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.10137733878742917,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.125913686486006,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4192,9 +4478,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.09639291737794892,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.09796306677993778,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.12167305854813272,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4230,9 +4518,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.07986747767097373,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.08116844329909907,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.10081363393795485,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4268,9 +4558,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.07985613765400823,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.08115691856398892,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.10079931987229825,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4306,9 +4598,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.07938471407712303,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.08067781594317118,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.10020426008957146,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4344,9 +4638,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": -0.0730581705319984,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.07424821899086431,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.09221850839626962,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -4382,9 +4678,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.0719428326713292,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.07311471333195244,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.09081066047016051,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -4420,9 +4718,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.06781060002043515,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.06891517052174201,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.08559470271161097,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4458,9 +4758,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.06578572442307055,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.06685731161715125,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.08303878041137785,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4496,9 +4798,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.06408647880247909,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.06513038689349308,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.08089388826052382,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4534,9 +4838,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.0624001668594668,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.063416606524782,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.07876532179159894,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4572,9 +4878,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.06233376215034804,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.06334912014579423,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.07868150169070087,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4610,9 +4918,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.050249731271659326,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.05106825183989711,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.06342829599265977,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4648,9 +4958,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.04637459715686713,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.047129995457634674,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.05853686379145077,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4686,9 +4998,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.03834613247850428,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.03897075468745387,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.04840284275096378,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -4724,9 +5038,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.020024271377472164,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.020350447808104744,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.025275864762365093,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4762,9 +5078,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.01931246294905334,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.01962704469401176,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.02437737646112948,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4800,9 +5118,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.016747586596408702,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.017020388932870854,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.021139832053168203,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -4838,9 +5158,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.01439626268276588,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.01463076417786629,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.018171846645189102,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4876,9 +5198,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": -0.0087048516330582,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.00884664542826472,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.010987798182817443,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -4914,9 +5238,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": 0.008170170458666332,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.008303254803541204,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.010312890776692514,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -4952,9 +5278,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": -0.007245820318003856,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 0.007363847873852426,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.00914611927684445,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -4990,9 +5318,11 @@
         "ceiling_check": {
           "dimension": "fluency",
           "observed": -7.976194798726928e-05,
-          "ceiling": 0.983972026870943,
-          "fraction_of_ceiling": 8.106119463671582e-05,
-          "exceeds_ceiling": false
+          "ceiling": 0.7922289332425779,
+          "binding_bound": "ties",
+          "fraction_of_ceiling": 0.00010068042789197958,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5074,9 +5404,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.43642195640643255,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.45423514888144023,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.46400059292209933,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5112,9 +5444,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.39833991084840054,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.4145987296320546,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.42351204403214066,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5150,9 +5484,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.3940302105728886,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.41011312271529704,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.41893000260686514,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5188,9 +5524,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.3629049625142266,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.3777174527029216,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.38583786931232283,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5226,9 +5564,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.3620778487198288,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.3768565790644049,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.38495848804980626,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5264,9 +5604,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.333721368346061,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.34734268798891405,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.35481008805876907,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5302,9 +5644,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.32320005131451623,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.3363919282067875,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.34362390168731227,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5340,9 +5684,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.3186392384033563,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.33164495912947595,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.33877487916697374,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -5378,9 +5724,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.3017555574760839,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.31407214638005476,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.32082427460649604,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5416,9 +5764,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.2938266593376829,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.30581961881242653,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.3123943288087856,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5454,9 +5804,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.2861451328020795,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.2978245596768428,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.3042273866677089,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5492,9 +5844,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.2838749678296058,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.2954617346422181,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.3018137640765535,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5530,9 +5884,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.28029636076633907,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.29173706156308155,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.2980090155417557,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5568,9 +5924,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.27896059331550016,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.29034677283448757,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.2965888374776207,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5606,9 +5964,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.27403246979725004,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.28521750083715075,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.2913492930392747,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5644,9 +6004,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.2731964168925703,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.2843473232256552,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.2904604077808887,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5682,9 +6044,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.27001055394197643,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.2810314246773906,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.28707322187893236,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5720,9 +6084,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.26195860229416695,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.2726508209936412,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.27851244650106777,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5758,9 +6124,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.2490343690394337,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.25919906649214447,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.26477149739154365,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -5796,9 +6164,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.2461495792077784,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.2561965297970079,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.2617044102005932,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5834,9 +6204,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.2447393723442739,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.25472876330360755,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.26020508870403786,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5872,9 +6244,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.24398443119463253,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.25394300814058196,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.25940244086308306,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5910,9 +6284,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.2350526768073162,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.2446466912978135,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.24990626572635422,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -5948,9 +6324,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.23385071693895235,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.24339567170143162,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.24862835089323795,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -5986,9 +6364,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.2338448769367526,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.24338959333110735,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.24862214184613668,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -6024,11 +6404,16 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": -0.19090218169518156,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.1986941299611122,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.20296578619934208,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
-        "family": "heuristic"
+        "family": "heuristic",
+        "redundant_with": [
+          "heur_source_coverage_2"
+        ]
       },
       {
         "scorer": "heur_source_coverage_2",
@@ -6062,11 +6447,16 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.19090218169518156,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.1986941299611122,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.20296578619934208,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
-        "family": "heuristic"
+        "family": "heuristic",
+        "redundant_with": [
+          "heur_novel_bigrams"
+        ]
       },
       {
         "scorer": "pub_bart_score_harm_f",
@@ -6100,9 +6490,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.19062638186539443,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.19840707296293458,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.20267255786224656,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -6138,9 +6530,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.18162037345137003,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.18903347130811282,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.1930974363940748,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -6176,9 +6570,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.18012110317794947,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.1874730061530864,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.19150342333949386,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -6214,9 +6610,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.14961254296970455,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.15571919499642514,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.1590669480017545,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -6252,9 +6650,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.14745713115884213,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.15347580693944085,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.1567753301224284,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -6290,9 +6690,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.1412316933721227,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.146996268918056,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.15015649075874765,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -6328,9 +6730,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": -0.13564381920033766,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.14118031759138228,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.14421550431014712,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -6366,9 +6770,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.1225931908350606,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.12759700898035245,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.13034017285488197,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -6404,9 +6810,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.08310634223526388,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.08649844762409531,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.08835804777163356,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -6442,9 +6850,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": -0.0768806994746171,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.08001869626247622,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.08173899048119082,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -6480,9 +6890,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.05638384805932374,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.058685236253062927,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.05994688980861313,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -6518,9 +6930,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.03552918903755117,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.036979364202930416,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.03777437073792035,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "deterministic"
       },
@@ -6556,9 +6970,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": -0.01994344721127848,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.02075746781352979,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.021203725420097606,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -6594,9 +7010,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.012287768306706772,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.01278931131737011,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.013064264288966206,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "heuristic"
       },
@@ -6632,9 +7050,11 @@
         "ceiling_check": {
           "dimension": "relevance",
           "observed": 0.009641799470069129,
-          "ceiling": 0.960784205011715,
-          "fraction_of_ceiling": 0.010035343441092024,
-          "exceeds_ceiling": false
+          "ceiling": 0.9405633593224806,
+          "binding_bound": "attenuation",
+          "fraction_of_ceiling": 0.010251089811763921,
+          "exceeds_ceiling": false,
+          "interpretation": "above the bound implies label leakage, error correlated with annotator noise, or a bug \u2014 not impossibility"
         },
         "family": "model"
       },
@@ -6810,5 +7230,5 @@
       }
     }
   },
-  "elapsed_seconds": 389.5
+  "elapsed_seconds": 393.8
 }

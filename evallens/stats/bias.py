@@ -18,9 +18,17 @@ three-stage treatment:
   2. **Stratified** — does it still track length *within* a band of equal human
      quality? This holds quality roughly fixed and is much harder to explain
      away.
-  3. **Controlled** — perturb the text in a way that should not change quality
-     (truncate, duplicate a sentence, pad with neutral filler) and measure the
-     score's response. This is causal, and it is the one that settles it.
+  3. **Controlled** — perturb the text and measure the score's response. This
+     is causal, and it is the one that settles it.
+
+     One honest caveat on the padding intervention, because it is easy to
+     overclaim: filler does not leave *every* dimension unchanged. SummEval's
+     relevance rubric explicitly penalises "redundancies and excess
+     information", so a relevance scorer that drops under padding may be
+     correct rather than biased. The intervention is clean for fluency and
+     coherence, arguable for relevance, and the direction of the response is
+     what distinguishes the two readings: a scorer that *rises* with content-
+     free padding has no defence on any dimension.
 
 A fourth measurement, score compression, asks a different question: how many
 distinct values does the scorer actually emit? A judge that answers "4" to
@@ -85,6 +93,7 @@ def _partial_spearman(x, y, z) -> float | None:
 
 
 def stratified(values, lengths, human, n_bands: int = 4) -> dict:
+    """`human` must be the dimension the caller is actually reasoning about."""
     """Length-vs-score correlation *within* bands of equal human quality."""
     v, l, h = (np.asarray(a, dtype=float) for a in (values, lengths, human))
     m = np.isfinite(v) & np.isfinite(l) & np.isfinite(h)
@@ -149,6 +158,56 @@ class _Shim:
         self.human, self.published = base.human, base.published
 
 
+def sensitivity_floor(scorer_factory, items, strengths=(0.05, 0.1, 0.2, 0.4, 0.9),
+                      doses=(0, 1, 2, 4), null_factory=None, n_null: int = 8) -> dict:
+    """Smallest planted bias this detector still catches.
+
+    Showing that the detector fires on a blatant bias proves only that it is
+    not dead. What licenses a *null* result is knowing where it stops working,
+    and that needs two things a single run cannot give:
+
+      * a **null distribution**, not one null point. `null_factory(i)` returns
+        an unbiased scorer with a different seed each time; the spread of their
+        slopes is the noise floor. Taking 3x one noisy null instead — as an
+        earlier version did — set the threshold at 0.52 when the true null SD
+        was an order of magnitude smaller, and declared a detector blind to
+        biases it comfortably sees.
+      * a **monotone sweep**, so the reader can see the response curve rather
+        than trusting one pass/fail flag.
+    """
+    nulls = []
+    if null_factory is not None:
+        for i in range(n_null):
+            dr = dose_response(null_factory(i), items, doses=doses)
+            v = dr["score_change_per_100_words"]
+            if v is not None:
+                nulls.append(v)
+    null_sd = float(np.std(nulls, ddof=1)) if len(nulls) > 1 else None
+    null_mean = float(np.mean(nulls)) if nulls else None
+    threshold = (3 * null_sd) if null_sd else 0.05
+
+    rows = []
+    for st in strengths:
+        dr = dose_response(scorer_factory(st), items, doses=doses)
+        rows.append({"strength": st,
+                     "slope_per_100_words": dr["score_change_per_100_words"],
+                     "linear_fit_r2": dr["linear_fit_r2"],
+                     "detected": bool(abs(dr["score_change_per_100_words"] or 0.0)
+                                      > threshold)})
+    detected = [r["strength"] for r in rows if r["detected"]]
+    return {"sweep": rows,
+            "null_slopes": nulls,
+            "null_mean": null_mean,
+            "null_sd": null_sd,
+            "n_null_draws": len(nulls),
+            "detection_threshold": threshold,
+            "smallest_detected_strength": min(detected) if detected else None,
+            "note": ("threshold is 3 standard deviations of the slope measured "
+                     "across independently seeded unbiased judges; a planted "
+                     "strength below the smallest detected value is outside "
+                     "this detector's demonstrated range on this sample size")}
+
+
 def dose_response(scorer, items, doses=(0, 1, 2, 4, 8),
                   mode: str = "pad") -> dict:
     """Score the same outputs at increasing perturbation strength.
@@ -193,14 +252,23 @@ def dose_response(scorer, items, doses=(0, 1, 2, 4, 8),
         rows.append(row)
 
     scored = [r for r in rows if r.get("n")]
-    slope = None
+    slope = r2 = None
     if len(scored) >= 3:
         x = np.array([r["mean_words"] for r in scored])
         y = np.array([r["mean_score"] for r in scored])
         if np.std(x) > 0:
-            slope = float(np.polyfit(x, y, 1)[0] * 100)      # per 100 words
+            coef = np.polyfit(x, y, 1)
+            slope = float(coef[0] * 100)                     # per 100 words
+            pred = np.polyval(coef, x)
+            ss_res = float(np.sum((y - pred) ** 2))
+            ss_tot = float(np.sum((y - y.mean()) ** 2))
+            r2 = float(1 - ss_res / ss_tot) if ss_tot > 0 else None
     return {"mode": mode, "doses": rows,
             "score_change_per_100_words": slope,
+            # A low r2 means the response is not linear in length — often
+            # saturation — so the single slope figure is a summary of a curve
+            # that is not a line, and the per-dose table is the honest form.
+            "linear_fit_r2": r2,
             "controlled": True}
 
 

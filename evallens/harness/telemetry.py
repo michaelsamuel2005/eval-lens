@@ -49,9 +49,15 @@ class Record:
 class TelemetryWriter:
     """Append-only JSONL. Buffered, flushed on close, safe to use as a context manager."""
 
-    def __init__(self, path: str | Path, run_id: str, buffer: int = 512) -> None:
+    def __init__(self, path: str | Path, run_id: str, buffer: int = 512,
+                 truncate: bool = True) -> None:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        # Default to a fresh file per run. Appending across runs silently mixes
+        # records from different code versions into one file that later looks
+        # like a single coherent evaluation.
+        if truncate and self.path.exists():
+            self.path.unlink()
         self.run_id = run_id
         self._buf: list[str] = []
         self._buffer = buffer

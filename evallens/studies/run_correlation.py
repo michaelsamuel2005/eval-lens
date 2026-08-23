@@ -43,6 +43,27 @@ def build_registry(include_mock_judge: bool = True) -> Registry:
     return reg
 
 
+def _find_redundant(values: dict[str, list], threshold: float = 0.99) -> list[dict]:
+    """Pairs of scorers whose rank orderings are (near-)identical."""
+    import numpy as np
+    from scipy import stats
+    names = sorted(values)
+    arrs = {n: np.array([np.nan if v is None else float(v) for v in values[n]])
+            for n in names}
+    out = []
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            x, y = arrs[a], arrs[b]
+            m = np.isfinite(x) & np.isfinite(y)
+            if m.sum() < 10 or np.std(x[m]) == 0 or np.std(y[m]) == 0:
+                continue
+            rho = float(stats.spearmanr(x[m], y[m]).statistic)
+            if abs(rho) > threshold:
+                out.append({"a": a, "b": b, "spearman": rho,
+                            "exact": abs(abs(rho) - 1.0) < 1e-9})
+    return sorted(out, key=lambda r: -abs(r["spearman"]))
+
+
 def collect(items, reg: Registry, names: list[str]) -> dict[str, list]:
     return {n: [reg.get(n)(it).value for it in items] for n in names}
 
@@ -77,6 +98,23 @@ def main() -> None:
     ceilings = agreement.ceiling(items)
     disagree = agreement.disagreement(items)
 
+    # Find scorers that are the same signal wearing two names. Two of them sit
+    # at #1 and #2 in the consistency table with |rho| = 1.000000 between them,
+    # and a results table that presents those as two pieces of evidence is
+    # double-counting. Detected here so the JSON carries the warning, not just
+    # the prose.
+    redundant = _find_redundant(values)
+    if redundant:
+        print(f"  redundant scorer pairs (|rho| > 0.99): {len(redundant)}")
+        for r in redundant[:3]:
+            print(f"    {r['a']} <-> {r['b']}  rho={r['spearman']:+.6f}"
+                  f"{'  (EXACT)' if r['exact'] else ''}")
+
+    constant = [n for n, v in values.items()
+                if len({x for x in v if x is not None}) <= 1]
+    if constant:
+        print(f"  constant scorers (no discriminating power): {constant}")
+
     results: dict[str, list[dict]] = {}
     for dim in DIMENSIONS:
         rows = correlation.compare(items, values, dim, n_boot=N_BOOT)
@@ -85,6 +123,11 @@ def main() -> None:
             if rho is not None:
                 r["ceiling_check"] = agreement.check_ceiling(rho, dim, ceilings)
             r["family"] = reg.get(r["scorer"]).family
+            twins = [p["b"] if p["a"] == r["scorer"] else p["a"]
+                     for p in redundant
+                     if r["scorer"] in (p["a"], p["b"]) and p["exact"]]
+            if twins:
+                r["redundant_with"] = twins
         results[dim] = rows
         best = rows[0]
         print(f"  {dim:12} best: {best['scorer']:26} "
@@ -100,6 +143,8 @@ def main() -> None:
 
     payload = {
         "corpus": summary(),
+        "redundant_scorer_pairs": redundant,
+        "constant_scorers": constant,
         "provenance": prov,
         "annotation_structure": struct,
         "human_ceiling": ceilings,

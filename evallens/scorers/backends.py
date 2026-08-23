@@ -203,11 +203,20 @@ class HFLocalBackend:
         with self.torch.no_grad():
             logits = self.model(**enc).logits[0, -1]
         logprobs = self.torch.log_softmax(logits.float(), dim=-1)
+        # Tokenisers disagree about whether "4" and " 4" are the same token,
+        # and chat templates routinely put a space before the answer. Summing
+        # the variants keeps the two backends' notion of a score token aligned;
+        # without it the HF path silently loses most of its probability mass.
+        import math as _math
         out: dict[str, float] = {}
         for c in candidates:
-            ids = self.tok.encode(c, add_special_tokens=False)
-            if len(ids) == 1:
-                out[c] = float(logprobs[ids[0]])
+            total = 0.0
+            for variant in (c, f" {c}"):
+                ids = self.tok.encode(variant, add_special_tokens=False)
+                if len(ids) == 1:
+                    total += float(self.torch.exp(logprobs[ids[0]]))
+            if total > 0:
+                out[c] = _math.log(total)
         return out or None
 
 

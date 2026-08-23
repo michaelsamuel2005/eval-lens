@@ -27,25 +27,51 @@ annotator scores that produced it. From that:
   the smallest variance gives a **lower bound on the annotator variance** for
   that cell.
 
-A lower bound on annotator noise is an upper bound on how reliable the
-three-annotator mean can be, which by the classical attenuation relation is an
-upper bound on the correlation *any* automatic scorer can achieve against it:
+Two bounds, and the smaller one is what binds
+----------------------------------------------
+**1. Attenuation.** A lower bound on annotator noise is an upper bound on the
+reliability of the three-annotator mean, which by the classical attenuation
+relation bounds the correlation an automatic scorer can achieve with the
+*true* score:
 
     reliability  rho_xx = var_true / (var_true + var_err / 3)
-    ceiling      max corr = sqrt(rho_xx)
+    bound        sqrt(rho_xx)
 
-Substituting the minimum admissible var_err yields a ceiling that cannot be
-exceeded and is deliberately generous — the true ceiling is lower. A scorer
-that appears to beat it is not brilliant; it is a bug, and `check_ceiling`
-says so.
+**2. Ties.** This one turned out to matter far more, and missing it was the
+most serious error in an earlier version of this analysis. Where a dimension
+is saturated — 81.6% of SummEval consistency cells are exactly 5.0 — the
+attenuation bound goes *up*, because unanimous cells are consistent with zero
+annotator variance. That is precisely backwards as a description of how well a
+scorer can do: a target with massive ties is *harder* to rank against, not
+easier. Spearman between a heavily-tied target and any tie-free scorer has a
+hard ceiling below 1, computed exactly by `rank_bound()`: rank the items by
+the target, breaking ties in any fixed order, and correlate that oracle
+ordering back against the tied mid-ranks.
+
+`ceiling()` reports both and takes the minimum. On consistency the tie bound
+is 0.68 against an attenuation bound of 0.99 — so the honest denominator is
+the tie bound, and the earlier version overstated how much headroom automatic
+metrics were leaving on the table.
+
+What the bound does and does not license
+-----------------------------------------
+It bounds correlation with the **true** score, under classical measurement
+error. It is *not* a bound on correlation with the observed annotator mean,
+which is what this study actually computes — a scorer that partly reproduces
+the annotators' own noise can legitimately exceed it, and a scorer that simply
+*is* the human mean reaches 1.0. So exceeding it means one of: label leakage,
+noise-correlated error, or a bug. It does not mean "impossible", and
+`check_ceiling` says exactly that rather than crying foul.
 
 Honest limitations, in order of how much they matter:
-1. Attenuation is a Pearson result. Applying it to Spearman is an
-   approximation, good for ranks that are close to linearly related and
-   quoted here as a guide, not a theorem.
-2. The bound uses minimum-variance reconstruction, so it is loose.
-3. It assumes classical measurement error: annotator noise independent of the
-   true score. Real annotators are likelier to disagree on middling outputs.
+1. The bound is on correlation with the true score, not the observed mean
+   (above). This is the one that most changes how the number should be read.
+2. Attenuation is a Pearson result. Applying it to Spearman is an
+   approximation, quoted as a guide, not a theorem.
+3. Minimum-variance reconstruction makes the attenuation bound loose, even
+   after the ddof correction below.
+4. It assumes annotator noise independent of the true score. Real annotators
+   are likelier to disagree on middling outputs.
 """
 
 from __future__ import annotations
@@ -55,6 +81,7 @@ from functools import lru_cache
 from itertools import combinations_with_replacement
 
 import numpy as np
+from scipy import stats
 
 from ..data.summeval import DIMENSIONS
 
@@ -88,6 +115,15 @@ def _triples(total: int) -> tuple[tuple[int, int, int], ...]:
     """All non-decreasing integer triples on the scale summing to `total`."""
     return tuple(t for t in combinations_with_replacement(
         range(SCALE_LO, SCALE_HI + 1), N_ANNOTATORS) if sum(t) == total)
+
+
+# A triple's population variance (ddof=0) understates its sample variance
+# (ddof=1) by exactly (n-1)/n = 2/3 for n=3. The attenuation relation is stated
+# in terms of the error variance sigma^2_e, which the sample variance estimates,
+# so the reconstruction's population variance must be scaled up by 3/2 before
+# it is used as a lower bound on sigma^2_e. Omitting this understated annotator
+# noise by a third and inflated every ceiling.
+DDOF_CORRECTION = N_ANNOTATORS / (N_ANNOTATORS - 1)      # 3/2
 
 
 def cell_bounds(mean_score: float) -> dict:
@@ -135,34 +171,80 @@ def disagreement(items, dimensions=DIMENSIONS) -> dict:
     return out
 
 
+def rank_bound(values) -> dict:
+    """Highest Spearman a *tie-free* scorer can reach against a tied target.
+
+    Spearman is Pearson over ranks. The target's ties become shared mid-ranks;
+    a continuous scorer has none. The best such scorer orders the items exactly
+    as the target does, so the bound is obtained by correlating the target's
+    mid-ranks against 1..n laid out in target order. Ties inside a group are
+    interchangeable and do not affect the result.
+
+    This is the bound that actually binds on a saturated dimension, and it
+    moves in the right direction: more ties, lower ceiling.
+    """
+    v = np.asarray(values, dtype=float)
+    n = v.size
+    if n < 3:
+        return {"rank_ceiling": None, "n": int(n)}
+    mid = stats.rankdata(v, method="average")
+    order = np.argsort(mid, kind="stable")
+    oracle = np.empty(n, dtype=float)
+    oracle[order] = np.arange(1, n + 1, dtype=float)
+    _, counts = np.unique(v, return_counts=True)
+    p = counts / counts.sum()
+    return {
+        "rank_ceiling": float(stats.pearsonr(mid, oracle).statistic),
+        "distinct_values": int(len(counts)),
+        "tie_probability": float(np.sum(p ** 2)),
+        "largest_tie_group_fraction": float(counts.max() / counts.sum()),
+        "n": int(n),
+    }
+
+
 def ceiling(items, dimensions=DIMENSIONS) -> dict:
-    """Upper bound on the correlation any automatic scorer can reach."""
+    """Upper bound on the correlation a tie-free automatic scorer can reach.
+
+    Two independent bounds; the effective ceiling is whichever is tighter.
+    """
     out: dict[str, dict] = {}
     for d in dimensions:
         obs = np.array([it.human[d] for it in items], dtype=float)
         var_obs = float(np.var(obs, ddof=1))
-        var_err_min = float(np.mean([cell_bounds(v)["min_variance"] for v in obs]))
+        var_err_min = DDOF_CORRECTION * float(
+            np.mean([cell_bounds(v)["min_variance"] for v in obs]))
         # Var(mean of n) = var_err / n, so the observed variance carries at most
         # this much noise; anything left is true-score variance.
         noise_in_obs = var_err_min / N_ANNOTATORS
         var_true_max = max(var_obs - noise_in_obs, 0.0)
         rho_xx_max = var_true_max / var_obs if var_obs > 0 else 0.0
+        atten = math.sqrt(rho_xx_max)
+        rb = rank_bound(obs)
+        eff = min(atten, rb["rank_ceiling"]) if rb["rank_ceiling"] is not None else atten
         out[d] = {
             "observed_variance": var_obs,
             "min_annotator_variance": var_err_min,
             "noise_variance_in_mean": noise_in_obs,
             "max_reliability": rho_xx_max,
-            "correlation_ceiling": math.sqrt(rho_xx_max),
+            "attenuation_ceiling": atten,
+            "tie_rank_ceiling": rb["rank_ceiling"],
+            "tie_diagnostics": rb,
+            "correlation_ceiling": eff,
+            "binding_bound": "ties" if eff < atten - 1e-12 else "attenuation",
         }
     out["_method"] = {
-        "derivation": ("min-variance reconstruction of 3-annotator integer triples "
-                       "-> lower bound on annotator variance -> upper bound on the "
-                       "reliability of the annotator mean -> sqrt() attenuation "
-                       "bound on achievable correlation"),
-        "generous": True,
-        "caveat": ("Attenuation is a Pearson relation; quoting it beside Spearman "
-                   "is an approximation. The bound is loose by construction, so a "
-                   "scorer near it is doing very well and a scorer above it is a bug."),
+        "attenuation": ("min-variance reconstruction of 3-annotator integer triples, "
+                        "scaled by 3/2 to convert population to sample variance "
+                        "-> lower bound on annotator variance -> upper bound on the "
+                        "reliability of the annotator mean -> sqrt() bound"),
+        "ties": ("exact maximum Spearman between the tied human mid-ranks and any "
+                 "tie-free scorer; binds wherever the dimension is saturated"),
+        "effective": "min(attenuation, ties)",
+        "bounds_correlation_with": "the true score, not the observed annotator mean",
+        "caveat": ("Exceeding this is not impossible: a scorer that reproduces part "
+                   "of the annotators' own noise, or that has seen the labels, can "
+                   "go higher. Exceeding it means leakage, noise-correlated error, "
+                   "or a bug — it does not mean the arithmetic is wrong."),
     }
     return out
 
@@ -174,6 +256,9 @@ def check_ceiling(observed_correlation: float, dimension: str,
         "dimension": dimension,
         "observed": observed_correlation,
         "ceiling": c,
+        "binding_bound": ceilings[dimension].get("binding_bound"),
         "fraction_of_ceiling": (abs(observed_correlation) / c) if c > 0 else None,
         "exceeds_ceiling": abs(observed_correlation) > c + 1e-9,
+        "interpretation": ("above the bound implies label leakage, error correlated "
+                           "with annotator noise, or a bug — not impossibility"),
     }
