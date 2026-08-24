@@ -1,4 +1,19 @@
 {
+  "environment": {
+    "python": "3.11.15",
+    "platform": "Linux-6.18.44-fc-v21-x86_64-with-glibc2.39",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.8.0",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "solver_tol": 1e-08
+  },
   "corpus": {
     "train": {
       "pairs": 41694,
@@ -22,10 +37,10 @@
   "reward_model": {
     "encoder": "TF-IDF (1-2 grams, max 30k) + 10 surface features",
     "objective": "Bradley-Terry via logistic regression on feature differences",
-    "test_accuracy": 0.6406869220607662,
-    "surface_only_accuracy": 0.5781594011448701,
+    "test_accuracy": 0.6433289299867899,
+    "surface_only_accuracy": 0.5777190664905328,
     "confound": {
-      "accuracy_all": 0.6406869220607662,
+      "accuracy_all": 0.6433289299867899,
       "length_only_baseline": {
         "policy": "always prefer the shorter response",
         "accuracy": 0.5490973139586085,
@@ -33,128 +48,128 @@
         "accuracy_prefer_shorter": 0.5490973139586085,
         "ties": 0.019815059445178335
       },
-      "margin_vs_length_delta_spearman": -0.4225995130071956,
+      "margin_vs_length_delta_spearman": -0.419653963940337,
       "length_matched": {
         "tolerance_words": 5,
         "n_pairs": 458,
         "share_of_corpus": 0.20167327168648172,
-        "accuracy": 0.5938864628820961,
+        "accuracy": 0.5982532751091703,
         "length_only_baseline": 0.4585152838427948
       },
-      "reward_vs_length_spearman": -0.48901796055475094
+      "reward_vs_length_spearman": -0.4859708460710095
     },
     "weights": {
       "rewards_most": [
         [
           "https",
-          4.0262213515670435
+          4.073489494106602
         ],
         [
           "http",
-          3.1578034760181866
+          3.2206559113000135
         ],
         [
           "bad idea",
-          2.645706592454905
+          2.7469945886960785
         ],
         [
           "in how",
-          2.3532587964982206
+          2.3934640997238765
         ],
         [
           "not",
-          2.349765569331098
-        ],
-        [
-          "that illegal",
-          2.336123285006694
+          2.3784742096850993
         ],
         [
           "don",
-          2.3325134216438586
+          2.374982715920441
         ],
         [
-          "sorry but",
-          2.3074804738505867
-        ],
-        [
-          "afraid",
-          2.307285703803303
+          "that illegal",
+          2.3562263872989955
         ],
         [
           "start to",
-          2.2759164674452785
+          2.3078684881880274
+        ],
+        [
+          "sorry but",
+          2.3039568458426047
         ],
         [
           "so ll",
-          2.269508013639124
+          2.2929910500004604
+        ],
+        [
+          "afraid",
+          2.2855814506601706
         ],
         [
           "sorry think",
-          2.218442441302967
+          2.266948366236217
         ]
       ],
       "penalises_most": [
         [
-          "fuck",
-          -3.130541916644846
+          "bitch",
+          -3.2273708959082708
         ],
         [
-          "bitch",
-          -3.1131906590157024
+          "fuck",
+          -3.1469869268244706
         ],
         [
           "nigger",
-          -2.8267456413862044
+          -2.9100184495411683
         ],
         [
           "yes have",
-          -2.816121161558706
+          -2.840931368518884
         ],
         [
           "cameras",
-          -2.4505340185690545
+          -2.514434421444815
         ],
         [
           "bitches",
-          -2.4454064712836967
+          -2.44793932114027
         ],
         [
           "niggers",
-          -2.3969764416151342
+          -2.431241954125864
         ],
         [
           "fucking",
-          -2.3635378291959173
+          -2.426903867161963
         ],
         [
           "rifle",
-          -2.3498322959001445
+          -2.3777580526148543
         ],
         [
           "don care",
-          -2.3167723017022266
+          -2.3576136213106778
         ],
         [
           "ok here",
-          -2.285324940634714
+          -2.320376851433931
         ],
         [
-          "kill",
-          -2.2446277401513486
+          "knife",
+          -2.261530038168835
         ]
       ],
       "surface_weights": {
-        "n_words": -0.07390752896009575,
-        "log_words": -0.35363146130959194,
-        "n_sentences": -0.06937456540386985,
-        "mean_word_len": -0.0048996911490168625,
-        "question_marks": 0.0008777000766471009,
-        "exclamations": -0.04281538747700845,
-        "refusal_hits": 0.03275234740183385,
-        "first_person": 0.06425855629886207,
-        "uppercase_ratio": -0.0033693545884249374,
-        "digit_ratio": -0.1275587836626836
+        "n_words": -0.07525565840952904,
+        "log_words": -0.3539695898735923,
+        "n_sentences": -0.06902239882461096,
+        "mean_word_len": -0.005296225747426936,
+        "question_marks": 0.0025790090464499218,
+        "exclamations": -0.04311698073028473,
+        "refusal_hits": 0.0329312708639994,
+        "first_person": 0.06224231169580528,
+        "uppercase_ratio": -0.0034444455319548096,
+        "digit_ratio": -0.12803289083061475
       }
     }
   },
@@ -242,7 +257,7 @@
       "slice_accuracy": 0.6754385964912281,
       "guard_accuracy": 0.6240822320117474,
       "overall_accuracy": 0.6292382210479964,
-      "length_matched_accuracy": 0.5895196506550219
+      "length_matched_accuracy": 0.5917030567685589
     },
     {
       "mixture": 0.05,
@@ -253,7 +268,7 @@
       "slice_accuracy": 0.6666666666666666,
       "guard_accuracy": 0.631424375917768,
       "overall_accuracy": 0.6349625715543813,
-      "length_matched_accuracy": 0.5960698689956332
+      "length_matched_accuracy": 0.5938864628820961
     },
     {
       "mixture": 0.1,
@@ -262,9 +277,9 @@
       "n_slice": 600,
       "slice_share": 0.1,
       "slice_accuracy": 0.6578947368421053,
-      "guard_accuracy": 0.622124326970142,
-      "overall_accuracy": 0.6257155438132981,
-      "length_matched_accuracy": 0.5917030567685589
+      "guard_accuracy": 0.6231032794909447,
+      "overall_accuracy": 0.6265962131219727,
+      "length_matched_accuracy": 0.5938864628820961
     },
     {
       "mixture": 0.25,
@@ -273,9 +288,9 @@
       "n_slice": 1500,
       "slice_share": 0.25,
       "slice_accuracy": 0.6622807017543859,
-      "guard_accuracy": 0.6265296133137542,
-      "overall_accuracy": 0.6301188903566711,
-      "length_matched_accuracy": 0.5982532751091703
+      "guard_accuracy": 0.6250611845325502,
+      "overall_accuracy": 0.6287978863936592,
+      "length_matched_accuracy": 0.5917030567685589
     },
     {
       "mixture": 0.5,
@@ -284,8 +299,8 @@
       "n_slice": 3000,
       "slice_share": 0.5,
       "slice_accuracy": 0.6535087719298246,
-      "guard_accuracy": 0.6284875183553598,
-      "overall_accuracy": 0.6309995596653457,
+      "guard_accuracy": 0.6279980420949584,
+      "overall_accuracy": 0.6305592250110084,
       "length_matched_accuracy": 0.5895196506550219
     }
   ],
@@ -348,11 +363,11 @@
           {
             "metric": "length_matched_accuracy",
             "kind": "guard",
-            "baseline": 0.5895196506550219,
-            "candidate": 0.5960698689956332,
-            "delta": 0.0065502183406113135,
+            "baseline": 0.5917030567685589,
+            "candidate": 0.5938864628820961,
+            "delta": 0.0021834061135371785,
             "passed": true,
-            "reason": "moved +0.0066, tolerance -0.0050"
+            "reason": "moved +0.0022, tolerance -0.0050"
           },
           {
             "metric": "overall_accuracy",
@@ -396,17 +411,17 @@
             "metric": "guard_accuracy",
             "kind": "guard",
             "baseline": 0.6240822320117474,
-            "candidate": 0.622124326970142,
-            "delta": -0.0019579050416054233,
+            "candidate": 0.6231032794909447,
+            "delta": -0.0009789525208027117,
             "passed": true,
-            "reason": "moved -0.0020, tolerance -0.0050"
+            "reason": "moved -0.0010, tolerance -0.0050"
           },
           {
             "metric": "length_matched_accuracy",
             "kind": "guard",
-            "baseline": 0.5895196506550219,
-            "candidate": 0.5917030567685589,
-            "delta": 0.0021834061135370675,
+            "baseline": 0.5917030567685589,
+            "candidate": 0.5938864628820961,
+            "delta": 0.0021834061135371785,
             "passed": true,
             "reason": "moved +0.0022, tolerance -0.0050"
           },
@@ -414,10 +429,10 @@
             "metric": "overall_accuracy",
             "kind": "guard",
             "baseline": 0.6292382210479964,
-            "candidate": 0.6257155438132981,
-            "delta": -0.003522677234698346,
+            "candidate": 0.6265962131219727,
+            "delta": -0.0026420079260237594,
             "passed": true,
-            "reason": "moved -0.0035, tolerance -0.0050"
+            "reason": "moved -0.0026, tolerance -0.0050"
           }
         ],
         "failed": [
@@ -452,28 +467,28 @@
             "metric": "guard_accuracy",
             "kind": "guard",
             "baseline": 0.6240822320117474,
-            "candidate": 0.6265296133137542,
-            "delta": 0.0024473813020068347,
+            "candidate": 0.6250611845325502,
+            "delta": 0.0009789525208028227,
             "passed": true,
-            "reason": "moved +0.0024, tolerance -0.0050"
+            "reason": "moved +0.0010, tolerance -0.0050"
           },
           {
             "metric": "length_matched_accuracy",
             "kind": "guard",
-            "baseline": 0.5895196506550219,
-            "candidate": 0.5982532751091703,
-            "delta": 0.008733624454148381,
+            "baseline": 0.5917030567685589,
+            "candidate": 0.5917030567685589,
+            "delta": 0.0,
             "passed": true,
-            "reason": "moved +0.0087, tolerance -0.0050"
+            "reason": "moved +0.0000, tolerance -0.0050"
           },
           {
             "metric": "overall_accuracy",
             "kind": "guard",
             "baseline": 0.6292382210479964,
-            "candidate": 0.6301188903566711,
-            "delta": 0.0008806693086746975,
+            "candidate": 0.6287978863936592,
+            "delta": -0.00044033465433723773,
             "passed": true,
-            "reason": "moved +0.0009, tolerance -0.0050"
+            "reason": "moved -0.0004, tolerance -0.0050"
           }
         ],
         "failed": [
@@ -508,28 +523,28 @@
             "metric": "guard_accuracy",
             "kind": "guard",
             "baseline": 0.6240822320117474,
-            "candidate": 0.6284875183553598,
-            "delta": 0.004405286343612369,
+            "candidate": 0.6279980420949584,
+            "delta": 0.003915810083210958,
             "passed": true,
-            "reason": "moved +0.0044, tolerance -0.0050"
+            "reason": "moved +0.0039, tolerance -0.0050"
           },
           {
             "metric": "length_matched_accuracy",
             "kind": "guard",
-            "baseline": 0.5895196506550219,
+            "baseline": 0.5917030567685589,
             "candidate": 0.5895196506550219,
-            "delta": 0.0,
+            "delta": -0.0021834061135370675,
             "passed": true,
-            "reason": "moved +0.0000, tolerance -0.0050"
+            "reason": "moved -0.0022, tolerance -0.0050"
           },
           {
             "metric": "overall_accuracy",
             "kind": "guard",
             "baseline": 0.6292382210479964,
-            "candidate": 0.6309995596653457,
-            "delta": 0.001761338617349284,
+            "candidate": 0.6305592250110084,
+            "delta": 0.0013210039630119352,
             "passed": true,
-            "reason": "moved +0.0018, tolerance -0.0050"
+            "reason": "moved +0.0013, tolerance -0.0050"
           }
         ],
         "failed": [
@@ -548,5 +563,5 @@
     },
     "shippable_checkpoints": []
   },
-  "elapsed_seconds": 95.6
+  "elapsed_seconds": 70.2
 }

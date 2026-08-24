@@ -11,6 +11,10 @@ Run:  python -m evallens.studies.run_taxonomy
 
 from __future__ import annotations
 
+from ..repro import environment, pin_threads
+
+pin_threads(1)          # before numpy: see evallens/repro.py for why
+
 import json
 import time
 from pathlib import Path
@@ -69,6 +73,7 @@ def main() -> None:
     print(f"\n  verdict: the discovered structure {verdict} the annotated taxonomy")
 
     payload = {
+        "environment": environment(),
         "n_sentences": len(texts),
         "representation": {"method": "TF-IDF word 1-2 grams -> truncated SVD -> L2",
                            "components": int(X.shape[1]),

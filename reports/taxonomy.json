@@ -1,4 +1,19 @@
 {
+  "environment": {
+    "python": "3.11.15",
+    "platform": "Linux-6.18.44-fc-v21-x86_64-with-glibc2.39",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.8.0",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "solver_tol": 1e-08
+  },
   "n_sentences": 1540,
   "representation": {
     "method": "TF-IDF word 1-2 grams -> truncated SVD -> L2",
@@ -9,31 +24,31 @@
     "sweep": [
       {
         "k": 3,
-        "silhouette": 0.04531358161445053
+        "silhouette": 0.04651676260775536
       },
       {
         "k": 4,
-        "silhouette": 0.05880089051410126
+        "silhouette": 0.05880089051445108
       },
       {
         "k": 5,
-        "silhouette": 0.07038190353474263
+        "silhouette": 0.0697347601355834
       },
       {
         "k": 6,
-        "silhouette": 0.07673853324696044
+        "silhouette": 0.07352897549925573
       },
       {
         "k": 8,
-        "silhouette": 0.08554055836919346
+        "silhouette": 0.08554055836966713
       },
       {
         "k": 10,
-        "silhouette": 0.09641217099912888
+        "silhouette": 0.0964121709998226
       },
       {
         "k": 12,
-        "silhouette": 0.110700841830697
+        "silhouette": 0.11068259536104294
       }
     ],
     "best_k": 12
@@ -173,8 +188,8 @@
     "12": {
       "overall_purity": 0.6428571428571429,
       "majority_baseline": 0.5363636363636364,
-      "adjusted_rand": 0.03928490931028594,
-      "normalized_mutual_info": 0.11126845915649693,
+      "adjusted_rand": 0.03944002352093666,
+      "normalized_mutual_info": 0.11126421511148792,
       "n_clusters": 12,
       "per_cluster": {
         "0": {
@@ -189,22 +204,22 @@
           }
         },
         "1": {
-          "n": 227,
+          "n": 226,
           "dominant_label": "Evident Baseless Info",
-          "purity": 0.5462555066079295,
+          "purity": 0.5486725663716814,
           "distribution": {
             "Evident Baseless Info": 124,
             "Evident Conflict": 72,
-            "Subtle Baseless Info": 21,
+            "Subtle Baseless Info": 20,
             "Subtle Conflict": 10
           }
         },
         "2": {
-          "n": 270,
+          "n": 271,
           "dominant_label": "Evident Baseless Info",
-          "purity": 0.5962962962962963,
+          "purity": 0.5977859778597786,
           "distribution": {
-            "Evident Baseless Info": 161,
+            "Evident Baseless Info": 162,
             "Evident Conflict": 81,
             "Subtle Baseless Info": 27,
             "Subtle Conflict": 1
@@ -230,13 +245,13 @@
           }
         },
         "5": {
-          "n": 165,
+          "n": 166,
           "dominant_label": "Evident Baseless Info",
-          "purity": 0.7454545454545455,
+          "purity": 0.7409638554216867,
           "distribution": {
             "Evident Baseless Info": 123,
             "Evident Conflict": 22,
-            "Subtle Baseless Info": 20
+            "Subtle Baseless Info": 21
           }
         },
         "6": {
@@ -249,11 +264,11 @@
           }
         },
         "7": {
-          "n": 72,
+          "n": 71,
           "dominant_label": "Evident Baseless Info",
-          "purity": 0.875,
+          "purity": 0.8732394366197183,
           "distribution": {
-            "Evident Baseless Info": 63,
+            "Evident Baseless Info": 62,
             "Evident Conflict": 7,
             "Subtle Baseless Info": 2
           }
@@ -319,7 +334,7 @@
           ]
         },
         "1": {
-          "n": 227,
+          "n": 226,
           "terms": [
             "year",
             "sexual",
@@ -337,7 +352,7 @@
           ]
         },
         "2": {
-          "n": 270,
+          "n": 271,
           "terms": [
             "customers",
             "service",
@@ -391,7 +406,7 @@
           ]
         },
         "5": {
-          "n": 165,
+          "n": 166,
           "terms": [
             "use",
             "click",
@@ -427,7 +442,7 @@
           ]
         },
         "7": {
-          "n": 72,
+          "n": 71,
           "terms": [
             "cone",
             "circle",
@@ -521,5 +536,5 @@
     }
   },
   "verdict": "cuts across",
-  "elapsed_seconds": 2.7
+  "elapsed_seconds": 2.9
 }

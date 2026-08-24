@@ -69,6 +69,12 @@ class RewardModel:
     """Bradley-Terry over TF-IDF + surface features."""
     max_features: int = 30000
     C: float = 1.0
+    # lbfgs stops at tol=1e-4 by default, and on a 30k-feature sparse problem
+    # that leaves the solution loose enough that a different BLAS or thread
+    # count lands on slightly different coefficients. Two held-out pairs then
+    # flip and a pinned accuracy moves by 0.004. Converging deeper costs a few
+    # seconds and removes most of that platform sensitivity.
+    tol: float = 1e-8
     seed: int = 20260823
     use_text: bool = True
     use_surface: bool = True
@@ -118,8 +124,8 @@ class RewardModel:
         y = np.concatenate([np.ones(len(pairs)), np.zeros(len(pairs))])
         sw = None if sample_weight is None else np.concatenate([sample_weight] * 2)
 
-        self.clf = LogisticRegression(C=self.C, max_iter=2000, fit_intercept=False,
-                                      random_state=self.seed)
+        self.clf = LogisticRegression(C=self.C, max_iter=20000, tol=self.tol,
+                                      fit_intercept=False, random_state=self.seed)
         self.clf.fit(D, y, sample_weight=sw)
 
         names = list(self.vec.get_feature_names_out()) if self.use_text else []
@@ -132,7 +138,8 @@ class RewardModel:
         D = np.vstack([Xc - Xr, Xr - Xc])
         y = np.concatenate([np.ones(len(Xc)), np.zeros(len(Xc))])
         self.use_text = self.use_surface = False
-        self.clf = LogisticRegression(C=self.C, max_iter=2000, fit_intercept=False,
+        self.clf = LogisticRegression(C=self.C, max_iter=20000, tol=self.tol,
+                                      fit_intercept=False,
                                       random_state=self.seed).fit(D, y)
         self.feature_names_ = names or [f"f{i}" for i in range(Xc.shape[1])]
         return self

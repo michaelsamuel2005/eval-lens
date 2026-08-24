@@ -204,14 +204,14 @@ def test_project_c_headline_numbers_have_not_drifted():
         pytest.skip("alignment.json not generated; run the study first")
     rep = json.loads(path.read_text())
     failures = check([
-        Pin("reward_model.test_accuracy", 0.6407, 0.002, "README: RM accuracy"),
+        Pin("reward_model.test_accuracy", 0.6433, 0.002, "README: RM accuracy"),
         Pin("reward_model.confound.length_only_baseline.accuracy", 0.5491, 0.002,
             "README: the baseline it must clear"),
-        Pin("reward_model.confound.length_matched.accuracy", 0.5939, 0.003,
+        Pin("reward_model.confound.length_matched.accuracy", 0.5983, 0.002,
             "README: accuracy when length cannot help"),
-        Pin("reward_model.confound.reward_vs_length_spearman", -0.489, 0.005,
+        Pin("reward_model.confound.reward_vs_length_spearman", -0.486, 0.005,
             "README: the RM learned brevity"),
-        Pin("reward_model.surface_only_accuracy", 0.5782, 0.003,
+        Pin("reward_model.surface_only_accuracy", 0.5777, 0.003,
             "README: surface features alone"),
         Pin("dpo.gradient_check.passes", 1, 0, "README: gradient verified"),
         Pin("mixture_curve.0.slice_accuracy", 0.6754, 0.003, "README: dose-response"),

@@ -235,7 +235,7 @@ def test_project_b_headline_numbers_have_not_drifted():
             "README: clusters barely recover the annotated taxonomy"),
         Pin("clusterings.4.purity_against_task_type", 0.7338, 0.005,
             "README: k=4 tracks the task"),
-        Pin("clusterings.12.adjusted_rand", 0.0393, 0.005,
+        Pin("clusterings.12.adjusted_rand", 0.0394, 0.005,
             "README: more clusters, no more agreement with the error types"),
         Pin("clusterings.12.purity_against_task_type", 0.9104, 0.005,
             "README: they recover the task, not the failure mode"),

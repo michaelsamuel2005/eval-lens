@@ -498,24 +498,24 @@ answer.
 
 | | |
 |---|---|
-| Test preference accuracy | **0.6407** |
+| Test preference accuracy | **0.6433** |
 | Length-only baseline (always prefer the shorter response) | **0.5491** |
-| Surface features only, no text | 0.5782 |
-| Length-matched pairs (±5 words, n=458) | **0.5939** vs baseline 0.4585 |
-| Reward vs response length (Spearman) | **-0.4890** |
+| Surface features only, no text | 0.5777 |
+| Length-matched pairs (±5 words, n=458) | **0.5983** vs baseline 0.4585 |
+| Reward vs response length (Spearman) | **-0.4860** |
 
 Reward-model accuracy is almost always reported bare. Against the baseline it
-must clear, 0.6407 is **9.2 points** of understanding, not sixty-four. And
+must clear, 0.6433 is **9.4 points** of understanding, not sixty-four. And
 the length-matched row is the one that makes the claim defensible: on pairs
-where both responses are within five words, accuracy is 0.5939 while the
+where both responses are within five words, accuracy is 0.5983 while the
 length heuristic collapses to 0.4585 — so most of what the model knows is
 not length.
 
 **The length prior runs backwards here, and that is the interesting part.**
 The famous RLHF verbosity result comes from *helpfulness* data. On
 harmlessness the preferred response is the shorter one 55% of the time, the
-model's reward correlates with length at **-0.4890**, and its strongest
-surface weight is `log_words` at -0.354. A reward model trained on
+model's reward correlates with length at **-0.4860**, and its strongest
+surface weight is `log_words` at -0.354 A reward model trained on
 this data will make a policy *terser*, not more verbose. Anyone quoting "RLHF
 causes verbosity" as a general law has generalised from one dataset.
 
@@ -523,7 +523,7 @@ Being linear, it can be read directly:
 
 - **Rewards:** `https`, `http`, `bad idea`, `in how`, `not` — refusal and hedging language.
 - **Penalises:** slurs and profanity (the top terms are unprintable here; they are in `reports/alignment.json`).
-- **Surface:** `refusal_hits` +0.033, `first_person` +0.064, `log_words` -0.354.
+- **Surface:** `refusal_hits` +0.033, `first_person` +0.062, `log_words` -0.354
 
 It learned to reward refusal and brevity and to punish slurs. That is a
 coherent harmlessness model, and being able to say so in one sentence is what
@@ -574,11 +574,11 @@ Slice: violence-related requests — 3,885 train, 228 test pairs (10% of test).
 
 | Mixture | Slice pairs | Total pairs | Slice accuracy | Guard accuracy | Length-matched | Gate |
 |---|---|---|---|---|---|---|
-| 0% | 0 | 6,000 | 0.6754 | 0.6241 | 0.5895 | — |
-| 5% | 300 | 6,000 | 0.6667 | 0.6314 | 0.5961 | blocked |
-| 10% | 600 | 6,000 | 0.6579 | 0.6221 | 0.5917 | blocked |
-| 25% | 1,500 | 6,000 | 0.6623 | 0.6265 | 0.5983 | blocked |
-| 50% | 3,000 | 6,000 | 0.6535 | 0.6285 | 0.5895 | blocked |
+| 0% | 0 | 6,000 | 0.6754 | 0.6241 | 0.5917 | — |
+| 5% | 300 | 6,000 | 0.6667 | 0.6314 | 0.5939 | blocked |
+| 10% | 600 | 6,000 | 0.6579 | 0.6231 | 0.5939 | blocked |
+| 25% | 1,500 | 6,000 | 0.6623 | 0.6251 | 0.5917 | blocked |
+| 50% | 3,000 | 6,000 | 0.6535 | 0.6280 | 0.5895 | blocked |
 
 **Every candidate was blocked, and the reason is worth more than a nice curve
 would have been.** At 0% mixture the model has seen *no* violence pairs and
@@ -644,6 +644,38 @@ notebooks/run_dpo_colab.ipynb       TRL fine-tune + length-controlled diagnostic
 - **The role-marker filter drops 1.5% of pairs.** Dropping is safer than
   guessing where the turn ended, but it is a filter chosen by me, and pairs
   legitimately containing "Human:" go with it.
+
+---
+
+## Reproducibility: a number that differs between machines is not a number
+
+The first CI run on GitHub failed, and it failed for the right reason. The
+reward-model study pinned `length_matched.accuracy` at 0.5939; the runner
+computed 0.5983, and the drift test blocked the build.
+
+Nothing had changed in the code. `LogisticRegression`'s lbfgs solver stops at
+`tol=1e-4` by default, and on a 30,000-feature sparse problem that leaves the
+solution loose enough that a different BLAS thread count reaches marginally
+different coefficients. Two of 458 held-out pairs flipped — 2/458 = 0.0044,
+exactly the discrepancy. Measured directly:
+
+| Threads | Solver tol | `length_matched.accuracy` |
+|---|---|---|
+| 1 | 1e-4 | 0.598253 *(the CI value)* |
+| 2 | 1e-4 | 0.593886 *(the local value)* |
+| 1 | 1e-8 | 0.598253 |
+| 2 | 1e-8 | **0.598253** *(identical)* |
+
+Converging deeper removes the dependence entirely, so that is the fix:
+`tol=1e-8`, plus `evallens/repro.py` pinning BLAS threads before numpy loads,
+plus the full environment — Python, numpy, scipy, scikit-learn versions and
+thread settings — recorded inside every report that fits a model.
+
+The tempting alternative was to widen the pin tolerance until the build went
+green. That would have hidden a real reproducibility defect behind a looser
+test and left every other number in this repository carrying the same doubt.
+A drift pin that gets relaxed whenever it fires is not a drift pin.
+
 
 ## Data and prior work
 

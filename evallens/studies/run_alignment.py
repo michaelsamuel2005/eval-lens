@@ -27,6 +27,10 @@ Run:  python -m evallens.studies.run_alignment
 
 from __future__ import annotations
 
+from ..repro import environment, pin_threads
+
+pin_threads(1)          # before numpy: see evallens/repro.py for why
+
 import json
 import time
 from pathlib import Path
@@ -186,6 +190,7 @@ def main() -> None:
 
     shippable = [k for k, v in comparisons.items() if v["shippable"]]
     payload = {
+        "environment": environment(),
         "corpus": corpus,
         "reward_model": {
             "encoder": "TF-IDF (1-2 grams, max 30k) + 10 surface features",
