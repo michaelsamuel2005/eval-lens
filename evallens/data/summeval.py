@@ -50,6 +50,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 RAW = ROOT / "data" / "raw"
 
+from .corpus import require  # noqa: E402  (kept beside RAW, which it replaces)
+
 DIMENSIONS = ("coherence", "consistency", "fluency", "relevance")
 
 # The published metrics worth reporting. The BARTScore pickle also contains
@@ -88,12 +90,12 @@ class Item:
 
 
 def _load_geval() -> list[dict]:
-    with open(RAW / "geval_summeval.json") as fh:
+    with open(require("geval_summeval.json")) as fh:
         return json.load(fh)
 
 
 def _load_bartscore() -> dict:
-    with open(RAW / "bartscore_summeval.pkl", "rb") as fh:
+    with open(require("bartscore_summeval.pkl"), "rb") as fh:
         return pickle.load(fh)
 
 

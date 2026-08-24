@@ -30,6 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 RAW = ROOT / "data" / "raw"
 
+from ..data.corpus import require  # noqa: E402
+
 # Most turn boundaries are "\n\nRole:", but the corpus is not perfectly
 # regular and some use a single newline. Matching both is not enough on its
 # own — see the validation in load(), which drops anything still containing a
@@ -73,7 +75,7 @@ LAST_LOAD_STATS: dict = {}
 
 
 def load(split: str = "train", limit: int | None = None) -> list[Pair]:
-    path = RAW / f"hh_harmless_{split}.jsonl.gz"
+    path = require(f"hh_harmless_{split}.jsonl.gz")
     out: list[Pair] = []
     dropped = {"role_marker_in_response": 0}
     with gzip.open(path, "rt") as fh:

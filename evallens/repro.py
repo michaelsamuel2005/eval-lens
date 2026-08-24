@@ -28,9 +28,11 @@ It must run **before numpy is imported**, so studies import this module first.
 
 Where the fixing stops
 ----------------------
-A second machine — macOS, Apple Accelerate rather than OpenBLAS — then computed
-0.5961 with `tol=1e-8` already in place. That is one pair of 458, not two, and
-it is a different phenomenon from the first. Three measurements say so:
+A second machine — macOS, Apple Accelerate rather than OpenBLAS — then reported
+0.5961 with `tol=1e-8` already in place. One pair of 458, not two. That single
+observation has not been reproduced (see OBSERVED_SPREAD), so it motivates the
+question rather than answering it; the three measurements below were all made
+here, and they are what the response actually rests on:
 
   * tol=1e-10 and tol=1e-12 are **bit-identical** to tol=1e-8 (same 1,129
     iterations, same coefficients). lbfgs is already stopping on its internal
@@ -42,9 +44,10 @@ it is a different phenomenon from the first. Three measurements say so:
     zero.
   * The smallest held-out margin is 7.4e-04 and the next smallest is 2.8e-03.
     So a single pair is genuinely undecided by the model, and the perturbation
-    needed to flip it (~7e-04) is ~40x larger than reordering noise: the second
-    machine is reaching a slightly different point in a flat valley, most
-    likely on a different scipy L-BFGS-B build, not miscomputing this one.
+    needed to flip it (~7e-04) is ~40x larger than reordering noise. If a
+    second machine does decide it differently, that is a slightly different
+    point in a flat valley -- a different scipy L-BFGS-B build, say -- and not
+    a miscomputation of this one.
 
 That leaves a measurement whose last representable digit is one pair wide. The
 response is not to widen the pin until it passes; it is to stop pinning a
@@ -68,16 +71,26 @@ THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
 # bit-identical coefficients in the same iteration count. Verified above.
 SOLVER_TOL = 1e-8
 
-# The measured spread of `length_matched.accuracy` across every environment it
-# has been run in, at SOLVER_TOL. Kept here as data, not prose, so the README
-# table and the pin slack have one source.
+# The spread of `length_matched.accuracy` across environments, at SOLVER_TOL.
+# Kept here as data, not prose, so the README table and the pin slack have one
+# source -- and split by what this repository can actually vouch for.
 OBSERVED_SPREAD = {
     "metric": "reward_model.confound.length_matched.accuracy",
     "n_items": 458,
-    "values": {
+    # Re-measured here, by probe(), any time you like.
+    "verified": {
         "linux-x86_64 / OpenBLAS / 1 thread": 0.598253,
         "linux-x86_64 / OpenBLAS / 2 threads": 0.598253,
-        "macOS / Accelerate": 0.5961,
+    },
+    # Reported once, on a machine I do not have, and NOT yet reproduced. It is
+    # 0.598253 - 1/458 to four decimal places, which is what a single flipped
+    # boundary pair looks like and is unlikely to arise any other way -- but
+    # "consistent with" is not "measured", and this row stays labelled until
+    # someone runs `python -m evallens.repro` on that machine and posts the
+    # output. Nothing below depends on it: the pin's slack comes from 1/n and
+    # the boundary population, both measured here.
+    "reported_not_reproduced": {
+        "macOS / Accelerate (python 3.13, conda)": 0.5961,
     },
     "spread_in_items": 1,
 }

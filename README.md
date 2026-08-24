@@ -245,17 +245,26 @@ tests/                   120 tests, 82 drift pins
 
 ```bash
 pip install -r requirements.txt      # numpy, pandas, scipy, pytest — that is all
-python -m evallens.data.fetch        # pull the two releases and verify them
-python -m pytest tests -q            # 68 tests, CPU, no model weights
+python -m evallens.data.fetch        # 21 MB of upstream corpora; gitignored, so a
+                                     # fresh clone needs this once, before anything
+python -m pytest tests -q            # 120 tests, CPU, no model weights
 
 python -m evallens.studies.run_bias          # ~5 s
 python -m evallens.studies.run_correlation   # ~6.5 min
+python -m evallens.studies.run_alignment     # ~2 min
 
 # The judge row needs a model:
 pip install -r requirements-judge.txt
 python -m evallens.studies.run_judge --backend hf --model Qwen/Qwen2.5-1.5B-Instruct --limit 25
 python -m evallens.studies.run_judge --backend openai --model gpt-4o-mini --base-url ...
 ```
+
+Skip the fetch and the suite says so once, in the header, and skips the 52
+tests that need data rather than raising 52 tracebacks — except under `CI=true`,
+where a missing corpus fails the build, because there the download is a step
+that was supposed to have run. The drift pins keep running either way: they read
+the committed `reports/*.json`, so a published number cannot move unnoticed on a
+machine that has not downloaded anything.
 
 **76,800 scorer calls, 0 errors** in the correlation run — 70,400 for the 44 reported scorers plus 6,400 for the four excluded mock-judge scorers. The bootstrap is seeded (20260823), so re-running reproduces every number exactly; that is what lets the drift pins be tight, and "nothing samples" would have been the wrong way to say it.
 
@@ -501,7 +510,7 @@ answer.
 | Test preference accuracy | **0.6433** |
 | Length-only baseline (always prefer the shorter response) | **0.5491** |
 | Surface features only, no text | 0.5777 |
-| Length-matched pairs (±5 words, n=458) | **0.5983** vs baseline 0.4585 <br><sub>±1 pair across platforms — one of the 458 sits 0.0007 from the boundary; see [Reproducibility](#where-the-fixing-stops)</sub> |
+| Length-matched pairs (±5 words, n=458) | **0.5983** vs baseline 0.4585 <br><sub>reproducible to ±1 pair — one of the 458 sits 0.0007 from the boundary; see [Reproducibility](#where-the-fixing-stops)</sub> |
 | Reward vs response length (Spearman) | **-0.4860** |
 
 Reward-model accuracy is almost always reported bare. Against the baseline it
@@ -679,10 +688,16 @@ A drift pin that gets relaxed whenever it fires is not a drift pin.
 ### Where the fixing stops
 
 A third machine — macOS, Apple's Accelerate rather than OpenBLAS — then
-computed **0.5961** with `tol=1e-8` already in place. One pair of 458, not two.
-It is tempting to file that under the same heading and tighten something else,
-so it is worth establishing what it actually is before responding to it. Three
-measurements, all reproducible with `python -m evallens.repro`:
+*reported* **0.5961** with `tol=1e-8` already in place. One pair of 458, not
+two.
+
+That number is flagged in `OBSERVED_SPREAD` as reported-and-not-reproduced, and
+it stays flagged. It is `0.598253 - 1/458` to four decimal places, which is what
+one flipped boundary pair looks like and is hard to arrive at any other way —
+but a single observation on a machine I cannot re-run is a reason to go and
+measure something, not a measurement. So it is treated as the former. The three
+probes below were all run here, all are repeatable with
+`python -m evallens.repro`, and they are what the response rests on:
 
 | Probe | Result | What it rules out |
 |---|---|---|
@@ -690,13 +705,12 @@ measurements, all reproducible with `python -m evallens.repro`:
 | Permute the 83,388 training rows (changes only summation order, as a different BLAS does) | weights move ≤ 1.8e-05, accuracy moves **exactly zero** | Arithmetic reordering as the cause — it is 40× too small. |
 | Distribution of held-out margins | smallest \|margin\| **7.4e-04**, next smallest 2.8e-03, median 0.74 | Any suggestion the model is broadly unstable. Exactly one pair is genuinely undecided. |
 
-So the second machine is not miscomputing the fit; it is landing on a slightly
-different point in a flat valley — a different scipy L-BFGS-B build reaching a
-different last decimal — and one held-out pair whose margin is a thousandth of
-the median falls the other way.
-
-That makes the remaining question a measurement question, not a solver
-question, and the answer was already sitting in the pin:
+Together they say the fit here is stable to far more precision than the metric
+can express, and that exactly one held-out pair — margin 7.4e-04 against a
+median of 0.74 — is close enough to the boundary for any other machine to
+decide it the other way. Whether the macOS run did is unconfirmed. It does not
+change what follows, because the defect that produced the red build is visible
+without leaving this machine, and it was sitting in the pin:
 
 > `Pin("...length_matched.accuracy", 0.5983, 0.002, ...)`
 
@@ -735,9 +749,9 @@ version of it says so out loud, prints the denominator, and pins the size of
 the boundary population so a reader can check the claim rather than trust it.
 
 The number itself is unchanged and unaffected: 0.5983 against a length-only
-baseline of 0.4585, ±1 pair. The binomial standard error on 458 pairs is 0.023,
-ten times the cross-platform spread, so no conclusion in this study rests on
-the digit under discussion.
+baseline of 0.4585. The binomial standard error on 458 pairs is 0.023 — ten
+times the one-pair step under discussion — so no conclusion in this study rests
+on the digit that started the argument.
 
 
 ## Data and prior work

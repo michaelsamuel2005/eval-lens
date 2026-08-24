@@ -45,6 +45,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 RAW = ROOT / "data" / "raw"
 
+from .corpus import require  # noqa: E402
+
 LABEL_TYPES = ("Evident Conflict", "Subtle Conflict",
                "Evident Baseless Info", "Subtle Baseless Info")
 TASK_TYPES = ("QA", "Summary", "Data2txt")
@@ -116,7 +118,7 @@ def _context_of(src: dict) -> str:
 def load(split: str | None = "test", task_types: tuple[str, ...] | None = None,
          limit_sources: int | None = None) -> list[Response]:
     sources = {}
-    with open(RAW / "ragtruth_source_info.jsonl") as fh:
+    with open(require("ragtruth_source_info.jsonl")) as fh:
         for line in fh:
             s = json.loads(line)
             sources[s["source_id"]] = s
@@ -127,7 +129,7 @@ def load(split: str | None = "test", task_types: tuple[str, ...] | None = None,
         keep_src = set(ordered[:limit_sources])
 
     out: list[Response] = []
-    with open(RAW / "ragtruth_response.jsonl") as fh:
+    with open(require("ragtruth_response.jsonl")) as fh:
         for line in fh:
             r = json.loads(line)
             if split and r["split"] != split:
