@@ -51,6 +51,19 @@ jobs:
           python -m evallens.studies.run_alignment
       - name: Fail if any published number has drifted
         run: python -m pytest tests -q -k "drifted or ceiling"
+      # A drift failure is only actionable if you know what machine produced
+      # the disagreeing number. Every report records its own environment, so
+      # print them rather than making the next reader guess.
+      - name: On failure, show the environment each report was computed in
+        if: failure()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for f in sorted(pathlib.Path("reports").glob("*.json")):
+              env = json.loads(f.read_text()).get("environment")
+              if env:
+                  print(f"{f.name}: {json.dumps(env)}")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: reports

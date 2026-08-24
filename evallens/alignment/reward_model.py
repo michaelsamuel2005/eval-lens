@@ -102,9 +102,12 @@ class RewardModel:
         return sparse.hstack(blocks, format="csr")
 
     # ------------------------------------------------------------------ fit
-    def fit(self, pairs, sample_weight=None) -> "RewardModel":
-        chosen = [p.chosen for p in pairs]
-        rejected = [p.rejected for p in pairs]
+    def _fit_encoders(self, chosen: list[str], rejected: list[str]) -> "RewardModel":
+        """Fit the vectoriser and the surface scaler, without fitting the model.
+
+        Split out from `fit` so a diagnostic can hold the design matrix fixed
+        and vary only the solver — see `evallens.repro.probe`.
+        """
         if self.use_text:
             self.vec = TfidfVectorizer(sublinear_tf=True, min_df=3, max_df=0.6,
                                        ngram_range=(1, 2), stop_words=None,
@@ -113,7 +116,12 @@ class RewardModel:
         if self.use_surface:
             S = np.vstack([self._surface_matrix(chosen), self._surface_matrix(rejected)])
             self.scale_ = np.where(S.std(axis=0) > 0, S.std(axis=0), 1.0)
+        return self
 
+    def fit(self, pairs, sample_weight=None) -> "RewardModel":
+        chosen = [p.chosen for p in pairs]
+        rejected = [p.rejected for p in pairs]
+        self._fit_encoders(chosen, rejected)
         Xc, Xr = self._encode(chosen), self._encode(rejected)
         # Bradley-Terry: P(chosen preferred) = sigmoid(w.(phi_c - phi_r)).
         # Fitting on the difference with no intercept is the exact objective;
@@ -193,6 +201,32 @@ def length_matched(pairs, tolerance: int = 5) -> list:
     return [p for p in pairs if abs(p.length_delta) <= tolerance]
 
 
+def indifference(margins: np.ndarray, bands=(1e-6, 1e-4, 1e-3, 1e-2)) -> dict:
+    """How many decisions is this model one rounding error away from reversing?
+
+    Pairwise accuracy is `mean(margin > 0)` — a step function of the fitted
+    weights. Two runs of the same fit that agree on every weight to five
+    decimal places can still disagree on the accuracy, if one pair happens to
+    sit on the boundary. That is not instability in the model; it is the
+    metric quantising a continuous quantity, and it is invisible unless
+    somebody reports the size of the boundary population.
+
+    So it is reported. `min_abs_margin` is the closest call the model made, and
+    the band counts say how many pairs would change side under a perturbation
+    of a given size. A model whose accuracy rests on twenty near-ties is making
+    a much weaker claim than one whose smallest margin is comfortably large,
+    and the accuracy alone cannot tell them apart.
+    """
+    a = np.abs(np.asarray(margins, dtype=float))
+    return {
+        "n": int(a.size),
+        "resolution": 1.0 / a.size if a.size else None,
+        "min_abs_margin": float(a.min()) if a.size else None,
+        "median_abs_margin": float(np.median(a)) if a.size else None,
+        "pairs_within": {f"{b:g}": int((a < b).sum()) for b in bands},
+    }
+
+
 def confound_report(model: RewardModel, pairs, tolerance: int = 5) -> dict:
     """How much of the model's accuracy survives when length cannot help."""
     lens_c = np.array([len(p.chosen.split()) for p in pairs], dtype=float)
@@ -200,6 +234,7 @@ def confound_report(model: RewardModel, pairs, tolerance: int = 5) -> dict:
     m = model.margins(pairs)
     dl = lens_c - lens_r
     matched = length_matched(pairs, tolerance)
+    m_matched = model.margins(matched) if matched else np.array([])
     from scipy import stats
     return {
         "accuracy_all": model.accuracy(pairs),
@@ -212,7 +247,13 @@ def confound_report(model: RewardModel, pairs, tolerance: int = 5) -> dict:
             "accuracy": model.accuracy(matched) if matched else None,
             "length_only_baseline": (length_only_accuracy(matched)["accuracy"]
                                      if matched else None),
+            # The boundary population. One pair of 458 sits at |margin| 7.4e-04
+            # and is the single decision that differs between the platforms this
+            # was run on; everything else clears 2.8e-03. See README,
+            # "Reproducibility".
+            "indifference": indifference(m_matched),
         },
+        "indifference_all": indifference(m),
         "reward_vs_length_spearman": float(stats.spearmanr(
             np.concatenate([model.score([p.chosen for p in pairs]),
                             model.score([p.rejected for p in pairs])]),

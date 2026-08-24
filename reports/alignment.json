@@ -54,7 +54,31 @@
         "n_pairs": 458,
         "share_of_corpus": 0.20167327168648172,
         "accuracy": 0.5982532751091703,
-        "length_only_baseline": 0.4585152838427948
+        "length_only_baseline": 0.4585152838427948,
+        "indifference": {
+          "n": 458,
+          "resolution": 0.002183406113537118,
+          "min_abs_margin": 0.0007398916167491443,
+          "median_abs_margin": 0.7383059080632486,
+          "pairs_within": {
+            "1e-06": 0,
+            "0.0001": 0,
+            "0.001": 1,
+            "0.01": 5
+          }
+        }
+      },
+      "indifference_all": {
+        "n": 2271,
+        "resolution": 0.00044033465433729633,
+        "min_abs_margin": 0.0007398916167491443,
+        "median_abs_margin": 0.8519780374897763,
+        "pairs_within": {
+          "1e-06": 0,
+          "0.0001": 0,
+          "0.001": 1,
+          "0.01": 14
+        }
       },
       "reward_vs_length_spearman": -0.4859708460710095
     },
@@ -254,6 +278,9 @@
       "total_training_pairs": 6000,
       "n_slice": 0,
       "slice_share": 0.0,
+      "n_slice_test": 228,
+      "n_guard_test": 2043,
+      "n_overall_test": 2271,
       "slice_accuracy": 0.6754385964912281,
       "guard_accuracy": 0.6240822320117474,
       "overall_accuracy": 0.6292382210479964,
@@ -265,6 +292,9 @@
       "total_training_pairs": 6000,
       "n_slice": 300,
       "slice_share": 0.05,
+      "n_slice_test": 228,
+      "n_guard_test": 2043,
+      "n_overall_test": 2271,
       "slice_accuracy": 0.6666666666666666,
       "guard_accuracy": 0.631424375917768,
       "overall_accuracy": 0.6349625715543813,
@@ -276,6 +306,9 @@
       "total_training_pairs": 6000,
       "n_slice": 600,
       "slice_share": 0.1,
+      "n_slice_test": 228,
+      "n_guard_test": 2043,
+      "n_overall_test": 2271,
       "slice_accuracy": 0.6578947368421053,
       "guard_accuracy": 0.6231032794909447,
       "overall_accuracy": 0.6265962131219727,
@@ -287,6 +320,9 @@
       "total_training_pairs": 6000,
       "n_slice": 1500,
       "slice_share": 0.25,
+      "n_slice_test": 228,
+      "n_guard_test": 2043,
+      "n_overall_test": 2271,
       "slice_accuracy": 0.6622807017543859,
       "guard_accuracy": 0.6250611845325502,
       "overall_accuracy": 0.6287978863936592,
@@ -298,6 +334,9 @@
       "total_training_pairs": 6000,
       "n_slice": 3000,
       "slice_share": 0.5,
+      "n_slice_test": 228,
+      "n_guard_test": 2043,
+      "n_overall_test": 2271,
       "slice_accuracy": 0.6535087719298246,
       "guard_accuracy": 0.6279980420949584,
       "overall_accuracy": 0.6305592250110084,
@@ -563,5 +602,5 @@
     },
     "shippable_checkpoints": []
   },
-  "elapsed_seconds": 70.2
+  "elapsed_seconds": 122.7
 }

@@ -132,7 +132,12 @@ def test_published_correlations_have_not_drifted():
         Pin("scorers_evaluated", 44, 0, "README headline"),
         Pin("run.n_scores", 76800, 0, "README run line"),
         Pin("run.n_errors", 0, 0, "README run line"),
-        Pin("annotator_disagreement._overall.provable_disagreement_rate", 0.4256, 0.0002, "README ceiling section"),
+        # 2,724 of 6,400 annotator cells. No solver upstream, so the rate is
+        # exactly reproducible and the pin says so; the denominator is pinned
+        # too, because a rate whose n moved is not the same rate.
+        Pin.over_items("annotator_disagreement._overall.provable_disagreement_rate",
+                       0.425625, 6400, "README ceiling section", items_of_slack=0),
+        Pin("annotator_disagreement._overall.cells", 6400, 0, "README ceiling section"),
         Pin("results.coherence.0.summary_level.spearman", 0.424, 0.0005, "README results table"),
         Pin("results.coherence.0.summary_level.ci_low", 0.3837, 0.006, "README results table, CI"),
         Pin("results.coherence.0.summary_level.ci_high", 0.4657, 0.006, "README results table, CI"),
@@ -188,7 +193,10 @@ def test_bias_findings_have_not_drifted():
         Pin("detector_validation.sensitivity.n_null_draws", 40, 0, "README: null distribution"),
         Pin("detector_validation.sensitivity.n_items", 300, 0, "README: detector sample size"),
         Pin("detector_validation.sensitivity.smallest_detected_strength", 0.1, 0.001, "README: sensitivity floor"),
-        Pin("position_bias_harness.flip_rate", 0.53, 0.001, "README: position harness"),
+        # 53 flips of 100 seeded mock pairs: also solver-free, also exact.
+        Pin.over_items("position_bias_harness.flip_rate", 0.53, 100,
+                       "README: position harness", items_of_slack=0),
+        Pin("position_bias_harness.pairs", 100, 0, "README: position harness"),
     ]
     failures = check(pins, rep)
     assert not failures, "\n  " + "\n  ".join(failures)

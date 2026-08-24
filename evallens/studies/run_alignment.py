@@ -142,16 +142,16 @@ def main() -> None:
     rng = np.random.default_rng(SEED)
     slice_ids = {id(p) for p in slice_train}
     general_pool = [p for p in train if id(p) not in slice_ids]
-    gperm = rng.permutation(len(general_pool))
-    speriodm = rng.permutation(len(slice_train))
+    general_perm = rng.permutation(len(general_pool))
+    slice_perm = rng.permutation(len(slice_train))
 
     registry = CheckpointRegistry(REPORTS / "checkpoints.json")
     curve = []
     for mix in MIXTURES:
         n_slice = min(int(round(TOTAL * mix)), len(slice_train))
         n_general = TOTAL - n_slice
-        chosen_slice = [slice_train[i] for i in speriodm[:n_slice]]
-        general = [general_pool[i] for i in gperm[:n_general]]
+        chosen_slice = [slice_train[i] for i in slice_perm[:n_slice]]
+        general = [general_pool[i] for i in general_perm[:n_general]]
         data = general + chosen_slice
         m = RewardModel(seed=SEED).fit(data)
         row = {
@@ -160,6 +160,13 @@ def main() -> None:
             "total_training_pairs": len(data),
             "n_slice": len(chosen_slice),
             "slice_share": len(chosen_slice) / max(len(data), 1),
+            # The denominators, recorded beside the rates. A targeted metric
+            # measured on 228 pairs moves in steps of 0.0044, and a drift pin
+            # written tighter than that is testing rounding — see
+            # Pin.over_items in harness/assertions.py.
+            "n_slice_test": len(slice_test),
+            "n_guard_test": len(guard_test),
+            "n_overall_test": len(test),
             "slice_accuracy": m.accuracy(slice_test) if slice_test else None,
             "guard_accuracy": m.accuracy(guard_test),
             "overall_accuracy": m.accuracy(test),

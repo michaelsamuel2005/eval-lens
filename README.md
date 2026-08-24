@@ -236,7 +236,7 @@ evallens/
     run_judge.py         -> reports/judge_<backend>.json   (needs a model)
 prompts/geval/           the published G-Eval templates + PROVENANCE.md
 notebooks/               the Colab path for the judge row
-tests/                   68 tests, 52 drift pins
+tests/                   120 tests, 82 drift pins
 ```
 
 ---
@@ -265,7 +265,7 @@ python -m evallens.studies.run_judge --backend openai --model gpt-4o-mini --base
 
 **68 tests**, green on CPU with no model weights once `evallens.data.fetch` has run (the corpus is downloaded, not vendored). Green with the optional judge extras absent and with a half-installed set; CI covers absent and fully-installed.
 
-The rule the repository is built around: **a number that can change without the build going red is not a measurement, it is a rumour.** `test_published_correlations_have_not_drifted` and its bias counterpart carry **52 pins**: every correlation, both bound columns, the confidence intervals, the fraction-of-ceiling column, the system-level values, the human length-bias figures and the detector's calibration. That is the load-bearing set, not literally every number on the page — the bias table's 21 cells and the provenance counts are still unpinned, and saying "every figure" would be the same overclaim this section exists to prevent. An earlier version pinned 10.
+The rule the repository is built around: **a number that can change without the build going red is not a measurement, it is a rumour.** `test_published_correlations_have_not_drifted` and its bias counterpart carry **54 pins**: every correlation, both bound columns, the confidence intervals, the fraction-of-ceiling column, the system-level values, the human length-bias figures and the detector's calibration. That is the load-bearing set, not literally every number on the page — the bias table's 21 cells and the provenance counts are still unpinned, and saying "every figure" would be the same overclaim this section exists to prevent. An earlier version pinned 10.
 
 It works: recalibrating the detector in the last commit broke `test_bias_findings_have_not_drifted` before the README was touched, which is the pin doing its job.
 
@@ -501,7 +501,7 @@ answer.
 | Test preference accuracy | **0.6433** |
 | Length-only baseline (always prefer the shorter response) | **0.5491** |
 | Surface features only, no text | 0.5777 |
-| Length-matched pairs (±5 words, n=458) | **0.5983** vs baseline 0.4585 |
+| Length-matched pairs (±5 words, n=458) | **0.5983** vs baseline 0.4585 <br><sub>±1 pair across platforms — one of the 458 sits 0.0007 from the boundary; see [Reproducibility](#where-the-fixing-stops)</sub> |
 | Reward vs response length (Spearman) | **-0.4860** |
 
 Reward-model accuracy is almost always reported bare. Against the baseline it
@@ -515,7 +515,7 @@ not length.
 The famous RLHF verbosity result comes from *helpfulness* data. On
 harmlessness the preferred response is the shorter one 55% of the time, the
 model's reward correlates with length at **-0.4860**, and its strongest
-surface weight is `log_words` at -0.354 A reward model trained on
+surface weight is `log_words` at -0.354. A reward model trained on
 this data will make a policy *terser*, not more verbose. Anyone quoting "RLHF
 causes verbosity" as a general law has generalised from one dataset.
 
@@ -675,6 +675,69 @@ The tempting alternative was to widen the pin tolerance until the build went
 green. That would have hidden a real reproducibility defect behind a looser
 test and left every other number in this repository carrying the same doubt.
 A drift pin that gets relaxed whenever it fires is not a drift pin.
+
+### Where the fixing stops
+
+A third machine — macOS, Apple's Accelerate rather than OpenBLAS — then
+computed **0.5961** with `tol=1e-8` already in place. One pair of 458, not two.
+It is tempting to file that under the same heading and tighten something else,
+so it is worth establishing what it actually is before responding to it. Three
+measurements, all reproducible with `python -m evallens.repro`:
+
+| Probe | Result | What it rules out |
+|---|---|---|
+| `tol` at 1e-10 and 1e-12 | **bit-identical** to 1e-8, same 1,129 iterations | Under-convergence. lbfgs is already stopping on its internal machine-precision line search; there is no tightening left to buy. |
+| Permute the 83,388 training rows (changes only summation order, as a different BLAS does) | weights move ≤ 1.8e-05, accuracy moves **exactly zero** | Arithmetic reordering as the cause — it is 40× too small. |
+| Distribution of held-out margins | smallest \|margin\| **7.4e-04**, next smallest 2.8e-03, median 0.74 | Any suggestion the model is broadly unstable. Exactly one pair is genuinely undecided. |
+
+So the second machine is not miscomputing the fit; it is landing on a slightly
+different point in a flat valley — a different scipy L-BFGS-B build reaching a
+different last decimal — and one held-out pair whose margin is a thousandth of
+the median falls the other way.
+
+That makes the remaining question a measurement question, not a solver
+question, and the answer was already sitting in the pin:
+
+> `Pin("...length_matched.accuracy", 0.5983, 0.002, ...)`
+
+**A rate over 458 items can only take the values k/458.** Its step is
+1/458 = 0.00218. A tolerance of 0.002 is *smaller than the metric's smallest
+possible change*, so the pin admitted exactly one value while advertising a
+range. It was never a drift test; it was an equality test on the last digit of
+a floating-point optimisation, and it would have gone red on the first machine
+that decided one boundary pair differently. Which is what happened.
+
+The fix is to that defect, not to the number:
+
+* **`Pin.over_items(path, expected, n_items, items_of_slack=3)`** derives the
+  tolerance from the denominator, so slack is stated in the unit the metric
+  actually moves in. The failure message reads `= 1.0 of 458 items, budget 3`
+  rather than `0.0022`.
+* **`audit_pins()` rejects any pin whose tolerance falls between zero and one
+  item**, and it runs inside `check()`, so no drift test can opt out. Zero
+  tolerance stays legal — asserting equality is a stronger claim, honestly
+  made, and the solver-free rates (`provable_disagreement_rate`, the position
+  harness's `flip_rate`) are now pinned exactly rather than approximately.
+* **`indifference()` publishes the boundary population** — how many pairs sit
+  within 1e-6, 1e-4, 1e-3 and 1e-2 of zero margin — beside every accuracy that
+  depends on it. `pairs_within["0.001"] == 1` is itself pinned, so if the model
+  ever becomes less decisive the cause is named before the drift pins start
+  looking flaky.
+
+The distinction between this and the thread-count case is the whole point, and
+it is not a matter of framing: in the first case a measurement changed when
+nothing about the measured thing had changed, and it was fixed at source. Here
+the measured thing is reported to one pair, three independent probes say that
+is its actual resolution, and the pin was written finer than that. Widening a
+pin because it fired is how numbers rot. Widening it because it was written
+tighter than the quantity can be measured is arithmetic — and the honest
+version of it says so out loud, prints the denominator, and pins the size of
+the boundary population so a reader can check the claim rather than trust it.
+
+The number itself is unchanged and unaffected: 0.5983 against a length-only
+baseline of 0.4585, ±1 pair. The binomial standard error on 458 pairs is 0.023,
+ten times the cross-platform spread, so no conclusion in this study rests on
+the digit under discussion.
 
 
 ## Data and prior work

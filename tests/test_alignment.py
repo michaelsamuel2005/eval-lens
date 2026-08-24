@@ -203,19 +203,38 @@ def test_project_c_headline_numbers_have_not_drifted():
     if not path.exists():
         pytest.skip("alignment.json not generated; run the study first")
     rep = json.loads(path.read_text())
+    # Every rate below counts items, so its slack is stated in items and the
+    # tolerance is derived from the denominator. Three items is the budget:
+    # wide enough for the one held-out pair that lands differently on a
+    # different linear-algebra backend (README, "Reproducibility"), far too
+    # narrow to absorb a real change. Pinning these at 0.002 -- finer than the
+    # 458-pair metric's own 0.00218 step -- is what turned a one-pair
+    # difference into a red build, and `check` now rejects such a pin outright.
+    N_TEST, N_MATCHED, N_SLICE_TEST = 2271, 458, 228
     failures = check([
-        Pin("reward_model.test_accuracy", 0.6433, 0.002, "README: RM accuracy"),
-        Pin("reward_model.confound.length_only_baseline.accuracy", 0.5491, 0.002,
-            "README: the baseline it must clear"),
-        Pin("reward_model.confound.length_matched.accuracy", 0.5983, 0.002,
-            "README: accuracy when length cannot help"),
+        Pin.over_items("reward_model.test_accuracy", 0.6433, N_TEST,
+                       "README: RM accuracy"),
+        Pin.over_items("reward_model.confound.length_only_baseline.accuracy", 0.5491,
+                       N_TEST, "README: the baseline it must clear"),
+        Pin.over_items("reward_model.confound.length_matched.accuracy", 0.5983,
+                       N_MATCHED, "README: accuracy when length cannot help"),
         Pin("reward_model.confound.reward_vs_length_spearman", -0.486, 0.005,
             "README: the RM learned brevity"),
-        Pin("reward_model.surface_only_accuracy", 0.5777, 0.003,
-            "README: surface features alone"),
+        Pin.over_items("reward_model.surface_only_accuracy", 0.5777, N_TEST,
+                       "README: surface features alone"),
         Pin("dpo.gradient_check.passes", 1, 0, "README: gradient verified"),
-        Pin("mixture_curve.0.slice_accuracy", 0.6754, 0.003, "README: dose-response"),
-        Pin("mixture_curve.4.slice_accuracy", 0.6535, 0.003, "README: dose-response"),
+        Pin.over_items("mixture_curve.0.slice_accuracy", 0.6754, N_SLICE_TEST,
+                       "README: dose-response"),
+        Pin.over_items("mixture_curve.4.slice_accuracy", 0.6535, N_SLICE_TEST,
+                       "README: dose-response"),
+        # The denominators the tolerances above are derived from. If the corpus
+        # or the slice changes size, these fail first and say so, instead of
+        # every rate drifting for an unexplained reason.
+        Pin("corpus.test.pairs", N_TEST, 0, "README: held-out pairs"),
+        Pin("reward_model.confound.length_matched.n_pairs", N_MATCHED, 0,
+            "README: length-matched subset size"),
+        Pin("mixture_curve.0.n_slice_test", N_SLICE_TEST, 0,
+            "README: targeted slice size"),
     ], rep)
     assert not failures, "\n  " + "\n  ".join(failures)
 
@@ -226,6 +245,95 @@ def test_project_c_headline_numbers_have_not_drifted():
     # Every candidate is blocked: the targeted data did not move the targeted
     # metric. That is the harness working, not failing.
     assert not any(v["shippable"] for v in comps.values())
+
+
+def test_the_reproducibility_probe_can_hold_the_design_matrix_fixed():
+    """`repro.probe` varies the solver alone; this checks that it really can.
+
+    The probe's whole value is that it changes one thing. If `_fit_encoders`
+    and `_encode` ever drift apart — a vectoriser refitted inside `_encode`, a
+    scaler recomputed per call — the probe would be comparing two different
+    problems and would report solver instability that is really feature
+    instability. Cheap to check, and it is the kind of thing that rots quietly.
+    """
+    from evallens.alignment.reward_model import RewardModel
+
+    m = RewardModel(seed=1, max_features=50)
+    chosen = [f"a helpful answer number {i} about safety" for i in range(20)]
+    rejected = [f"an unhelpful reply {i} that is rude" for i in range(20)]
+    m._fit_encoders(chosen, rejected)
+
+    first = m._encode(chosen)
+    assert first.shape[0] == 20
+    # Encoding is a pure function of the fitted encoders: same in, same out.
+    assert (m._encode(chosen) - first).nnz == 0
+    # ...and encoding a different batch does not refit anything.
+    m._encode(rejected)
+    assert (m._encode(chosen) - first).nnz == 0
+
+
+def test_the_boundary_population_is_small_and_reported():
+    """The metric's precision, measured rather than assumed.
+
+    `length_matched.accuracy` is `mean(margin > 0)`: a step function of weights
+    that a solver only ever reaches approximately. Its reproducibility is
+    therefore decided by how many held-out pairs sit near zero margin, and that
+    number is worth publishing for the same reason a confidence interval is.
+
+    One pair of 458 sits at |margin| 7.4e-04; the next is four times further
+    out. So the accuracy is reproducible to within one pair -- 0.0022 -- and
+    that is exactly the spread observed between the Linux and macOS runs. If a
+    future change makes the model less decisive, this test fails before the
+    drift pins start looking flaky, and the failure names the cause.
+    """
+    from evallens.harness.assertions import Pin, check
+    path = ROOT / "reports" / "alignment.json"
+    if not path.exists():
+        pytest.skip("alignment.json not generated; run the study first")
+    rep = json.loads(path.read_text())
+    ind = rep["reward_model"]["confound"]["length_matched"]["indifference"]
+
+    failures = check([
+        Pin(("reward_model", "confound", "length_matched", "indifference",
+             "pairs_within", "0.001"), 1, 0,
+            "README: the boundary population is one pair"),
+        Pin(("reward_model", "confound", "length_matched", "indifference",
+             "min_abs_margin"), 7.4e-04, 5e-05,
+            "README: the closest call the model makes"),
+    ], rep)
+    assert not failures, "\n  " + "\n  ".join(failures)
+
+    assert ind["n"] == 458
+    assert ind["min_abs_margin"] < ind["median_abs_margin"] / 100, \
+        "one pair is three orders of magnitude closer to the boundary than typical"
+    assert ind["pairs_within"]["1e-06"] == 0, \
+        "no pair is within float noise of zero: the spread is optimiser slack, " \
+        "not arithmetic error, and tightening the solver cannot remove it"
+
+
+def test_a_pin_finer_than_its_metric_is_rejected_before_it_can_fire():
+    """The construction error that caused the red build, encoded as a test.
+
+    A 458-item accuracy moves in steps of 0.00218. A pin on it with tolerance
+    0.002 admits exactly one value while claiming to admit a range, so it fires
+    on the first machine that decides one boundary pair differently. The audit
+    rejects that shape outright; zero tolerance stays legal, because asserting
+    equality is a stronger claim honestly made.
+    """
+    from evallens.harness.assertions import Pin, audit_pins
+
+    too_fine = Pin.over_items("x", 0.5983, 458, "nowhere", items_of_slack=1)
+    assert audit_pins([Pin("x", 0.5983, 0.002, "nowhere", n_items=458)]), \
+        "a tolerance below 1/458 must be reported as incoherent"
+    assert not audit_pins([too_fine]), "exactly one item of slack is legal"
+    assert not audit_pins([Pin("x", 0.5983, 0.0, "nowhere", n_items=458)]), \
+        "an exact pin is a stronger assertion, not a broken one"
+    assert not audit_pins([Pin("x", 0.5983, 0.002, "nowhere")]), \
+        "a pin that does not claim to count items is not audited for resolution"
+
+    # ...and the audit runs inside check(), so no drift test can opt out of it.
+    from evallens.harness.assertions import check
+    assert check([Pin("x", 0.5983, 0.002, "nowhere", n_items=458)], {"x": 0.5983})
 
 
 def test_the_mixture_actually_varies_even_though_the_metric_does_not():
