@@ -172,12 +172,49 @@ class HFLocalBackend:
         self.torch = torch
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.tok = AutoTokenizer.from_pretrained(model_id)
-        self.model = AutoModelForCausalLM.from_pretrained(
-            model_id, torch_dtype=dtype, device_map=self.device)
+        self.model = self._load(AutoModelForCausalLM, model_id, dtype)
         self.model.eval()
         self.model_id = model_id
         self.max_input_tokens = max_input_tokens
         self.name = f"hf_local:{model_id}"
+
+    def _resolve_dtype(self, dtype: str):
+        """Pick a dtype the GPU can actually run fast.
+
+        "auto" honours the checkpoint's own dtype, and most recent instruct
+        models ship bfloat16. Turing cards -- the T4 in free Colab -- have no
+        bf16 tensor cores, so that choice is emulated and the run crawls or
+        fails outright. Where bf16 is unsupported, fall back to fp16, which
+        Turing does accelerate. On CPU, stay in fp32: fp16 matmul on CPU is
+        slower than fp32 and on some builds unimplemented.
+        """
+        if dtype != "auto":
+            return dtype
+        if self.device.startswith("cuda") and self.torch.cuda.is_available():
+            bf16 = getattr(self.torch.cuda, "is_bf16_supported", lambda: False)()
+            return "auto" if bf16 else self.torch.float16
+        return self.torch.float32
+
+    def _load(self, auto_cls, model_id: str, dtype: str):
+        """transformers renamed `torch_dtype` to `dtype`; accept either.
+
+        The old name warns from 4.56 and is gone in 5.x. This repository is
+        meant to run on whatever a reader's Colab installs today, so the new
+        name is tried first and the old one is the fallback. Signature
+        introspection does not work here -- the auto classes take **kwargs --
+        so the call itself is the probe.
+        """
+        resolved = self._resolve_dtype(dtype)
+        try:
+            m = auto_cls.from_pretrained(model_id, dtype=resolved,
+                                         device_map=self.device)
+            self.dtype_kwarg = "dtype"
+        except TypeError:
+            m = auto_cls.from_pretrained(model_id, torch_dtype=resolved,
+                                         device_map=self.device)
+            self.dtype_kwarg = "torch_dtype"
+        self.loaded_dtype = str(getattr(m, "dtype", resolved))
+        return m
 
     def _encode(self, prompt: str):
         msgs = [{"role": "user", "content": prompt}]

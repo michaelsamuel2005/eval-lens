@@ -37,6 +37,10 @@ Design notes that matter for the result
 
 from __future__ import annotations
 
+from ..repro import environment, pin_threads
+
+pin_threads(1)          # before numpy: see evallens/repro.py
+
 import argparse
 import json
 import time
@@ -154,8 +158,16 @@ def main() -> None:
                   if s is not None else f"  verbosity {n}: not measurable")
 
     payload = {
+        "environment": environment(),
         "backend": {"kind": args.backend, "model": args.model,
-                    "name": getattr(backend, "name", "unknown")},
+                    "name": getattr(backend, "name", "unknown"),
+                    # Which dtype actually loaded, and under which keyword.
+                    # A judge number that came off an fp16 T4 and one off a
+                    # bf16 A100 are not guaranteed identical, so the report
+                    # says which this was rather than leaving it to be guessed.
+                    "dtype": getattr(backend, "loaded_dtype", None),
+                    "dtype_kwarg": getattr(backend, "dtype_kwarg", None),
+                    "device": getattr(backend, "device", None)},
         "sampling": {"documents": docs, "items": len(items),
                      "unit": "document (every system scored on the same articles)"},
         "scoring_modes": modes,

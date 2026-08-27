@@ -306,3 +306,76 @@ def test_last_number_parsing_has_a_known_failure_shape(items):
         def generate(self, prompt, max_tokens=8):
             return "Score: 4/5"
     assert GEvalJudge(Fraction(), "coherence")(items[0]).value == pytest.approx(5.0)
+
+
+# ------------------------------------------------- HF backend, without a GPU
+
+def _hf_stub(device, bf16):
+    """An HFLocalBackend with only the two attributes _resolve_dtype reads.
+
+    The dtype choice is the difference between a judge run that finishes in
+    twenty minutes and one that emulates bfloat16 on a card that has none, so
+    it is worth a test -- and it is testable without transformers, torch or a
+    GPU, which is why this one exists at all.
+    """
+    from evallens.scorers.backends import HFLocalBackend
+
+    class _Cuda:
+        @staticmethod
+        def is_available(): return device.startswith("cuda")
+        @staticmethod
+        def is_bf16_supported(): return bf16
+    class _Torch:
+        cuda = _Cuda
+        float16 = "F16"
+        float32 = "F32"
+
+    b = object.__new__(HFLocalBackend)
+    b.torch = _Torch
+    b.device = device
+    return b
+
+
+def test_dtype_falls_back_to_fp16_where_bf16_is_unsupported():
+    """A T4 has no bf16 tensor cores; honouring a bf16 checkpoint there crawls."""
+    assert _hf_stub("cuda", bf16=False)._resolve_dtype("auto") == "F16"
+
+
+def test_dtype_stays_auto_where_bf16_is_supported():
+    assert _hf_stub("cuda", bf16=True)._resolve_dtype("auto") == "auto"
+
+
+def test_dtype_stays_fp32_on_cpu():
+    """fp16 matmul on CPU is slower than fp32 and unimplemented on some builds."""
+    assert _hf_stub("cpu", bf16=False)._resolve_dtype("auto") == "F32"
+
+
+def test_an_explicit_dtype_is_never_overridden():
+    for device, bf16 in (("cuda", False), ("cuda", True), ("cpu", False)):
+        assert _hf_stub(device, bf16)._resolve_dtype("float32") == "float32"
+
+
+def test_loader_falls_back_to_the_old_dtype_keyword():
+    """transformers renamed torch_dtype -> dtype; both must work.
+
+    The auto classes take **kwargs, so the signature cannot be inspected and
+    the call itself is the probe. This checks both branches without loading
+    anything: one fake class accepts only the new name, one only the old.
+    """
+    class _Model:
+        dtype = "F16"
+    class _New:
+        @staticmethod
+        def from_pretrained(model_id, *, dtype=None, device_map=None):
+            return _Model()
+    class _Old:
+        @staticmethod
+        def from_pretrained(model_id, *, torch_dtype=None, device_map=None):
+            return _Model()
+
+    b = _hf_stub("cuda", bf16=False)
+    b._load(_New, "m", "auto")
+    assert b.dtype_kwarg == "dtype"
+    b._load(_Old, "m", "auto")
+    assert b.dtype_kwarg == "torch_dtype", \
+        "a transformers old enough to reject `dtype` must still load"
